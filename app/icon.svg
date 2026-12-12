@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B4F4A"/>
+      <stop offset="1" stop-color="#013109"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- gold cover behind the pages -->
+  <path d="M256 356 C196 322 132 310 82 324 L82 164 C132 150 196 162 256 196 C316 162 380 150 430 164 L430 324 C380 310 316 322 256 356 Z" fill="#B98A2F"/>
+  <!-- cream pages -->
+  <path d="M256 340 C202 310 144 300 98 312 L98 176 C144 164 202 174 256 204 Z" fill="#FFF7E0"/>
+  <path d="M256 340 C310 310 368 300 414 312 L414 176 C368 164 310 174 256 204 Z" fill="#FFFDF6"/>
+  <!-- spine -->
+  <path d="M256 204 L256 340" stroke="#B98A2F" stroke-width="7" stroke-linecap="round"/>
+  <!-- writing lines -->
+  <g stroke="#C9A44C" stroke-width="9" stroke-linecap="round" opacity="0.85">
+    <path d="M126 214 C160 206 198 212 230 228"/>
+    <path d="M126 248 C160 240 198 246 230 262"/>
+    <path d="M126 282 C154 275 186 279 214 291"/>
+    <path d="M282 228 C314 212 352 206 386 214"/>
+    <path d="M282 262 C314 246 352 240 386 248"/>
+    <path d="M298 291 C326 279 358 275 386 282"/>
+  </g>
+  <!-- quill feather -->
+  <path d="M392 84 C352 96 322 132 312 178 C306 206 308 232 316 252 C330 224 356 196 384 172 C408 151 420 118 392 84 Z" fill="#E7C66B"/>
+  <path d="M388 96 C356 140 332 196 320 246" fill="none" stroke="#8A5F18" stroke-width="6" stroke-linecap="round"/>
+</svg>

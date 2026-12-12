@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B4F4A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sukoon Bayaan">
+<meta name="description" content="سکون بیان — اردو کہانیاں، آیات اور سکون۔ انسٹال کریں اور انٹرنیٹ کے بغیر بھی پڑھیں۔">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>Sukoon Bayaan — سکون بیان</title>
+<style>
+  :root{
+    --paper:#FFFDF6; --paper2:#FBF4E2; --card:#FFFFFF;
+    --ink:#22332E; --muted:#5C6E63;
+    --green:#0B4F4A; --green-deep:#07332F; --green-soft:#E4EFE7;
+    --gold:#B98A2F; --gold-soft:#F3E5C3; --line:#E9DEC6;
+    --shadow:0 3px 14px rgba(60,48,16,.09);
+    --radius:16px;
+    --font:'Noto Nastaliq Urdu','Urdu Typesetting','Scheherazade New','Traditional Arabic',Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); font-family:var(--font);
+    background:
+      radial-gradient(120% 60% at 50% -10%, #FFF6DC 0%, rgba(255,246,220,0) 60%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
+    background-attachment:fixed;
+    min-height:100dvh;
+  }
+  button{font-family:inherit; cursor:pointer}
+  a{color:var(--green)}
+  img{max-width:100%}
+  .app{max-width:760px; margin:0 auto; min-height:100dvh; display:flex; flex-direction:column}
+
+  header.top{
+    position:sticky; top:0; z-index:30;
+    background:rgba(255,253,246,.94); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .brand-mark{width:44px; height:44px; flex:none; border-radius:12px; overflow:hidden; box-shadow:var(--shadow)}
+  .brand-mark svg{display:block; width:100%; height:100%}
+  .brand-text{flex:1; min-width:0; line-height:1.5}
+  .brand-name{font-size:22px; font-weight:700; color:var(--green-deep)}
+  .brand-tag{font-size:12px; color:var(--gold); letter-spacing:.4px; font-family:Georgia,serif}
+  .badge{
+    flex:none; font-size:13px; padding:4px 12px; border-radius:999px;
+    background:var(--gold-soft); color:#7A5510; border:1px solid #E4CF9C; line-height:1.9;
+  }
+  body.reading header.top{display:none}
+
+  main{flex:1; padding:16px 16px 110px}
+  body.reading main{padding-top:0}
+
+  .intro{
+    background:linear-gradient(160deg,#FFFFFF, #FDF6E3);
+    border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:18px 18px 14px; margin-bottom:18px;
+  }
+  .intro h1{margin:0 0 4px; font-size:24px; color:var(--green-deep); line-height:1.9}
+  .intro p{margin:0; color:var(--muted); font-size:16px; line-height:2.1}
+  .status-line{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);
+    font-size:14px; color:var(--muted); line-height:1.9;
+  }
+  .status-line .grow{flex:1}
+  .btn{
+    border:1px solid var(--green); background:var(--green); color:#FFFDF6;
+    border-radius:999px; padding:8px 20px; font-size:15px; line-height:1.9;
+    min-height:44px; box-shadow:var(--shadow);
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent; color:var(--green)}
+  .btn[disabled]{opacity:.55; cursor:default}
+  .section-title{font-size:20px; color:var(--green-deep); margin:6px 2px 12px; line-height:1.9}
+  .filter-banner{
+    display:flex; align-items:center; gap:10px; background:var(--green-soft);
+    border:1px solid #CBE0D2; border-radius:12px; padding:8px 14px; margin-bottom:14px;
+    font-size:15px; line-height:1.9;
+  }
+  .filter-banner .grow{flex:1}
+  .filter-banner button{
+    border:none; background:transparent; color:var(--green); font-size:15px;
+    min-height:44px; padding:4px 8px; text-decoration:underline;
+  }
+
+  .cards{display:flex; flex-direction:column; gap:14px}
+  .card{
+    display:flex; gap:14px; text-align:right; width:100%;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:14px; align-items:flex-start;
+  }
+  .card:active{transform:translateY(1px)}
+  .card-thumb{
+    width:92px; height:92px; flex:none; border-radius:12px; object-fit:cover;
+    background:var(--paper2); border:1px solid var(--line);
+  }
+  .card-thumb.placeholder{
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(160deg,#0B4F4A,#013109); color:var(--gold-soft);
+    font-size:26px; font-weight:700;
+  }
+  .card-body{flex:1; min-width:0}
+  .card-title{
+    font-size:18px; font-weight:700; color:var(--ink); line-height:2;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .card-excerpt{
+    color:var(--muted); font-size:15px; line-height:2;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .card-meta{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px; font-size:13px; color:var(--muted); line-height:1.9}
+  .chip{
+    background:var(--green-soft); color:var(--green); border:1px solid #CBE0D2;
+    border-radius:999px; padding:0 10px; font-size:13px; line-height:1.9;
+  }
+
+  .state{
+    text-align:center; padding:44px 22px; background:var(--card);
+    border:1px dashed var(--line); border-radius:var(--radius); color:var(--muted);
+    font-size:16px; line-height:2.2;
+  }
+  .state .big{font-size:34px; display:block; margin-bottom:6px}
+  .state .btn{margin-top:14px}
+  .spinner{
+    width:38px; height:38px; margin:0 auto 12px; border-radius:50%;
+    border:4px solid var(--gold-soft); border-top-color:var(--gold);
+    animation:spin 0.9s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){ .spinner{animation:none} }
+
+  .cat-list{display:flex; flex-direction:column; gap:10px}
+  .cat-row{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:right;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    box-shadow:var(--shadow); padding:12px 16px; min-height:56px;
+    font-size:17px; color:var(--ink); line-height:1.9;
+  }
+  .cat-row .grow{flex:1}
+  .cat-count{
+    background:var(--gold-soft); color:#7A5510; border-radius:999px;
+    min-width:38px; text-align:center; padding:0 10px; font-size:14px; line-height:2;
+  }
+
+  .search-box{
+    display:flex; align-items:center; gap:10px; background:var(--card);
+    border:1px solid var(--line); border-radius:999px; padding:6px 18px;
+    box-shadow:var(--shadow); margin-bottom:16px;
+  }
+  .search-box svg{flex:none; color:var(--gold)}
+  .search-box input{
+    flex:1; border:none; outline:none; background:transparent; font-family:inherit;
+    font-size:17px; line-height:2; color:var(--ink); min-height:44px; min-width:0;
+  }
+  .search-count{color:var(--muted); font-size:14px; margin:0 4px 12px; line-height:1.9}
+
+  .read-bar{
+    position:sticky; top:0; z-index:30;
+    background:rgba(255,253,246,.95); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    padding:calc(8px + env(safe-area-inset-top)) 8px 8px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .icon-btn{
+    border:none; background:transparent; color:var(--green);
+    min-width:48px; min-height:48px; border-radius:12px;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    font-size:15px; line-height:1.9; padding:4px 10px;
+  }
+  .icon-btn:active{background:var(--green-soft)}
+  .read-bar .grow{flex:1}
+  article.story{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:24px 20px 28px; margin-top:16px;
+  }
+  article.story h1{font-size:26px; line-height:2; color:var(--green-deep); margin:0 0 6px}
+  .story-meta{display:flex; gap:8px; flex-wrap:wrap; align-items:center; color:var(--muted); font-size:14px; line-height:1.9; margin-bottom:8px}
+  .story-rule{border:none; border-top:2px solid var(--gold-soft); margin:14px 0 18px}
+  .story-body{font-size:19px; line-height:2.25; color:var(--ink); overflow-wrap:break-word}
+  .story-body p{margin:0 0 18px}
+  .story-body h2{font-size:22px; color:var(--green); line-height:2; margin:30px 0 12px}
+  .story-body h3{font-size:20px; color:var(--green); line-height:2; margin:26px 0 10px}
+  .story-body img{border-radius:12px; height:auto; display:block; margin:14px auto}
+  .story-body a{color:var(--green); text-decoration:underline; text-underline-offset:4px}
+  .story-body blockquote{
+    margin:18px 0; padding:12px 18px; background:var(--paper2);
+    border-inline-start:4px solid var(--gold); border-radius:10px;
+  }
+  .story-body ul,.story-body ol{padding-inline-start:26px; margin:0 0 18px}
+  .story-body li{margin-bottom:8px}
+  .story-body table{border-collapse:collapse; width:100%; margin:14px 0; font-size:16px}
+  .story-body td,.story-body th{border:1px solid var(--line); padding:8px 10px}
+  .story-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:24px}
+  .story-actions .btn{flex:1; text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center}
+  .next-prev{display:flex; gap:10px; margin-top:16px}
+  .next-prev button{
+    flex:1; background:var(--card); border:1px solid var(--line); border-radius:14px;
+    box-shadow:var(--shadow); padding:12px 14px; text-align:right; min-height:56px;
+    font-size:15px; color:var(--ink); line-height:1.95;
+  }
+  .next-prev .np-label{color:var(--gold); font-size:13px; display:block}
+
+  .more-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:20px; margin-bottom:16px;
+  }
+  .more-card h2{margin:0 0 8px; font-size:20px; color:var(--green-deep); line-height:1.9}
+  .more-card p{margin:0 0 10px; color:var(--muted); font-size:16px; line-height:2.15}
+  .link-list{display:flex; flex-direction:column}
+  .link-row{
+    display:flex; align-items:center; gap:12px; padding:12px 4px; min-height:52px;
+    border-bottom:1px dashed var(--line); text-decoration:none; color:var(--ink);
+    font-size:16px; line-height:1.9; background:none; border-top:none; border-inline:none;
+    width:100%; text-align:right;
+  }
+  .link-row:last-child{border-bottom:none}
+  .link-row .grow{flex:1}
+  .link-row .arrow{color:var(--gold)}
+  .foot-note{text-align:center; color:var(--muted); font-size:14px; line-height:2; padding:10px 0 4px}
+
+  nav.bottom{
+    position:fixed; bottom:0; inset-inline:0; z-index:30;
+    background:rgba(255,253,246,.97); backdrop-filter:blur(6px);
+    border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  nav.bottom .nav-inner{max-width:760px; margin:0 auto; display:flex}
+  nav.bottom button{
+    flex:1; border:none; background:transparent; color:var(--muted);
+    min-height:62px; padding:8px 4px 6px;
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    font-size:14px; line-height:1.7; position:relative;
+  }
+  nav.bottom button.active{color:var(--green); font-weight:700}
+  nav.bottom button.active::before{
+    content:""; position:absolute; top:0; width:34px; height:3px;
+    border-radius:0 0 4px 4px; background:var(--gold);
+  }
+  body.reading nav.bottom{display:none}
+
+  .toast{
+    position:fixed; bottom:calc(84px + env(safe-area-inset-bottom)); inset-inline:0;
+    display:flex; justify-content:center; z-index:50; pointer-events:none;
+    padding:0 16px;
+  }
+  .toast span{
+    background:var(--green-deep); color:#FFF6DC; border-radius:999px;
+    padding:8px 22px; font-size:15px; line-height:1.9; box-shadow:var(--shadow);
+    opacity:0; transform:translateY(8px); transition:opacity .25s, transform .25s;
+    max-width:100%; text-align:center;
+  }
+  .toast.show span{opacity:1; transform:none}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 512 512"><rect width="512" height="512" fill="#0B4F4A"/><path d="M256 356 C196 322 132 310 82 324 L82 164 C132 150 196 162 256 196 C316 162 380 150 430 164 L430 324 C380 310 316 322 256 356 Z" fill="#B98A2F"/><path d="M256 340 C202 310 144 300 98 312 L98 176 C144 164 202 174 256 204 Z" fill="#FFF7E0"/><path d="M256 340 C310 310 368 300 414 312 L414 176 C368 164 310 174 256 204 Z" fill="#FFFDF6"/><path d="M256 204 L256 340" stroke="#B98A2F" stroke-width="7" stroke-linecap="round"/><path d="M392 84 C352 96 322 132 312 178 C306 206 308 232 316 252 C330 224 356 196 384 172 C408 151 420 118 392 84 Z" fill="#E7C66B"/></svg>
+    </div>
+    <div class="brand-text">
+      <div class="brand-name">سکون بیان</div>
+      <div class="brand-tag" dir="ltr">Read • Reflect • Be Happy</div>
+    </div>
+    <span class="badge" id="offlineBadge" hidden>آف لائن — محفوظ کہانیاں</span>
+  </header>
+
+  <main id="main">
+    <!-- ===== Home ===== -->
+    <section id="view-home">
+      <div class="intro">
+        <h1>السلام علیکم، خوش آمدید</h1>
+        <p>کہانیاں، آیات اور دل کا سکون — اب آپ کے فون میں محفوظ۔ انٹرنیٹ نہ بھی ہو تو پڑھ سکتے ہیں، اور جب نیٹ ملے گا تو نئی کہانیاں خود آ جائیں گی۔</p>
+        <div class="status-line">
+          <span class="grow" id="syncStatus">کہانیاں دیکھی جا رہی ہیں…</span>
+          <button class="btn ghost" id="refreshBtn" type="button">تازہ کاری کریں</button>
+        </div>
+      </div>
+      <div class="filter-banner" id="filterBanner" hidden>
+        <span class="grow" id="filterText"></span>
+        <button type="button" id="filterClear">تمام کہانیاں دکھائیں</button>
+      </div>
+      <h2 class="section-title" id="homeTitle">تازہ کہانیاں</h2>
+      <div id="homeContent"></div>
+    </section>
+
+    <!-- ===== Categories ===== -->
+    <section id="view-cats" hidden>
+      <h2 class="section-title">زمرے</h2>
+      <div id="catsContent"></div>
+    </section>
+
+    <!-- ===== Search ===== -->
+    <section id="view-search" hidden>
+      <h2 class="section-title">تلاش</h2>
+      <div class="search-box">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8L19 20.5 20.5 19zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        <input id="searchInput" type="search" placeholder="کہانی تلاش کریں…" aria-label="کہانی تلاش کریں" autocomplete="off">
+      </div>
+      <p class="search-count" id="searchCount"></p>
+      <div id="searchContent"></div>
+    </section>
+
+    <!-- ===== More / About ===== -->
+    <section id="view-more" hidden>
+      <h2 class="section-title">مزید</h2>
+
+      <div class="more-card" id="installCard">
+        <h2>ایپ انسٹال کریں</h2>
+        <p id="installText">اس ایپ کو فون میں انسٹال کر لیں، پھر ساری کہانیاں انٹرنیٹ کے بغیر بھی پڑھ سکیں گے۔ نئی کہانیاں نیٹ ملنے پر خود آ جائیں گی۔</p>
+        <button class="btn" id="installBtn" type="button" hidden>انسٹال کریں</button>
+        <p id="installHow">کروم میں اوپر ⋮ مینو کھولیں اور «Install app» یا «Add to Home Screen» دبائیں۔</p>
+      </div>
+
+      <div class="more-card">
+        <h2>سکون بیان کے بارے میں</h2>
+        <p>سکون بیان اردو کہانیوں، قرآنی آیات اور دل کو سکون دینے والی تحریروں کا بلاگ ہے۔ یہ ایپ بلاگ کی ساری کہانیاں آپ کے فون میں محفوظ کر لیتی ہے، تاکہ سفر میں، گاؤں میں یا نیٹ نہ ہونے پر بھی پڑھ سکیں۔</p>
+        <div class="link-list">
+          <a class="link-row" href="https://sukoonbayaan.blogspot.com/" target="_blank" rel="noopener"><span class="grow">بلاگ کھولیں</span><span class="arrow">‹</span></a>
+          <a class="link-row" href="https://t.me/SukoonBayaanUrdu" target="_blank" rel="noopener"><span class="grow">ٹیلی گرام چینل</span><span class="arrow">‹</span></a>
+          <a class="link-row" href="https://nadeemelectrical02-maker.github.io/calculator/" target="_blank" rel="noopener"><span class="grow">991 پرو میکس کیلکولیٹر</span><span class="arrow">‹</span></a>
+        </div>
+      </div>
+
+      <div class="more-card">
+        <h2>محفوظ کہانیاں</h2>
+        <p id="moreSyncInfo">ابھی معلومات لوڈ ہو رہی ہیں…</p>
+        <button class="btn ghost" id="refreshBtn2" type="button">ابھی تازہ کاری کریں</button>
+      </div>
+
+      <p class="foot-note">سکون بیان<br><span dir="ltr">Read • Reflect • Be Happy</span></p>
+    </section>
+
+    <!-- ===== Reading ===== -->
+    <section id="view-read" hidden>
+      <div class="read-bar">
+        <button class="icon-btn" id="backBtn" type="button" aria-label="واپس">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4L15.2 12z"/></svg>
+          واپس
+        </button>
+        <span class="grow"></span>
+        <button class="icon-btn" id="shareBtn" type="button" aria-label="شیئر کریں">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8L8.9 12.7a3.3 3.3 0 0 0 0-1.4l7-4.1c.6.5 1.3.8 2.1.8a3 3 0 1 0-3-3c0 .3 0 .5.1.8l-7 4.1a3 3 0 1 0 0 4.2l7.1 4.2c-.1.2-.1.5-.1.7a3 3 0 1 0 2.9-2.9z"/></svg>
+          شیئر
+        </button>
+      </div>
+      <div id="readContent"></div>
+    </section>
+  </main>
+
+  <nav class="bottom" aria-label="ایپ مینو">
+    <div class="nav-inner">
+      <button type="button" data-view="home" class="active">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6h-2v6H7a1 1 0 0 1-1-1v-9H3z"/></svg>
+        گھر
+      </button>
+      <button type="button" data-view="cats">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+        زمرے
+      </button>
+      <button type="button" data-view="search">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8L19 20.5 20.5 19zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        تلاش
+      </button>
+      <button type="button" data-view="more">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+        مزید
+      </button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
+</div>
+<script>
+'use strict';
+/* ================= CORE START (pure functions, node-tested) ================= */
+var SBCore = (function () {
+
+  var URDU_MONTHS = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function decodeEntities(s) {
+    return String(s == null ? '' : s)
+      .replace(/&#x([0-9a-fA-F]+);/g, function (m, h) { return String.fromCodePoint(parseInt(h, 16)); })
+      .replace(/&#(\d+);/g, function (m, d) { return String.fromCodePoint(parseInt(d, 10)); })
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&');
+  }
+
+  /* Urdu-aware normalization for search: strip vowel marks/tatweel,
+     unify Arabic/Urdu letter variants, fold digits and case. */
+  function normalizeText(s) {
+    s = String(s == null ? '' : s);
+    s = s.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+    s = s.replace(/ي/g, 'ی').replace(/ى/g, 'ی').replace(/ئ/g, 'ی')
+         .replace(/ك/g, 'ک')
+         .replace(/ة/g, 'ہ').replace(/ھ/g, 'ہ')
+         .replace(/[أإآ]/g, 'ا')
+         .replace(/ؤ/g, 'و');
+    s = s.replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); });
+    s = s.replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); });
+    return s.toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function stripTags(html) {
+    var s = String(html == null ? '' : html);
+    s = s.replace(/<!--[\s\S]*?-->/g, ' ');
+    s = s.replace(/<(script|style)[\s\S]*?<\/\1\s*>/gi, ' ');
+    s = s.replace(/<\/(p|div|h[1-6]|li|tr|blockquote)>/gi, '\n');
+    s = s.replace(/<br\s*\/?>/gi, '\n');
+    s = s.replace(/<[^>]*>/g, ' ');
+    s = decodeEntities(s);
+    return s.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+  }
+
+  /* ---------- HTML sanitizer (allowlist, string-based, no DOM needed) ---------- */
+  var ALLOWED_TAGS = {
+    p:1, br:1, hr:1, h2:1, h3:1, h4:1, h5:1, h6:1, div:1, span:1,
+    img:1, a:1, b:1, strong:1, i:1, em:1, u:1, s:1, small:1, sup:1, sub:1,
+    ul:1, ol:1, li:1, blockquote:1, figure:1, figcaption:1,
+    table:1, thead:1, tbody:1, tfoot:1, tr:1, td:1, th:1, caption:1
+  };
+  var DROP_CONTENT_TAGS = {
+    script:1, style:1, iframe:1, object:1, form:1, textarea:1, select:1,
+    title:1, noscript:1, template:1, svg:1, math:1, video:1, audio:1,
+    button:1, head:1, frameset:1, applet:1, canvas:1
+  };
+  var VOID_TAGS = { br:1, hr:1, img:1 };
+  var GLOBAL_ATTRS = { dir:1, lang:1, 'class':1, title:1, style:1 };
+  var TAG_ATTRS = {
+    a: { href:1 },
+    img: { src:1, alt:1 },
+    td: { colspan:1, rowspan:1 },
+    th: { colspan:1, rowspan:1 },
+    ol: { start:1 },
+    li: { value:1 }
+  };
+
+  function cleanUrl(raw, allowDataImage) {
+    if (raw == null) return null;
+    var url = decodeEntities(String(raw)).replace(/[\u0000-\u0020\u007F]/g, '');
+    if (!url) return null;
+    if (url.indexOf('//') === 0) url = 'https:' + url;
+    if (/^https?:\/\//i.test(url)) return url;
+    if (/^mailto:/i.test(url)) return url;
+    if (url.charAt(0) === '#') return url;
+    if (allowDataImage && /^data:image\/(png|jpe?g|gif|webp|svg\+xml);/i.test(url)) return url;
+    return null;
+  }
+
+  function cleanStyle(raw) {
+    var out = [];
+    String(raw || '').split(';').forEach(function (decl) {
+      var idx = decl.indexOf(':');
+      if (idx < 1) return;
+      var prop = decl.slice(0, idx).trim().toLowerCase();
+      var val = decl.slice(idx + 1).trim();
+      if (!prop || !val) return;
+      if (prop === 'position' || prop === 'z-index' || prop === 'behavior') return;
+      var low = val.toLowerCase();
+      if (low.indexOf('expression(') !== -1 || low.indexOf('javascript:') !== -1 ||
+          low.indexOf('vbscript:') !== -1 || low.indexOf('-moz-binding') !== -1) return;
+      if (low.indexOf('url(') !== -1 &&
+          !/url\(\s*['"]?(https?:\/\/|data:image\/)/i.test(val)) return;
+      out.push(prop + ':' + val);
+    });
+    return out.join('; ');
+  }
+
+  /* Blogger image sizing: /s1600/ -> /s800/ keeps ayat cards legible
+     on phones at a fraction of the download size. */
+  function shrinkBloggerImage(url, maxSize) {
+    return String(url).replace(/\/(s|w)(\d{3,4})(-[a-z])?\//, function (m, kind, n) {
+      return parseInt(n, 10) > maxSize ? '/s' + maxSize + '/' : m;
+    });
+  }
+
+  function parseAttrs(attrStr) {
+    var attrs = [];
+    var re = /([a-zA-Z][a-zA-Z0-9-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+    var m;
+    while ((m = re.exec(attrStr)) !== null) {
+      var val = m[2] !== undefined ? m[2] : (m[3] !== undefined ? m[3] : (m[4] !== undefined ? m[4] : ''));
+      attrs.push({ name: m[1].toLowerCase(), value: val });
+    }
+    return attrs;
+  }
+
+  function sanitizeHtml(html) {
+    var input = String(html == null ? '' : html);
+    var out = [];
+    var dropTag = null, dropDepth = 0;
+    var tokenRe = /<!--[\s\S]*?-->|<!\[CDATA\[([\s\S]*?)\]\]>|<\/?[a-zA-Z][^>]*>?|[^<]+|</g;
+    var m;
+    while ((m = tokenRe.exec(input)) !== null) {
+      var tok = m[0];
+      if (tok.indexOf('<!--') === 0) continue;
+      if (m[1] !== undefined) { if (!dropTag) out.push(escapeHtml(m[1])); continue; }
+      if (tok.charAt(0) !== '<' || tok === '<') {
+        if (!dropTag) out.push(tok === '<' ? '&lt;' : tok);
+        continue;
+      }
+      var tagMatch = tok.match(/^<(\/?)([a-zA-Z][a-zA-Z0-9]*)([\s\S]*?)\/?>$/);
+      if (!tagMatch) { if (!dropTag) out.push(escapeHtml(tok)); continue; }
+      var closing = tagMatch[1] === '/';
+      var name = tagMatch[2].toLowerCase();
+      var attrStr = tagMatch[3] || '';
+
+      if (dropTag) {
+        if (name === dropTag) {
+          if (closing) { dropDepth--; if (dropDepth === 0) dropTag = null; }
+          else if (!/\/\s*$/.test(attrStr)) dropDepth++;
+        }
+        continue;
+      }
+      if (DROP_CONTENT_TAGS[name]) {
+        if (!closing && !/\/\s*$/.test(attrStr)) { dropTag = name; dropDepth = 1; }
+        continue;
+      }
+      if (!ALLOWED_TAGS[name]) continue; /* unwrap: drop tag, keep content */
+      if (closing) {
+        if (!VOID_TAGS[name]) out.push('</' + name + '>');
+        continue;
+      }
+      var allowed = TAG_ATTRS[name] || {};
+      var parts = [];
+      var href = null, src = null;
+      parseAttrs(attrStr).forEach(function (attr) {
+        if (attr.name.indexOf('on') === 0) return;
+        if (!GLOBAL_ATTRS[attr.name] && !allowed[attr.name]) return;
+        if (attr.name === 'style') {
+          var st = cleanStyle(decodeEntities(attr.value));
+          if (st) parts.push('style="' + escapeHtml(st) + '"');
+          return;
+        }
+        if (attr.name === 'href') { href = cleanUrl(attr.value, false); return; }
+        if (attr.name === 'src') { src = cleanUrl(attr.value, true); return; }
+        parts.push(attr.name + '="' + escapeHtml(decodeEntities(attr.value)) + '"');
+      });
+      if (name === 'a') {
+        if (href) {
+          parts.push('href="' + escapeHtml(href) + '"');
+          if (href.charAt(0) !== '#') parts.push('target="_blank"', 'rel="noopener noreferrer"');
+        }
+      }
+      if (name === 'img') {
+        if (!src) continue; /* image without a safe source: drop it */
+        src = shrinkBloggerImage(src, 800);
+        parts.push('src="' + escapeHtml(src) + '"', 'loading="lazy"', 'decoding="async"');
+      }
+      out.push('<' + name + (parts.length ? ' ' + parts.join(' ') : '') + '>');
+    }
+    return out.join('');
+  }
+
+  /* ---------- feed parsing ---------- */
+  function firstImageSrc(html) {
+    var m = String(html || '').match(/<img[^>]+src\s*=\s*["']([^"']+)["']/i);
+    return m ? decodeEntities(m[1]) : null;
+  }
+
+  function cardThumb(url) {
+    if (!url) return null;
+    var u = String(url).replace(/\/s\d+-c\//, '/s640/');
+    return shrinkBloggerImage(u, 640);
+  }
+
+  function parseEntry(entry) {
+    if (!entry) return null;
+    var title = entry.title && entry.title.$t ? entry.title.$t : '';
+    var html = (entry.content && entry.content.$t) ||
+               (entry.summary && entry.summary.$t) || '';
+    var url = null;
+    (entry.link || []).forEach(function (l) {
+      if (l.rel === 'alternate' && l.href) url = l.href;
+    });
+    var labels = [];
+    (entry.category || []).forEach(function (c) {
+      if (c && c.term && labels.indexOf(c.term) === -1) labels.push(c.term);
+    });
+    var thumb = entry['media$thumbnail'] && entry['media$thumbnail'].url
+      ? entry['media$thumbnail'].url : firstImageSrc(html);
+    var text = stripTags(html);
+    return {
+      id: (entry.id && entry.id.$t) || url || title,
+      title: title,
+      published: (entry.published && entry.published.$t) || '',
+      updated: (entry.updated && entry.updated.$t) || '',
+      labels: labels,
+      url: url || '',
+      thumb: cardThumb(thumb),
+      html: html,
+      text: text,
+      excerpt: text.length > 220 ? text.slice(0, 220).trim() + '…' : text,
+      minutes: readingMinutes(text)
+    };
+  }
+
+  function parseFeed(json) {
+    var feed = (json && json.feed) || {};
+    var posts = (feed.entry || []).map(parseEntry).filter(Boolean);
+    posts.sort(byPublishedDesc);
+    var total = feed['openSearch$totalResults'] &&
+      parseInt(feed['openSearch$totalResults'].$t, 10);
+    return { posts: posts, total: isNaN(total) ? posts.length : total };
+  }
+
+  function byPublishedDesc(a, b) {
+    return String(b.published).localeCompare(String(a.published));
+  }
+
+  /* Merge a fresh feed into stored posts.
+     Full feed (fresh count covers total) => deletions propagate.
+     Partial feed => union only, never wipe stored stories. */
+  function mergePosts(existing, fresh, total) {
+    var byId = {};
+    (existing || []).forEach(function (p) { byId[p.id] = p; });
+    var added = 0, updated = 0;
+    (fresh || []).forEach(function (p) {
+      var old = byId[p.id];
+      if (!old) added++;
+      else if (old.updated !== p.updated || old.html !== p.html || old.title !== p.title) updated++;
+      byId[p.id] = p;
+    });
+    var removed = 0;
+    var posts;
+    if (total > 0 && fresh.length >= total) {
+      var freshIds = {};
+      fresh.forEach(function (p) { freshIds[p.id] = 1; });
+      posts = fresh.slice();
+      (existing || []).forEach(function (p) { if (!freshIds[p.id]) removed++; });
+    } else {
+      posts = Object.keys(byId).map(function (k) { return byId[k]; });
+    }
+    posts.sort(byPublishedDesc);
+    return { posts: posts, added: added, updated: updated, removed: removed };
+  }
+
+  function searchPosts(posts, query) {
+    var terms = normalizeText(query).split(' ').filter(Boolean);
+    if (!terms.length) return [];
+    var scored = [];
+    (posts || []).forEach(function (p) {
+      var title = normalizeText(p.title);
+      var labels = normalizeText((p.labels || []).join(' '));
+      var text = normalizeText(p.text || '');
+      var score = 0, ok = true;
+      terms.forEach(function (t) {
+        if (title.indexOf(t) !== -1) score += 3;
+        else if (labels.indexOf(t) !== -1) score += 2;
+        else if (text.indexOf(t) !== -1) score += 1;
+        else ok = false;
+      });
+      if (ok) scored.push({ post: p, score: score });
+    });
+    scored.sort(function (a, b) {
+      return b.score - a.score || byPublishedDesc(a.post, b.post);
+    });
+    return scored.map(function (s) { return s.post; });
+  }
+
+  function labelsWithCounts(posts) {
+    var counts = {};
+    (posts || []).forEach(function (p) {
+      (p.labels || []).forEach(function (l) { counts[l] = (counts[l] || 0) + 1; });
+    });
+    return Object.keys(counts)
+      .map(function (name) { return { name: name, count: counts[name] }; })
+      .sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
+  }
+
+  function readingMinutes(text) {
+    var words = String(text || '').split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(words / 160));
+  }
+
+  function formatDate(iso) {
+    /* Use the blog's own calendar date from the ISO string, so the
+       shown date never shifts with the reader's timezone. */
+    var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) {
+      return parseInt(m[3], 10) + ' ' + URDU_MONTHS[parseInt(m[2], 10) - 1] + ' ' + m[1];
+    }
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getDate() + ' ' + URDU_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function formatDateTime(ts) {
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return '';
+    var h = d.getHours();
+    var period = h < 5 ? 'رات' : h < 12 ? 'صبح' : h < 17 ? 'دوپہر' : h < 21 ? 'شام' : 'رات';
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    var min = ('0' + d.getMinutes()).slice(-2);
+    return formatDate(d.toISOString()) + '، ' + period + ' ' + h12 + ':' + min;
+  }
+
+  function storyWord(n) { return n === 1 ? 'کہانی' : 'کہانیاں'; }
+
+  return {
+    escapeHtml: escapeHtml,
+    decodeEntities: decodeEntities,
+    normalizeText: normalizeText,
+    stripTags: stripTags,
+    sanitizeHtml: sanitizeHtml,
+    cleanUrl: cleanUrl,
+    shrinkBloggerImage: shrinkBloggerImage,
+    parseEntry: parseEntry,
+    parseFeed: parseFeed,
+    mergePosts: mergePosts,
+    searchPosts: searchPosts,
+    labelsWithCounts: labelsWithCounts,
+    readingMinutes: readingMinutes,
+    formatDate: formatDate,
+    formatDateTime: formatDateTime,
+    storyWord: storyWord
+  };
+})();
+/* ================= CORE END ================= */
+</script>
+<script>
+'use strict';
+(function () {
+  var C = SBCore;
+  var FEED_URL = 'https://sukoonbayaan.blogspot.com/feeds/posts/default' +
+    '?alt=json-in-script&max-results=500';
+
+  var state = {
+    posts: [], lastSync: 0, view: 'home', filterLabel: null,
+    currentId: null, syncing: false, syncError: false, loaded: false,
+    scrollMemory: {}
+  };
+
+  function $(id) { return document.getElementById(id); }
+  var els = {
+    badge: $('offlineBadge'), syncStatus: $('syncStatus'),
+    refreshBtn: $('refreshBtn'), refreshBtn2: $('refreshBtn2'),
+    homeContent: $('homeContent'), homeTitle: $('homeTitle'),
+    filterBanner: $('filterBanner'), filterText: $('filterText'),
+    catsContent: $('catsContent'),
+    searchInput: $('searchInput'), searchCount: $('searchCount'),
+    searchContent: $('searchContent'),
+    readContent: $('readContent'),
+    moreSyncInfo: $('moreSyncInfo'),
+    installBtn: $('installBtn'), installHow: $('installHow'),
+    installText: $('installText'),
+    toast: $('toast'), toastText: $('toastText')
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    els.toastText.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 3400);
+  }
+
+  /* ---------------- storage: IndexedDB, localStorage fallback ---------------- */
+  var store = (function () {
+    var dbPromise = null;
+    function openDb() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise(function (resolve, reject) {
+        if (!window.indexedDB) { reject(new Error('no idb')); return; }
+        var req = indexedDB.open('sukoon-bayaan-app', 1);
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          if (!db.objectStoreNames.contains('posts')) db.createObjectStore('posts', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'k' });
+        };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error); };
+      });
+      return dbPromise;
+    }
+    function tx(db, names, mode, fn) {
+      return new Promise(function (resolve, reject) {
+        var t = db.transaction(names, mode);
+        var result;
+        fn(t, function (v) { result = v; });
+        t.oncomplete = function () { resolve(result); };
+        t.onerror = function () { reject(t.error); };
+        t.onabort = function () { reject(t.error); };
+      });
+    }
+    function idbLoad() {
+      return openDb().then(function (db) {
+        return tx(db, ['posts', 'meta'], 'readonly', function (t, done) {
+          var out = { posts: [], lastSync: 0 };
+          var pReq = t.objectStore('posts').getAll();
+          pReq.onsuccess = function () { out.posts = pReq.result || []; };
+          var mReq = t.objectStore('meta').get('lastSync');
+          mReq.onsuccess = function () {
+            out.lastSync = (mReq.result && mReq.result.v) || 0;
+            done(out);
+          };
+        });
+      });
+    }
+    function idbSave(posts, lastSync) {
+      return openDb().then(function (db) {
+        return tx(db, ['posts', 'meta'], 'readwrite', function (t) {
+          var ps = t.objectStore('posts');
+          ps.clear();
+          posts.forEach(function (p) { ps.put(p); });
+          t.objectStore('meta').put({ k: 'lastSync', v: lastSync });
+        });
+      });
+    }
+    function lsLoad() {
+      try {
+        return {
+          posts: JSON.parse(localStorage.getItem('sb-posts-v1') || '[]'),
+          lastSync: parseInt(localStorage.getItem('sb-lastsync-v1') || '0', 10) || 0
+        };
+      } catch (e) { return { posts: [], lastSync: 0 }; }
+    }
+    function lsSave(posts, lastSync) {
+      localStorage.setItem('sb-posts-v1', JSON.stringify(posts));
+      localStorage.setItem('sb-lastsync-v1', String(lastSync));
+    }
+    return {
+      load: function () {
+        return idbLoad().catch(function () { return lsLoad(); });
+      },
+      save: function (posts, lastSync) {
+        return idbSave(posts, lastSync).catch(function () {
+          try { lsSave(posts, lastSync); } catch (e) { /* storage full: keep in-memory */ }
+        });
+      }
+    };
+  })();
+
+  /* ---------------- feed sync (JSONP: Blogger feed has no CORS) ---------------- */
+  function fetchFeed() {
+    return new Promise(function (resolve, reject) {
+      var cbName = '__sbFeed' + Date.now() + Math.floor(Math.random() * 1e6);
+      var script = document.createElement('script');
+      var done = false;
+      var timer = setTimeout(function () { finish(new Error('timeout')); }, 25000);
+      function finish(err, data) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+        if (err) reject(err); else resolve(data);
+      }
+      window[cbName] = function (data) { finish(null, data); };
+      script.onerror = function () { finish(new Error('network')); };
+      script.src = FEED_URL + '&callback=' + cbName;
+      document.head.appendChild(script);
+    });
+  }
+
+  function sync(manual) {
+    if (state.syncing) return Promise.resolve();
+    if (!navigator.onLine) {
+      updateStatus();
+      if (manual) toast('انٹرنیٹ نہیں ہے — محفوظ کہانیاں پڑھ سکتے ہیں');
+      return Promise.resolve();
+    }
+    state.syncing = true;
+    updateStatus();
+    return fetchFeed().then(function (json) {
+      var parsed = C.parseFeed(json);
+      var merged = C.mergePosts(state.posts, parsed.posts, parsed.total);
+      state.posts = merged.posts;
+      state.lastSync = Date.now();
+      state.syncError = false;
+      return store.save(state.posts, state.lastSync).then(function () {
+        state.syncing = false;
+        renderAll(false);
+        if (merged.added === 1) toast('ایک نئی کہانی آ گئی ہے');
+        else if (merged.added > 1) toast(merged.added + ' نئی کہانیاں آ گئی ہیں');
+        else if (manual) toast('سب تازہ ہے، کوئی نئی کہانی نہیں');
+        prefetchImages();
+      });
+    }).catch(function () {
+      state.syncing = false;
+      state.syncError = true;
+      renderAll(false);
+      if (manual) toast('تازہ کاری نہیں ہو سکی — انٹرنیٹ دیکھیں');
+    });
+  }
+
+  /* Quietly cache story images so reading stays complete offline.
+     Newest stories first, capped, skipped on data-saver / slow links. */
+  var prefetching = false;
+  function prefetchImages() {
+    if (prefetching || !navigator.onLine) return;
+    var conn = navigator.connection;
+    if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
+    var urls = [];
+    var seen = {};
+    state.posts.forEach(function (p) {
+      if (p.thumb && !seen[p.thumb]) { seen[p.thumb] = 1; urls.push(p.thumb); }
+    });
+    state.posts.slice(0, 12).forEach(function (p) {
+      var re = /<img[^>]+src\s*=\s*["']([^"']+)["']/gi, m;
+      while ((m = re.exec(p.html || '')) !== null) {
+        var u = C.shrinkBloggerImage(C.decodeEntities(m[1]), 800);
+        if (/^https?:\/\//i.test(u) && !seen[u]) { seen[u] = 1; urls.push(u); }
+      }
+    });
+    urls = urls.slice(0, 140);
+    if (!urls.length) return;
+    prefetching = true;
+    var i = 0;
+    (function next() {
+      if (i >= urls.length || !navigator.onLine) { prefetching = false; return; }
+      fetch(urls[i++], { mode: 'no-cors' })
+        .catch(function () { return null; })
+        .then(function () { setTimeout(next, 120); });
+    })();
+  }
+
+  /* ---------------- rendering ---------------- */
+  function cardHtml(p) {
+    var thumb = p.thumb
+      ? '<img class="card-thumb" src="' + C.escapeHtml(p.thumb) + '" alt="" loading="lazy" decoding="async">'
+      : '<span class="card-thumb placeholder" aria-hidden="true">س</span>';
+    var chip = p.labels && p.labels.length
+      ? '<span class="chip">' + C.escapeHtml(p.labels[0]) + '</span>' : '';
+    return '<button type="button" class="card" data-open="' + C.escapeHtml(p.id) + '">' +
+      thumb +
+      '<span class="card-body">' +
+        '<span class="card-title">' + C.escapeHtml(p.title) + '</span>' +
+        '<span class="card-excerpt">' + C.escapeHtml(p.excerpt) + '</span>' +
+        '<span class="card-meta"><span>' + C.escapeHtml(C.formatDate(p.published)) + '</span>' +
+        chip + '<span>' + p.minutes + ' منٹ کا مطالعہ</span></span>' +
+      '</span></button>';
+  }
+
+  function stateHtml(icon, lines, retry) {
+    return '<div class="state"><span class="big" aria-hidden="true">' + icon + '</span>' +
+      lines.map(function (l) { return '<div>' + C.escapeHtml(l) + '</div>'; }).join('') +
+      (retry ? '<button type="button" class="btn" data-retry="1">دوبارہ کوشش کریں</button>' : '') +
+      '</div>';
+  }
+
+  function visiblePosts() {
+    if (!state.filterLabel) return state.posts;
+    return state.posts.filter(function (p) {
+      return (p.labels || []).indexOf(state.filterLabel) !== -1;
+    });
+  }
+
+  function renderHome() {
+    els.filterBanner.hidden = !state.filterLabel;
+    if (state.filterLabel) {
+      els.filterText.textContent = 'زمرہ: ' + state.filterLabel;
+      els.homeTitle.textContent = state.filterLabel;
+    } else {
+      els.homeTitle.textContent = 'تازہ کہانیاں';
+    }
+    if (!state.loaded || (state.syncing && !state.posts.length)) {
+      els.homeContent.innerHTML =
+        '<div class="state"><div class="spinner" aria-hidden="true"></div>' +
+        '<div>کہانیاں لائی جا رہی ہیں…</div>' +
+        '<div>پہلی دفعہ تھوڑا وقت لگ سکتا ہے۔</div></div>';
+      return;
+    }
+    if (!state.posts.length) {
+      els.homeContent.innerHTML = !navigator.onLine
+        ? stateHtml('✎', [
+            'پہلی دفعہ کہانیاں لانے کے لیے انٹرنیٹ چاہیے۔',
+            'انٹرنیٹ جوڑ کر دوبارہ کوشش کریں، پھر ساری کہانیاں فون میں محفوظ ہو جائیں گی۔'
+          ], true)
+        : stateHtml('✎', [
+            'کہانیاں نہیں آ سکیں۔',
+            'انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔'
+          ], true);
+      return;
+    }
+    var list = visiblePosts();
+    if (!list.length) {
+      els.homeContent.innerHTML = stateHtml('✎', ['اس زمرے میں ابھی کوئی کہانی نہیں۔'], false);
+      return;
+    }
+    els.homeContent.innerHTML = '<div class="cards">' + list.map(cardHtml).join('') + '</div>';
+  }
+
+  function renderCats() {
+    if (!state.posts.length) {
+      els.catsContent.innerHTML = stateHtml('✎',
+        ['ابھی کوئی زمرہ نہیں — کہانیاں آتے ہی یہاں نظر آئیں گے۔'], false);
+      return;
+    }
+    var cats = C.labelsWithCounts(state.posts);
+    var all = '<button type="button" class="cat-row" data-cat="">' +
+      '<span class="grow">تمام کہانیاں</span>' +
+      '<span class="cat-count">' + state.posts.length + '</span></button>';
+    els.catsContent.innerHTML = '<div class="cat-list">' + all + cats.map(function (c) {
+      return '<button type="button" class="cat-row" data-cat="' + C.escapeHtml(c.name) + '">' +
+        '<span class="grow">' + C.escapeHtml(c.name) + '</span>' +
+        '<span class="cat-count">' + c.count + '</span></button>';
+    }).join('') + '</div>';
+  }
+
+  function renderSearch() {
+    var q = els.searchInput.value.trim();
+    if (!q) {
+      els.searchCount.textContent = '';
+      els.searchContent.innerHTML = stateHtml('✎',
+        ['اوپر کوئی لفظ لکھیں، کہانیاں یہیں آ جائیں گی۔'], false);
+      return;
+    }
+    var results = C.searchPosts(state.posts, q);
+    if (!results.length) {
+      els.searchCount.textContent = '';
+      els.searchContent.innerHTML = stateHtml('✎',
+        ['کوئی کہانی نہیں ملی — کوئی اور لفظ آزمائیں۔'], false);
+      return;
+    }
+    els.searchCount.textContent = results.length === 1
+      ? 'ایک کہانی ملی'
+      : results.length + ' ' + C.storyWord(results.length) + ' ملیں';
+    els.searchContent.innerHTML =
+      '<div class="cards">' + results.map(cardHtml).join('') + '</div>';
+  }
+
+  function renderMore() {
+    if (!state.posts.length) {
+      els.moreSyncInfo.textContent =
+        'ابھی کہانیاں محفوظ نہیں ہوئیں۔ انٹرنیٹ جوڑ کر تازہ کاری کریں۔';
+      return;
+    }
+    var n = state.posts.length;
+    els.moreSyncInfo.innerHTML =
+      C.escapeHtml(n + ' ' + C.storyWord(n) + ' اس فون میں محفوظ ' + (n === 1 ? 'ہے' : 'ہیں') + '۔') +
+      '<br>آخری تازہ کاری: ' + C.escapeHtml(C.formatDateTime(state.lastSync));
+  }
+
+  function updateStatus() {
+    var offline = !navigator.onLine;
+    els.badge.hidden = !offline;
+    els.refreshBtn.disabled = state.syncing;
+    els.refreshBtn2.disabled = state.syncing;
+    var n = state.posts.length;
+    if (state.syncing) {
+      els.syncStatus.textContent = n
+        ? 'نئی کہانیاں دیکھی جا رہی ہیں…'
+        : 'کہانیاں لائی جا رہی ہیں…';
+    } else if (!n) {
+      els.syncStatus.textContent = offline
+        ? 'آف لائن ہیں — پہلی دفعہ انٹرنیٹ چاہیے'
+        : 'ابھی کہانیاں محفوظ نہیں ہوئیں';
+    } else if (state.syncError) {
+      els.syncStatus.textContent =
+        n + ' ' + C.storyWord(n) + ' محفوظ ' + (n === 1 ? 'ہے' : 'ہیں') +
+        ' · تازہ کاری نہیں ہو سکی';
+    } else {
+      els.syncStatus.textContent =
+        n + ' ' + C.storyWord(n) + ' محفوظ ' + (n === 1 ? 'ہے' : 'ہیں') +
+        (state.lastSync ? ' · آخری تازہ کاری: ' + C.formatDateTime(state.lastSync) : '');
+    }
+  }
+
+  function renderAll(scrollTop) {
+    renderHome(); renderCats(); renderSearch(); renderMore(); updateStatus();
+    if (scrollTop) window.scrollTo(0, 0);
+  }
+
+  /* ---------------- navigation ---------------- */
+  function showView(name) {
+    state.scrollMemory[state.view] = window.scrollY;
+    state.view = name;
+    ['home', 'cats', 'search', 'more', 'read'].forEach(function (v) {
+      $('view-' + v).hidden = v !== name;
+    });
+    document.body.classList.toggle('reading', name === 'read');
+    document.querySelectorAll('nav.bottom button').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-view') === name);
+    });
+    if (name === 'search') {
+      renderSearch();
+      setTimeout(function () { els.searchInput.focus(); }, 60);
+    }
+    window.scrollTo(0, state.scrollMemory[name] || 0);
+  }
+
+  function findPost(id) {
+    for (var i = 0; i < state.posts.length; i++) {
+      if (state.posts[i].id === id) return { post: state.posts[i], index: i };
+    }
+    return null;
+  }
+
+  function openStory(id) {
+    var found = findPost(id);
+    if (!found) return;
+    var p = found.post;
+    state.currentId = id;
+    var chips = (p.labels || []).map(function (l) {
+      return '<span class="chip">' + C.escapeHtml(l) + '</span>';
+    }).join('');
+    var newer = state.posts[found.index - 1];
+    var older = state.posts[found.index + 1];
+    var nav = '';
+    if (newer || older) {
+      nav = '<div class="next-prev">' +
+        (older
+          ? '<button type="button" data-open="' + C.escapeHtml(older.id) + '">' +
+            '<span class="np-label">اگلی کہانی</span>' + C.escapeHtml(older.title) + '</button>'
+          : '') +
+        (newer
+          ? '<button type="button" data-open="' + C.escapeHtml(newer.id) + '">' +
+            '<span class="np-label">پچھلی کہانی</span>' + C.escapeHtml(newer.title) + '</button>'
+          : '') +
+        '</div>';
+    }
+    els.readContent.innerHTML =
+      '<article class="story">' +
+        '<h1>' + C.escapeHtml(p.title) + '</h1>' +
+        '<div class="story-meta"><span>' + C.escapeHtml(C.formatDate(p.published)) + '</span>' +
+        '<span>' + p.minutes + ' منٹ کا مطالعہ</span>' + chips + '</div>' +
+        '<hr class="story-rule">' +
+        '<div class="story-body">' + C.sanitizeHtml(p.html) + '</div>' +
+        '<div class="story-actions">' +
+          '<button type="button" class="btn" id="shareBtn2">شیئر کریں</button>' +
+          (p.url
+            ? '<a class="btn ghost" href="' + C.escapeHtml(p.url) +
+              '" target="_blank" rel="noopener">بلاگ پر پڑھیں</a>'
+            : '') +
+        '</div>' +
+      '</article>' + nav;
+    showView('read');
+    window.scrollTo(0, 0);
+    var sb = $('shareBtn2');
+    if (sb) sb.addEventListener('click', shareCurrent);
+  }
+
+  function shareCurrent() {
+    var found = findPost(state.currentId);
+    if (!found) return;
+    var p = found.post;
+    var data = { title: p.title, text: p.title + ' — سکون بیان', url: p.url || location.href };
+    if (navigator.share) {
+      navigator.share(data).catch(function () { /* user cancelled */ });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(data.url).then(function () {
+        toast('لنک نقل ہو گیا');
+      }).catch(function () { toast(data.url); });
+    } else {
+      toast(data.url);
+    }
+  }
+
+  /* ---------------- events ---------------- */
+  document.querySelectorAll('nav.bottom button').forEach(function (b) {
+    b.addEventListener('click', function () { showView(b.getAttribute('data-view')); });
+  });
+  document.addEventListener('click', function (e) {
+    var open = e.target.closest('[data-open]');
+    if (open) { openStory(open.getAttribute('data-open')); return; }
+    var cat = e.target.closest('[data-cat]');
+    if (cat) {
+      state.filterLabel = cat.getAttribute('data-cat') || null;
+      renderHome();
+      showView('home');
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (e.target.closest('[data-retry]')) sync(true);
+  });
+  $('filterClear').addEventListener('click', function () {
+    state.filterLabel = null;
+    renderHome();
+  });
+  $('backBtn').addEventListener('click', function () { showView('home'); });
+  $('shareBtn').addEventListener('click', shareCurrent);
+  els.refreshBtn.addEventListener('click', function () { sync(true); });
+  els.refreshBtn2.addEventListener('click', function () { sync(true); });
+  var searchTimer = null;
+  els.searchInput.addEventListener('input', function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(renderSearch, 140);
+  });
+  window.addEventListener('online', function () { updateStatus(); sync(false); });
+  window.addEventListener('offline', updateStatus);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && navigator.onLine &&
+        Date.now() - state.lastSync > 30 * 60 * 1000) sync(false);
+  });
+
+  /* ---------------- install prompt ---------------- */
+  var deferredPrompt = null;
+  var standalone = window.matchMedia &&
+    window.matchMedia('(display-mode: standalone)').matches;
+  if (standalone || window.navigator.standalone) {
+    els.installText.textContent =
+      'ایپ آپ کے فون میں انسٹال ہے۔ کہانیاں انٹرنیٹ کے بغیر بھی پڑھ سکتے ہیں، اور نئی کہانیاں نیٹ ملنے پر خود آ جاتی ہیں۔';
+    els.installHow.hidden = true;
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    els.installBtn.hidden = false;
+    els.installHow.hidden = true;
+  });
+  els.installBtn.addEventListener('click', function () {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function (choice) {
+      if (choice && choice.outcome === 'accepted') toast('ایپ انسٹال ہو گئی، مبارک ہو');
+      deferredPrompt = null;
+      els.installBtn.hidden = true;
+    });
+  });
+  window.addEventListener('appinstalled', function () {
+    els.installBtn.hidden = true;
+    els.installHow.hidden = true;
+    els.installText.textContent =
+      'ایپ آپ کے فون میں انسٹال ہے۔ کہانیاں انٹرنیٹ کے بغیر بھی پڑھ سکتے ہیں، اور نئی کہانیاں نیٹ ملنے پر خود آ جاتی ہیں۔';
+  });
+
+  /* ---------------- service worker (offline shell) ---------------- */
+  if ('serviceWorker' in navigator &&
+      (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {
+        /* offline shell is a bonus; the app still works online */
+      });
+    });
+  }
+
+  /* ---------------- start ---------------- */
+  renderAll(false);
+  store.load().then(function (saved) {
+    state.posts = (saved.posts || []).slice().sort(function (a, b) {
+      return String(b.published).localeCompare(String(a.published));
+    });
+    state.lastSync = saved.lastSync || 0;
+    state.loaded = true;
+    renderAll(false);
+    if (navigator.onLine) sync(false);
+    else updateStatus();
+  }).catch(function () {
+    state.loaded = true;
+    renderAll(false);
+    if (navigator.onLine) sync(false);
+  });
+})();
+</script>
+</body>
+</html>
