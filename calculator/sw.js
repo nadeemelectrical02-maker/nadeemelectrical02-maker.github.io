@@ -1,5 +1,5 @@
 /* 991 Pro Max — offline service worker (Sukoon Bayaan) */
-var CACHE = '991-pro-max-v1';
+var CACHE = '991-pro-max-v2';
 var ASSETS = [
   './',
   'index.html',

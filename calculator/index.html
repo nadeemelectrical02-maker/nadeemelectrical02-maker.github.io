@@ -137,6 +137,8 @@
   .p991-const span{display:block;font-size:12.5px;font-weight:750;margin-top:2px}
   .p991-const small{display:block;color:var(--muted);font-size:11.5px;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
   .p991-footer{color:var(--muted);font-family:Georgia,"Times New Roman",serif;font-size:12.5px;font-style:italic;text-align:center;margin:16px 0 0;line-height:1.5}
+  .p991-blog-link{color:var(--brand);font-weight:700;font-style:normal;text-decoration:none}
+  .p991-blog-link:hover{text-decoration:underline}
   @media(max-width:900px){
     .p991-main{grid-template-columns:1fr}
     .p991-panel{order:2}
@@ -270,6 +272,7 @@
     .p991-key.op{font-size:clamp(15px,2.8dvh,20px)}
     .p991-key.eq{font-size:clamp(18px,3.4dvh,24px)}
     .p991-note{display:none}
+    .p991-footer{margin:4px 0 0;font-size:11.5px;line-height:1.45}
     /* History / constants as a bottom sheet over the calculator */
     .p991-backdrop{display:block;position:absolute;inset:0;z-index:20;background:rgba(6,38,66,.5);
       opacity:0;pointer-events:none;transition:opacity .25s ease}
@@ -726,7 +729,7 @@
     </div>
   </section>
 
-  <p class="p991-footer" data-i18n="footer">Phase 2 · Application Library · Works offline after loading · No expression is sent anywhere</p>
+  <p class="p991-footer"><span data-i18n="footer">Phase 2 · Application Library · Works offline after loading · No expression is sent anywhere</span><br><a class="p991-blog-link" href="https://sukoonbayaan.blogspot.com/" target="_blank" rel="noopener">Sukoon Bayaan blog par kahaniyan parhein ›</a></p>
 </div>
 
 <script>
