@@ -1,0 +1,3171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>991 Pro Max — Advanced Scientific Calculator</title>
+<style>
+  body.p991-page{margin:0;background:#07263f}
+  body.p991-page:has(.p991-app[data-theme="light"]){background:linear-gradient(165deg,#f4faff,#d9edfd)}
+  .p991-app{
+    --bg:#07263f;--panel:rgba(13,53,87,.88);--panel2:rgba(18,64,106,.90);--display:#f2f9ff;--ink:#e8f4fe;--muted:#a9cbe8;
+    --line:#1f5484;--key:#14456f;--key2:#1a548a;--key-ink:#eef7ff;--fn:#0f3a5f;--fn2:#14456f;--fn-ink:#cfe9fd;
+    --op:#1a5c96;--op2:#2270b3;--op-ink:#ffffff;--accent:#4aa8f0;--accent2:#7cc4fa;--on-accent:#ffffff;
+    --brand:#7cc4fa;--danger:#5c322b;--danger2:#6e3d33;--danger-ink:#ffbfae;--danger-line:#7a463c;
+    --eq:#0a6fc4;--eq2:#1288e6;--eq-ink:#ffffff;
+    --field:#0a2c4c;--field-ink:#e8f4fe;--display-ink:#0b3a66;--display-muted:#5b7d9e;
+    --memory-bg:#0f3a5f;--memory-ink:#cfe9fd;--tab-bg:#0a2c4c;
+    --wave1:#0e4472;--wave2:#12588f;--wave3:#1770b8;--wave4:#0a7de0;
+    --wave-line:rgba(190,228,253,.55);--ring:rgba(124,196,250,.32);
+    --shadow:0 24px 55px rgba(2,20,40,.45);
+    box-sizing:border-box;width:min(1180px,100%);margin:0 auto;padding:clamp(10px,2.5vw,28px);
+    color:var(--ink);font-family:"Trebuchet MS","Segoe UI",Verdana,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+    background:radial-gradient(circle at 106% 8%,transparent 64px,var(--ring) 65px,transparent 66px,transparent 98px,var(--ring) 99px,transparent 100px,transparent 132px,var(--ring) 133px,transparent 134px),
+               radial-gradient(760px 460px at 12% -10%,rgba(47,155,240,.18),transparent 62%),
+               radial-gradient(720px 500px at 96% 2%,rgba(18,136,230,.14),transparent 60%),
+               linear-gradient(160deg,#0a3357,var(--bg) 58%,#051c30);
+    border-radius:28px;
+  }
+  .p991-app[data-theme="light"]{
+    --bg:#eaf5fe;--panel:rgba(255,255,255,.86);--panel2:rgba(242,249,255,.90);--display:#ffffff;--ink:#123c63;--muted:#476b8f;
+    --line:#c4e0f5;--key:#e8f3fd;--key2:#ffffff;--key-ink:#123c63;--fn:#d3eafd;--fn2:#e6f3fe;--fn-ink:#0d4a7a;
+    --op:#a9d6fa;--op2:#c9e7fd;--op-ink:#0a4d85;--accent:#0a6fc4;--accent2:#4aa8f0;--on-accent:#ffffff;
+    --brand:#0a6fc4;--danger:#fbdcd2;--danger2:#fde9e2;--danger-ink:#a83a24;--danger-line:#eeb9a8;
+    --eq:#0a6fc4;--eq2:#1288e6;--eq-ink:#ffffff;
+    --field:#ffffff;--field-ink:#123c63;--display-ink:#0b3a66;--display-muted:#5b7d9e;
+    --memory-bg:#e3f1fd;--memory-ink:#0d4a7a;--tab-bg:#e3f1fd;
+    --wave1:#bfe3fb;--wave2:#8ec9f7;--wave3:#4aa8f0;--wave4:#0a7de0;
+    --wave-line:rgba(255,255,255,.9);--ring:rgba(124,196,250,.55);
+    --shadow:0 18px 42px rgba(20,90,150,.16);
+    background:radial-gradient(circle at 106% 8%,transparent 64px,var(--ring) 65px,transparent 66px,transparent 98px,var(--ring) 99px,transparent 100px,transparent 132px,var(--ring) 133px,transparent 134px),
+               radial-gradient(760px 460px at 12% -10%,rgba(255,255,255,.9),transparent 62%),
+               radial-gradient(720px 500px at 96% 2%,rgba(174,220,251,.55),transparent 60%),
+               linear-gradient(165deg,#ffffff,#eef7fe 45%,#d9edfd);
+  }
+  .p991-app *{box-sizing:border-box}
+  .p991-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:2px 2px 18px}
+  .p991-brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .p991-mark{width:52px;height:52px;flex:0 0 auto;border-radius:17px;display:grid;place-items:center;color:var(--eq-ink);
+    background:linear-gradient(160deg,var(--eq2),var(--eq));border:1px solid var(--brand);
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:21px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 7px rgba(0,0,0,.22),0 8px 20px rgba(4,32,60,.28)}
+  .p991-brand h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,4vw,38px);line-height:1;margin:0;letter-spacing:-.025em;font-weight:700}
+  .p991-brand p{margin:6px 0 0;color:var(--brand);font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+  .p991-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .p991-btn,.p991-app select{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));
+    color:var(--ink);border-radius:999px;padding:9px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 rgba(10,60,110,.16);
+    transition:transform .12s ease,border-color .15s ease,background .15s ease,box-shadow .12s ease}
+  .p991-btn:hover,.p991-app select:hover{border-color:var(--brand);transform:translateY(-1px)}
+  .p991-btn[aria-pressed="true"]{background:linear-gradient(180deg,var(--eq2),var(--eq));border-color:var(--eq);color:var(--eq-ink)}
+  .p991-main{display:grid;grid-template-columns:minmax(0,650px) minmax(300px,1fr);gap:18px;align-items:start}
+  .p991-card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.16);padding:clamp(14px,2.4vw,22px)}
+  .p991-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .p991-mode{margin-right:auto;color:var(--brand);font-family:Georgia,"Times New Roman",serif;font-size:15px;font-style:italic;font-weight:700;letter-spacing:.02em}
+  .p991-display{background:linear-gradient(180deg,#ffffff,var(--display));border:1px solid #bcdcf6;
+    border-radius:18px;padding:14px 16px 16px;min-height:142px;color:var(--display-ink);
+    box-shadow:inset 0 2px 9px rgba(20,90,150,.20),inset 0 -1px 0 rgba(255,255,255,.75),0 1px 0 rgba(255,255,255,.14)}
+  .p991-status{display:flex;gap:7px;flex-wrap:wrap;min-height:24px;color:#0a5c9e;font-size:11px;font-weight:800;letter-spacing:.06em}
+  .p991-status span{border:1px solid rgba(10,125,224,.32);background:rgba(10,125,224,.08);border-radius:999px;padding:3px 7px}
+  .p991-expr-wrap{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;direction:ltr;text-align:right;padding:8px 0 2px}
+  .p991-expr{display:inline-block;min-width:100%;white-space:nowrap;color:#33587c;font-size:clamp(19px,3.4vw,27px);
+    line-height:1.35;font-variant-numeric:tabular-nums;outline:none}
+  .p991-expr .placeholder{color:#6b8fb5;font-size:17px}
+  .p991-caret{display:inline-block;width:2px;height:1.05em;margin:0 1px;vertical-align:-.16em;background:#0a7de0;
+    animation:p991blink 1.05s steps(1) infinite}
+  @keyframes p991blink{50%{opacity:0}}
+  .p991-result{color:var(--display-ink);font-size:clamp(34px,6vw,52px);font-weight:750;line-height:1.12;text-align:right;
+    overflow-wrap:anywhere;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+  .p991-result.small{font-size:clamp(24px,4.4vw,36px)}
+  .p991-message{min-height:20px;margin-top:7px;color:#c0452f;font-size:13px;font-weight:700;text-align:right}
+  .p991-memory{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 8px}
+  .p991-memory button,.p991-key{border:1px solid rgba(20,90,150,.22);font:inherit;cursor:pointer;
+    transition:transform .08s ease,border-color .15s ease,background .15s ease,box-shadow .08s ease,filter .15s ease;
+    user-select:none;-webkit-tap-highlight-color:transparent}
+    .p991-memory button{background:linear-gradient(180deg,var(--memory-bg),var(--panel));border-radius:10px;padding:8px 0;
+    font-size:13px;font-weight:800;color:var(--memory-ink);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 rgba(10,60,110,.20)}
+  .p991-keypad{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+  .p991-key{min-height:54px;border-radius:14px;background:linear-gradient(180deg,var(--key2),var(--key));color:var(--key-ink);
+    font-size:17px;font-weight:750;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 3px rgba(20,90,150,.14),
+      0 3px 0 rgba(10,60,110,.28),0 6px 12px rgba(10,60,110,.12)}
+  .p991-key.fn{background:linear-gradient(180deg,var(--fn2),var(--fn));color:var(--fn-ink);font-size:14.5px;font-weight:700}
+  .p991-key.op{background:linear-gradient(180deg,var(--op2),var(--op));color:var(--op-ink);font-size:19px}
+    .p991-key.eq{background:linear-gradient(180deg,var(--eq2),var(--eq));border-color:var(--eq);color:var(--eq-ink);font-size:23px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -3px 6px rgba(0,0,0,.24),
+      0 3px 0 rgba(4,32,60,.42),0 7px 14px rgba(4,32,60,.20)}
+    .p991-key.danger{background:linear-gradient(180deg,var(--danger2),var(--danger));border-color:var(--danger-line);color:var(--danger-ink)}
+  .p991-key:hover{border-color:var(--brand);filter:brightness(1.025)}
+    .p991-key:active,.p991-memory button:active{transform:translateY(2px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 2px 5px rgba(10,60,110,.18),0 1px 0 rgba(10,60,110,.24)}
+  .p991-key:focus-visible,.p991-btn:focus-visible,.p991-memory button:focus-visible,.p991-app input:focus-visible,.p991-app select:focus-visible{
+    outline:2px solid var(--brand);outline-offset:2px}
+  .p991-note{color:var(--muted);font-size:12.5px;line-height:1.55;margin:13px 2px 0}
+  .p991-note code{color:var(--accent);font-family:Georgia,"Times New Roman",serif;font-weight:700}
+  .p991-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--tab-bg);border:1px solid var(--line);
+    border-radius:16px;padding:5px;margin-bottom:14px;box-shadow:inset 0 2px 6px rgba(10,60,110,.14)}
+  .p991-tabs button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:800;border-radius:12px;padding:9px;cursor:pointer;transition:background .15s ease,color .15s ease}
+  .p991-tabs button[aria-selected="true"]{background:linear-gradient(180deg,var(--eq2),var(--eq));color:var(--eq-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 5px rgba(10,60,110,.18)}
+  .p991-panel h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;margin:0 0 4px}
+  .p991-panel .sub{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.45}
+  .p991-search{width:100%;border:1px solid var(--line);background:var(--field);color:var(--field-ink);border-radius:13px;
+    padding:11px 12px;font:inherit;margin-bottom:10px;box-shadow:inset 0 2px 6px rgba(20,90,150,.13)}
+  .p991-panel-actions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+  .p991-history{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto;display:grid;gap:8px}
+    .p991-history li{border:1px solid var(--line);border-left:4px solid var(--brand);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:14px;padding:11px 12px;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 8px rgba(10,60,110,.10);transition:transform .12s ease,border-color .15s ease}
+  .p991-history li:hover{border-color:var(--brand);transform:translateY(-1px)}
+  .p991-history .h-expr{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+  .p991-history .h-result{font-size:19px;font-weight:850;overflow-wrap:anywhere;margin-top:3px}
+  .p991-history .h-time{color:var(--muted);font-size:11px;margin-top:5px}
+  .p991-empty{border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--muted);text-align:center;font-size:13px}
+  .p991-constants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:640px;overflow:auto}
+    .p991-const{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));color:var(--ink);border-radius:14px;padding:11px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 8px rgba(10,60,110,.10);transition:transform .12s ease,border-color .15s ease;
+    text-align:left;font:inherit;cursor:pointer}
+  .p991-const:hover{border-color:var(--brand);transform:translateY(-1px)}
+  .p991-const b{display:block;font-size:19px;color:var(--accent)}
+  .p991-const span{display:block;font-size:12.5px;font-weight:750;margin-top:2px}
+  .p991-const small{display:block;color:var(--muted);font-size:11.5px;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
+  .p991-footer{color:var(--muted);font-family:Georgia,"Times New Roman",serif;font-size:12.5px;font-style:italic;text-align:center;margin:16px 0 0;line-height:1.5}
+  @media(max-width:900px){
+    .p991-main{grid-template-columns:1fr}
+    .p991-panel{order:2}
+    .p991-history,.p991-constants{max-height:420px}
+  }
+  @media(max-width:560px){
+    .p991-app{border-radius:0;padding:10px}
+    .p991-header{align-items:flex-start}
+    .p991-mark{width:44px;height:44px;border-radius:13px}
+    .p991-actions{max-width:150px}
+    .p991-keypad{gap:5px}
+    .p991-key{min-height:50px;border-radius:11px;font-size:15.5px;padding:0 1px}
+    .p991-key.fn{font-size:12.5px}
+    .p991-display{min-height:132px;padding:12px}
+    .p991-constants{grid-template-columns:1fr}
+  }
+  .p991-view[hidden]{display:none!important}
+  .p991-library .p991-card{max-width:980px;margin:0 auto}
+  .p991-app-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+  .p991-app-head h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,3.4vw,32px);margin:0;line-height:1.15;letter-spacing:-.02em}
+  .p991-app-head p{color:var(--muted);margin:6px 0 0;line-height:1.5;font-size:14px}
+  .p991-home-btn{flex:0 0 auto;margin-top:2px}
+  .p991-app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .p991-app-tile{border:1px solid var(--line);background:linear-gradient(165deg,var(--panel2),var(--panel));color:var(--ink);
+    border-radius:22px;padding:22px 16px 18px;font:inherit;cursor:pointer;text-align:center;
+    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 24px rgba(10,60,110,.16)}
+    .p991-app-tile:hover,.p991-app-tile:focus-visible{border-color:var(--brand);transform:translateY(-2px);outline:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 28px rgba(10,60,110,.20)}
+  .p991-app-icon{width:66px;height:66px;margin:0 auto 13px;border-radius:20px;display:grid;place-items:center;color:var(--eq-ink);
+    background:linear-gradient(160deg,var(--eq2),var(--eq));border:1px solid var(--brand);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 7px rgba(0,0,0,.22),0 8px 20px rgba(4,32,60,.24)}
+  .p991-app-icon svg{width:40px;height:40px}
+  .p991-app-tile b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:18px}
+  .p991-app-tile small{display:block;color:var(--muted);line-height:1.45;margin-top:6px;font-size:12.5px}
+  .p991-module{max-width:980px;margin:0 auto}
+  .p991-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
+  .p991-field{display:grid;gap:6px;color:var(--muted);font-size:13px;font-weight:700}
+  .p991-field input,.p991-field select,.p991-field textarea{width:100%;border:1px solid var(--line);background:var(--field);
+    color:var(--field-ink);border-radius:13px;padding:11px 12px;font:inherit;font-size:16px;direction:ltr;text-align:left;
+    box-shadow:inset 0 2px 6px rgba(20,90,150,.13)}
+  .p991-field textarea{min-height:92px;resize:vertical;line-height:1.5}
+  .p991-field input:focus,.p991-field select:focus,.p991-field textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .p991-subhead{font-family:Georgia,"Times New Roman",serif;font-size:17px;margin:18px 0 10px;color:var(--ink)}
+  .p991-op-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .p991-op-btn{border:1px solid rgba(20,90,150,.22);background:linear-gradient(180deg,var(--op2),var(--op));color:var(--op-ink);border-radius:13px;
+    padding:11px 15px;font:inherit;font-weight:800;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 3px 0 rgba(10,60,110,.24),0 6px 12px rgba(10,60,110,.10);
+    transition:transform .1s ease,border-color .15s ease,box-shadow .1s ease,filter .15s ease}
+  .p991-op-btn:hover,.p991-op-btn:focus-visible{border-color:var(--brand);transform:translateY(-1px);filter:brightness(1.025);outline:none}
+    .p991-op-btn.primary{background:linear-gradient(180deg,var(--eq2),var(--eq));color:var(--eq-ink);border-color:var(--eq);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(4,32,60,.40),0 7px 14px rgba(4,32,60,.18)}
+  .p991-result-box{border:1px solid #bcdcf6;background:linear-gradient(180deg,#ffffff,var(--display));
+    color:var(--display-ink);border-radius:16px;padding:16px;min-height:76px;overflow:auto;direction:ltr;text-align:left;
+    font-size:16px;line-height:1.65;font-variant-numeric:tabular-nums;
+    box-shadow:inset 0 2px 9px rgba(20,90,150,.18),inset 0 -1px 0 rgba(255,255,255,.75)}
+  .p991-result-box .big{font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--display-ink);overflow-wrap:anywhere}
+  .p991-result-box .muted{color:var(--display-muted)}
+  .p991-result-box.error{border-color:#e5a58f;background:linear-gradient(180deg,#fdf0ea,#fbe3da);color:#9c3520}
+  .p991-matrix-wrap{overflow:auto;padding:4px 0 8px}
+  .p991-matrix-grid{display:grid;gap:7px;min-width:min-content}
+  .p991-matrix-grid input{width:76px;border:1px solid var(--line);background:var(--field);color:var(--field-ink);
+    border-radius:11px;padding:10px 8px;font:inherit;font-size:15px;text-align:center;direction:ltr;
+    box-shadow:inset 0 2px 6px rgba(20,90,150,.13)}
+  .p991-matrix-grid input:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .p991-table{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+    .p991-table td{border:1px solid rgba(20,90,150,.28);padding:7px 12px;text-align:right;min-width:54px}
+  .p991-table tr:nth-child(even) td{background:rgba(10,125,224,.06)}
+  .p991-tabs-3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--tab-bg);
+    border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:16px;box-shadow:inset 0 2px 6px rgba(10,60,110,.14)}
+  .p991-tabs-2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--tab-bg);
+    border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:16px;box-shadow:inset 0 2px 6px rgba(10,60,110,.14)}
+  .p991-tabs-3 button,.p991-tabs-2 button{border:0;background:transparent;color:var(--muted);font:inherit;
+    font-weight:800;border-radius:12px;padding:10px 6px;cursor:pointer;transition:background .15s ease,color .15s ease}
+  .p991-tabs-3 button[aria-selected="true"],.p991-tabs-2 button[aria-selected="true"]{background:linear-gradient(180deg,var(--eq2),var(--eq));color:var(--eq-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 5px rgba(10,60,110,.18)}
+  .p991-two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .p991-app[data-lang="ur"] [data-i18n]{direction:rtl}
+  .p991-app[data-lang="ur"] .p991-app-head h2,.p991-app[data-lang="ur"] .p991-app-head p,
+  .p991-app[data-lang="ur"] .p991-subhead{text-align:right}
+  .p991-app[data-lang="ur"] .p991-field>span{direction:rtl;text-align:right}
+  @media(max-width:560px){
+    .p991-app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .p991-app-tile{padding:17px 10px 14px;border-radius:17px}
+    .p991-app-icon{width:56px;height:56px;border-radius:16px}
+    .p991-app-icon svg{width:34px;height:34px}
+    .p991-app-tile b{font-size:16px}
+    .p991-matrix-grid input{width:64px}
+    .p991-tabs-3 button,.p991-tabs-2 button{font-size:13px;padding:9px 3px}
+  }
+  /* ===== Mobile one-page shell (Phase 2.1) =====
+     On phones the app is a full-viewport flex column: compact header,
+     flexible display, keypad rows flex to fill the remaining height, so the
+     scientific calculator fits one screen with no page scroll. The history/
+     constants panel becomes a bottom sheet overlay. In a Blogger embed this
+     is a self-contained 100dvh block (no fixed positioning), so the host
+     page layout is not taken over. */
+  .p991-app{position:relative}
+  .p991-backdrop,.p991-panel-close{display:none}
+  @media(max-width:700px){
+    .p991-app{height:100vh;height:100dvh;width:100%;margin:0;border-radius:0;overflow:hidden;
+      display:flex;flex-direction:column;overscroll-behavior:contain;
+      padding:calc(5px + env(safe-area-inset-top)) 8px calc(5px + env(safe-area-inset-bottom))}
+    .p991-header{flex:0 0 auto;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 5px}
+    .p991-brand{gap:8px}
+    .p991-mark{width:30px;height:30px;border-radius:9px;font-size:14px}
+    .p991-brand h1{font-size:17px}
+    .p991-brand p{display:none}
+    .p991-actions{flex:1 1 100%;max-width:none;flex-wrap:nowrap;gap:5px;justify-content:stretch}
+    .p991-actions .p991-btn{flex:1 1 0;padding:5px 1px;font-size:clamp(10.5px,3.1vw,12px);white-space:nowrap;text-align:center}
+    .p991-view{flex:1 1 auto;min-height:0}
+    #p991ScientificView{display:flex}
+    #p991ScientificView>section.p991-card{flex:1 1 auto;min-height:0;width:100%;
+      display:flex;flex-direction:column;padding:7px 8px 6px}
+    .p991-toolbar{flex:0 0 auto;flex-wrap:nowrap;gap:5px;margin-bottom:4px;justify-content:space-between}
+    .p991-mode{display:none}
+    .p991-toolbar .p991-btn{padding:4px 8px;font-size:11.5px;white-space:nowrap}
+    .p991-display{flex:0 1 auto;min-height:0;padding:7px 12px 5px;border-radius:14px}
+    .p991-status{min-height:16px;font-size:10px;gap:5px}
+    .p991-status span{padding:1px 6px}
+    .p991-expr-wrap{padding:2px 0 0}
+    .p991-expr{font-size:clamp(15px,3.1dvh,24px);line-height:1.25}
+    .p991-result{font-size:clamp(25px,5dvh,44px);line-height:1.1}
+    .p991-result.small{font-size:clamp(19px,3.8dvh,32px)}
+    .p991-message{min-height:0;margin-top:1px;font-size:12px}
+    .p991-memory{flex:0 0 auto;gap:5px;margin:5px 0 4px}
+    .p991-memory button{padding:4px 0;font-size:12px;border-radius:8px}
+    .p991-keypad{flex:1 1 auto;min-height:0;gap:4px;
+      grid-template-rows:repeat(8,minmax(0,.9fr)) repeat(3,minmax(0,1.27fr))}
+    .p991-key{min-height:0;padding:0 1px;border-radius:10px;font-size:clamp(13px,2.4dvh,18px)}
+    .p991-key.fn{font-size:clamp(10.5px,1.9dvh,14.5px)}
+    .p991-key.op{font-size:clamp(15px,2.8dvh,20px)}
+    .p991-key.eq{font-size:clamp(18px,3.4dvh,24px)}
+    .p991-note{display:none}
+    /* History / constants as a bottom sheet over the calculator */
+    .p991-backdrop{display:block;position:absolute;inset:0;z-index:20;background:rgba(6,38,66,.5);
+      opacity:0;pointer-events:none;transition:opacity .25s ease}
+    .p991-app.p991-panel-open .p991-backdrop{opacity:1;pointer-events:auto}
+    .p991-panel{position:absolute;left:8px;right:8px;bottom:8px;z-index:30;
+      max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain;
+      padding:12px;transform:translateY(calc(100% + 16px));visibility:hidden;
+      transition:transform .25s ease,visibility .25s}
+    .p991-app.p991-panel-open .p991-panel{transform:none;visibility:visible}
+    .p991-panel-close{display:flex;width:fit-content;margin:0 0 10px auto}
+    .p991-history,.p991-constants{max-height:none;overflow:visible}
+    /* Library + module apps: internal vertical scroll only, never sideways */
+    .p991-library,.p991-view:not(#p991ScientificView){overflow-y:auto;overflow-x:hidden;
+      -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+    .p991-library .p991-card,.p991-module{width:100%;padding:12px}
+    .p991-app-head{gap:10px;margin-bottom:10px}
+    .p991-app-head h2{font-size:20px}
+    .p991-app-head p{font-size:12.5px;margin-top:3px;line-height:1.4}
+    .p991-app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .p991-app-tile{padding:13px 8px 11px;border-radius:16px}
+    .p991-app-icon{width:44px;height:44px;border-radius:13px;margin-bottom:7px}
+    .p991-app-icon svg{width:28px;height:28px}
+    .p991-app-tile b{font-size:15.5px}
+    .p991-app-tile small{font-size:12px;line-height:1.4;margin-top:4px}
+    .p991-form-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-bottom:10px}
+    .p991-two-col{grid-template-columns:1fr;gap:4px}
+    .p991-field input,.p991-field select,.p991-field textarea{padding:9px 10px}
+    .p991-subhead{margin:13px 0 8px;font-size:15px}
+    .p991-op-row{gap:6px;margin:9px 0}
+    .p991-op-btn{padding:9px 12px}
+    .p991-result-box{overflow-x:hidden;padding:12px;min-height:60px}
+    .p991-matrix-wrap{overflow:visible;padding:2px 0 6px}
+    .p991-matrix-grid{min-width:0;width:100%;gap:5px;justify-content:center}
+    .p991-matrix-grid input{width:100%;min-width:0;padding:8px 1px;font-size:13.5px;border-radius:8px}
+    .p991-table{width:100%}
+    .p991-table td{min-width:0;padding:5px 3px;font-size:12.5px;overflow-wrap:anywhere}
+    .p991-tabs-3 button,.p991-tabs-2 button{font-size:12px;padding:8px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  }
+  @media(max-width:700px) and (min-height:780px){
+    .p991-note{display:block;flex:0 0 auto;margin:8px 2px 0;font-size:12px}
+  }
+  @media(min-width:561px) and (max-width:700px){
+    .p991-actions{flex:0 1 auto;margin-left:auto}
+    .p991-actions .p991-btn{flex:0 0 auto;padding:6px 11px}
+  }
+
+  /* ===== Sky-blue wave finish (owner reference): simple, calm, airy =====
+     Visual character only. The mobile shell dimensions and flex keypad rows
+     above are intentionally left exactly as they were. */
+  .p991-tagline{display:block;margin-top:4px;color:var(--muted);
+    font-family:Georgia,"Times New Roman",serif;font-size:13px;font-style:italic;letter-spacing:.01em}
+  .p991-app ::selection{background:rgba(120,195,250,.45);color:#0b3a66}
+  .p991-app input,.p991-app select,.p991-app textarea{accent-color:#0a7de0}
+  .p991-app input::placeholder,.p991-app textarea::placeholder{color:#6b8fb5;opacity:1}
+  .p991-btn:active,.p991-op-btn:active{transform:translateY(2px);
+    box-shadow:inset 0 2px 5px rgba(10,60,110,.20),0 1px 0 rgba(10,60,110,.22)}
+  .p991-app-tile:active{transform:translateY(1px)}
+  .p991-history .h-result,.p991-const span{color:var(--ink)}
+  .p991-empty{background:linear-gradient(180deg,var(--panel2),var(--panel));border-color:var(--line)}
+  .p991-app *{scrollbar-color:#9cc8ee transparent;scrollbar-width:thin}
+  .p991-app ::-webkit-scrollbar{width:9px;height:9px}
+  .p991-app ::-webkit-scrollbar-track{background:transparent}
+  .p991-app ::-webkit-scrollbar-thumb{background:#9cc8ee;border:2px solid transparent;
+    border-radius:999px;background-clip:padding-box}
+  .p991-app ::-webkit-scrollbar-thumb:hover{background:#0a7de0;background-clip:padding-box}
+  .p991-app[data-lang="ur"] [data-i18n],
+  .p991-app[data-lang="ur"] .p991-field>span{
+    font-family:"Noto Nastaliq Urdu","Urdu Typesetting",Tahoma,"Trebuchet MS",sans-serif}
+  @media(max-width:700px){
+    .p991-tagline{display:none}
+    .p991-key{border-radius:11px}
+    .p991-display{border-radius:15px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .p991-app *,.p991-app *::before,.p991-app *::after{
+      animation-duration:.01ms!important;animation-iteration-count:1!important;
+      scroll-behavior:auto!important;transition-duration:.01ms!important}
+  }
+
+  /* Decorative waves behind everything: pure decoration, no layout effect.
+     isolation keeps the negative z-index inside the app box; content,
+     backdrop (z 20) and panel sheet (z 30) stacking is unchanged. */
+  .p991-app{isolation:isolate}
+  .p991-waves{position:absolute;inset:0;width:100%;height:100%;z-index:-1;
+    pointer-events:none;border-radius:inherit;overflow:hidden}
+  .p991-waves .w1{fill:var(--wave1);opacity:.5}
+  .p991-waves .w2{fill:var(--wave2);opacity:.45}
+  .p991-waves .w3{fill:var(--wave3);opacity:.5}
+  .p991-waves .w4{fill:var(--wave4);opacity:.85}
+  .p991-waves .wl{fill:none;stroke:var(--wave-line);stroke-width:2;
+    vector-effect:non-scaling-stroke;opacity:.8}
+</style>
+</head>
+<body class="p991-page">
+<div class="p991-app" id="p991App" data-theme="light">
+  <svg class="p991-waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="w1" d="M0 618 C220 548 430 688 720 650 C1010 612 1210 512 1440 462 L1440 900 L0 900 Z"/>
+    <path class="w2" d="M0 692 C250 618 480 750 780 714 C1080 678 1250 578 1440 536 L1440 900 L0 900 Z"/>
+    <path class="w3" d="M0 762 C290 698 560 812 860 776 C1130 744 1290 656 1440 626 L1440 900 L0 900 Z"/>
+    <path class="w4" d="M0 832 C320 776 640 872 940 838 C1180 812 1330 748 1440 722 L1440 900 L0 900 Z"/>
+    <path class="wl" d="M0 640 C260 566 500 716 800 678 C1100 640 1260 540 1440 496"/>
+    <path class="wl" d="M0 800 C330 736 620 846 920 812 C1170 784 1320 712 1440 686"/>
+  </svg>
+  <header class="p991-header">
+    <div class="p991-brand">
+      <div class="p991-mark" aria-hidden="true">991</div>
+      <div>
+        <h1>991 Pro Max</h1>
+        <p data-i18n="subtitle">Advanced Scientific Calculator</p>
+        <span class="p991-tagline">Read • Reflect • Be Happy</span>
+      </div>
+    </div>
+    <div class="p991-actions">
+      <button class="p991-btn" id="p991AppsBtn" type="button" data-i18n="apps">Apps</button>
+      <button class="p991-btn" id="p991LangBtn" type="button" aria-label="Toggle Urdu and English">اردو</button>
+      <button class="p991-btn" id="p991HistoryBtn" type="button" data-i18n="history">History</button>
+      <button class="p991-btn" id="p991ConstBtn" type="button" data-i18n="constants">Constants</button>
+      <button class="p991-btn" id="p991ThemeBtn" type="button" aria-label="Toggle light and dark theme">Light</button>
+    </div>
+  </header>
+  <div class="p991-backdrop" id="p991Backdrop" aria-hidden="true"></div>
+
+  <main class="p991-main p991-view" id="p991ScientificView">
+    <section class="p991-card" aria-label="Scientific calculator">
+      <div class="p991-toolbar">
+        <span class="p991-mode" data-i18n="scientific">Scientific</span>
+        <button class="p991-btn" id="p991AngleBtn" type="button" title="Cycle angle mode">DEG</button>
+        <button class="p991-btn" id="p991EngBtn" type="button" aria-pressed="false" title="Engineering notation">ENG</button>
+        <label class="p991-btn" title="Decimal places" style="display:inline-flex;align-items:center;gap:6px">FIX
+          <select id="p991Fix" aria-label="Decimal places" style="border:0;padding:0;background:transparent">
+            <option value="">Normal</option>
+            <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+            <option value="6">6</option><option value="7">7</option><option value="8">8</option>
+            <option value="9">9</option><option value="10">10</option>
+          </select>
+        </label>
+        <button class="p991-btn" id="p991CopyBtn" type="button" data-i18n="copyResult">Copy result</button>
+      </div>
+
+      <div class="p991-display">
+        <div class="p991-status" id="p991Status"></div>
+        <div class="p991-expr-wrap" id="p991ExprWrap">
+          <div class="p991-expr" id="p991Expr" tabindex="0" role="textbox" aria-label="Expression. Use the keypad or your keyboard."></div>
+        </div>
+        <div class="p991-result" id="p991Result">0</div>
+        <div class="p991-message" id="p991Message" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="p991-memory" id="p991Memory" aria-label="Memory keys"></div>
+      <div class="p991-keypad" id="p991Keypad" aria-label="Calculator keypad"></div>
+      <p class="p991-note" data-i18n-html="syntaxNote">
+        Syntax: <code>log_(2,8)</code> means log base 2 of 8 · <code>gcd(48,36)</code> · <code>lcm(4,6)</code> ·
+        <code>10 mod 3</code> · tap <b>FACT</b> to prime-factorize the current integer.
+        Results marked <b>≈</b> are approximate; unmarked integer/fraction results are exact where shown.
+      </p>
+    </section>
+
+    <aside class="p991-card p991-panel" id="p991Panel" aria-label="History and constants panel">
+      <button class="p991-btn p991-panel-close" id="p991PanelClose" type="button" aria-label="Close panel">✕ <span data-i18n="close">Close</span></button>
+      <div class="p991-tabs" role="tablist" aria-label="Panel tabs">
+        <button id="p991TabHistory" type="button" role="tab" aria-selected="true" data-i18n="history">History</button>
+        <button id="p991TabConstants" type="button" role="tab" aria-selected="false" data-i18n="constants">Constants</button>
+      </div>
+
+      <section id="p991HistoryView">
+        <h2 data-i18n="calculationHistory">Calculation history</h2>
+        <p class="sub" data-i18n="historySub">Saved on this device. Tap any entry to load its expression back into the calculator.</p>
+        <input class="p991-search" id="p991HistorySearch" type="search" placeholder="Search history…" data-i18n-placeholder="searchHistory" aria-label="Search history">
+        <div class="p991-panel-actions">
+          <button class="p991-btn" id="p991ExportJson" type="button" data-i18n="exportJson">Export JSON</button>
+          <button class="p991-btn" id="p991ExportCsv" type="button" data-i18n="exportCsv">Export CSV</button>
+          <button class="p991-btn" id="p991ClearHistory" type="button" data-i18n="clearHistory">Clear history</button>
+        </div>
+        <ul class="p991-history" id="p991HistoryList"></ul>
+        <div class="p991-empty" id="p991HistoryEmpty">No calculations yet. Your history will appear here.</div>
+      </section>
+
+      <section id="p991ConstantsView" hidden>
+        <h2 data-i18n="constants">Constants</h2>
+        <p class="sub" data-i18n="constantsSub">Tap a constant to insert it at the cursor. Physical values are CODATA values; defined SI constants are exact by definition.</p>
+        <div class="p991-constants" id="p991Constants"></div>
+      </section>
+    </aside>
+  </main>
+  <section class="p991-view p991-library" id="p991LibraryView" hidden aria-label="Application library">
+    <div class="p991-card">
+      <div class="p991-app-head">
+        <div>
+          <h2 data-i18n="appLibrary">Application Library</h2>
+          <p data-i18n="appLibrarySub">Choose a working app. Every app below is fully functional and works offline.</p>
+        </div>
+      </div>
+      <div class="p991-app-grid">
+        <button class="p991-app-tile" type="button" data-open-app="scientific">
+          <span class="p991-app-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="10" y="5" width="28" height="38" rx="5"/><path d="M16 13h16M17 22h.1M24 22h.1M31 22h.1M17 29h.1M24 29h.1M31 29h.1M17 36h14"/></svg></span>
+          <b data-i18n="scientific">Scientific</b>
+          <small data-i18n="scientificDesc">Full scientific keypad, constants, memory and history.</small>
+        </button>
+        <button class="p991-app-tile" type="button" data-open-app="complex">
+          <span class="p991-app-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 40h34M12 44V6"/><path d="M12 40L34 16"/><circle cx="34" cy="16" r="3.5" fill="currentColor" stroke="none"/><path d="M34 16v24M12 16h22" stroke-dasharray="3 5"/></svg></span>
+          <b data-i18n="complex">Complex Numbers</b>
+          <small data-i18n="complexDesc">Rectangular and polar forms, powers and roots.</small>
+        </button>
+        <button class="p991-app-tile" type="button" data-open-app="matrix">
+          <span class="p991-app-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 6H9v36h6M33 6h6v36h-6"/><path d="M19 15h.1M29 15h.1M19 24h.1M29 24h.1M19 33h.1M29 33h.1"/></svg></span>
+          <b data-i18n="matrix">Matrix</b>
+          <small data-i18n="matrixDesc">Determinant, inverse, rank, eigenvalues and LU.</small>
+        </button>
+        <button class="p991-app-tile" type="button" data-open-app="statistics">
+          <span class="p991-app-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 41h35"/><path d="M13 41V28M21 41V16M29 41V23M37 41V10"/><path d="M9 31c7-13 11-19 15-19s8 6 15 19"/></svg></span>
+          <b data-i18n="statistics">Statistics</b>
+          <small data-i18n="statisticsDesc">Data summary, regression and probability distributions.</small>
+        </button>
+        <button class="p991-app-tile" type="button" data-open-app="solve">
+          <span class="p991-app-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 38h35M12 43V7"/><path d="M13 9c8 0 9 27 17 27"/><circle cx="21" cy="36" r="3" fill="currentColor" stroke="none"/><path d="M33 12l7 7M40 12l-7 7"/></svg></span>
+          <b data-i18n="solve">Solve</b>
+          <small data-i18n="solveDesc">Polynomial and simultaneous linear equations.</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="p991-view" id="p991ComplexView" hidden aria-label="Complex numbers">
+    <div class="p991-card p991-module">
+      <div class="p991-app-head">
+        <button class="p991-btn p991-home-btn" type="button" data-open-app="library">⌂ <span data-i18n="apps">Apps</span></button>
+        <div>
+          <h2 data-i18n="complex">Complex Numbers</h2>
+          <p data-i18n="complexSub">Work with z = a + bi. Results are shown in rectangular and polar form.</p>
+        </div>
+      </div>
+      <div class="p991-two-col">
+        <div>
+          <h3 class="p991-subhead">z₁</h3>
+          <div class="p991-form-grid">
+            <label class="p991-field"><span data-i18n="realPart">Real part (a)</span><input id="cxA" type="number" step="any" value="3"></label>
+            <label class="p991-field"><span data-i18n="imaginaryPart">Imaginary part (b)</span><input id="cxB" type="number" step="any" value="4"></label>
+          </div>
+        </div>
+        <div>
+          <h3 class="p991-subhead">z₂</h3>
+          <div class="p991-form-grid">
+            <label class="p991-field"><span data-i18n="realPart">Real part (a)</span><input id="cxC" type="number" step="any" value="1"></label>
+            <label class="p991-field"><span data-i18n="imaginaryPart">Imaginary part (b)</span><input id="cxD" type="number" step="any" value="-2"></label>
+          </div>
+        </div>
+      </div>
+      <div class="p991-form-grid">
+        <label class="p991-field"><span data-i18n="angleMode">Angle mode</span>
+          <select id="cxAngle"><option value="DEG">DEG</option><option value="RAD">RAD</option><option value="GRAD">GRAD</option></select>
+        </label>
+        <label class="p991-field"><span data-i18n="exponentDegree">Exponent / root degree (n)</span><input id="cxN" type="number" step="1" value="2"></label>
+      </div>
+      <div class="p991-op-row">
+        <button class="p991-op-btn" type="button" data-cx-op="add">z₁ + z₂</button>
+        <button class="p991-op-btn" type="button" data-cx-op="sub">z₁ − z₂</button>
+        <button class="p991-op-btn primary" type="button" data-cx-op="mul">z₁ × z₂</button>
+        <button class="p991-op-btn" type="button" data-cx-op="div">z₁ ÷ z₂</button>
+        <button class="p991-op-btn" type="button" data-cx-op="modulus">|z₁|</button>
+        <button class="p991-op-btn" type="button" data-cx-op="argument">arg(z₁)</button>
+        <button class="p991-op-btn" type="button" data-cx-op="conjugate">conj(z₁)</button>
+        <button class="p991-op-btn" type="button" data-cx-op="power">z₁ⁿ</button>
+        <button class="p991-op-btn" type="button" data-cx-op="root" data-i18n="principalRoot">Principal nth root</button>
+        <button class="p991-op-btn" type="button" data-cx-op="allRoots" data-i18n="allRoots">All nth roots</button>
+      </div>
+      <h3 class="p991-subhead" data-i18n="polarConversion">Polar conversion</h3>
+      <div class="p991-form-grid">
+        <label class="p991-field"><span data-i18n="radius">Radius (r)</span><input id="cxR" type="number" step="any" value="5"></label>
+        <label class="p991-field"><span data-i18n="angle">Angle (θ)</span><input id="cxTheta" type="number" step="any" value="53.13010235415598"></label>
+      </div>
+      <div class="p991-op-row">
+        <button class="p991-op-btn" type="button" data-cx-op="toRect" data-i18n="toRectangular">Polar → rectangular</button>
+        <button class="p991-op-btn" type="button" data-cx-op="toPolar" data-i18n="toPolar">z₁ → polar</button>
+      </div>
+      <div class="p991-result-box" id="cxResult" aria-live="polite"><span class="muted" data-i18n="chooseOperation">Choose an operation.</span></div>
+    </div>
+  </section>
+
+  <section class="p991-view" id="p991MatrixView" hidden aria-label="Matrix calculator">
+    <div class="p991-card p991-module">
+      <div class="p991-app-head">
+        <button class="p991-btn p991-home-btn" type="button" data-open-app="library">⌂ <span data-i18n="apps">Apps</span></button>
+        <div>
+          <h2 data-i18n="matrix">Matrix</h2>
+          <p data-i18n="matrixSub">Matrices up to 10×10. Eigenvalues are exact for 2×2, numeric for 3×3, and Jacobi iteration is used for larger symmetric matrices.</p>
+        </div>
+      </div>
+      <div class="p991-two-col">
+        <div>
+          <h3 class="p991-subhead"><span data-i18n="matrix">Matrix</span> A</h3>
+          <div class="p991-form-grid">
+            <label class="p991-field"><span data-i18n="rows">Rows</span><select id="mxARows" class="p991-size-select"></select></label>
+            <label class="p991-field"><span data-i18n="columns">Columns</span><select id="mxACols" class="p991-size-select"></select></label>
+          </div>
+          <div class="p991-matrix-wrap"><div class="p991-matrix-grid" id="mxGridA"></div></div>
+        </div>
+        <div>
+          <h3 class="p991-subhead"><span data-i18n="matrix">Matrix</span> B</h3>
+          <div class="p991-form-grid">
+            <label class="p991-field"><span data-i18n="rows">Rows</span><select id="mxBRows" class="p991-size-select"></select></label>
+            <label class="p991-field"><span data-i18n="columns">Columns</span><select id="mxBCols" class="p991-size-select"></select></label>
+          </div>
+          <div class="p991-matrix-wrap"><div class="p991-matrix-grid" id="mxGridB"></div></div>
+        </div>
+      </div>
+      <div class="p991-form-grid">
+        <label class="p991-field"><span data-i18n="scalar">Scalar (k)</span><input id="mxScalar" type="number" step="any" value="2"></label>
+      </div>
+      <div class="p991-op-row">
+        <button class="p991-op-btn" type="button" data-mx-op="add">A + B</button>
+        <button class="p991-op-btn" type="button" data-mx-op="sub">A − B</button>
+        <button class="p991-op-btn primary" type="button" data-mx-op="mul">A × B</button>
+        <button class="p991-op-btn" type="button" data-mx-op="scalar">k × A</button>
+        <button class="p991-op-btn" type="button" data-mx-op="det">det(A)</button>
+        <button class="p991-op-btn" type="button" data-mx-op="inverse">A⁻¹</button>
+        <button class="p991-op-btn" type="button" data-mx-op="transpose">Aᵀ</button>
+        <button class="p991-op-btn" type="button" data-mx-op="rank" data-i18n="rank">Rank(A)</button>
+        <button class="p991-op-btn" type="button" data-mx-op="eigen" data-i18n="eigenvalues">Eigenvalues</button>
+        <button class="p991-op-btn" type="button" data-mx-op="lu">LU</button>
+      </div>
+      <p class="p991-note" data-i18n="eigenNote">Eigenvalue scope: exact 2×2, numeric 3×3, and larger symmetric matrices up to 10×10. Larger non-symmetric matrices return a clear limit message.</p>
+      <div class="p991-result-box" id="mxResult" aria-live="polite"><span class="muted" data-i18n="chooseOperation">Choose an operation.</span></div>
+    </div>
+  </section>
+
+  <section class="p991-view" id="p991StatisticsView" hidden aria-label="Statistics">
+    <div class="p991-card p991-module">
+      <div class="p991-app-head">
+        <button class="p991-btn p991-home-btn" type="button" data-open-app="library">⌂ <span data-i18n="apps">Apps</span></button>
+        <div>
+          <h2 data-i18n="statistics">Statistics</h2>
+          <p data-i18n="statisticsSub">Summarize data, fit a straight line, and calculate probability distributions.</p>
+        </div>
+      </div>
+      <div class="p991-tabs-3" role="tablist" aria-label="Statistics tools">
+        <button type="button" role="tab" aria-selected="true" data-stats-tab="summary" data-i18n="summary">Summary</button>
+        <button type="button" role="tab" aria-selected="false" data-stats-tab="regression" data-i18n="regression">Regression</button>
+        <button type="button" role="tab" aria-selected="false" data-stats-tab="distributions" data-i18n="distributions">Distributions</button>
+      </div>
+
+      <div id="statsSummaryPane">
+        <label class="p991-field"><span data-i18n="dataList">Data list</span>
+          <textarea id="statsData">2, 4, 4, 4, 5, 5, 7, 9</textarea>
+        </label>
+        <p class="p991-note" data-i18n="dataHelp">Separate values with commas, spaces, semicolons or new lines.</p>
+        <div class="p991-op-row"><button class="p991-op-btn primary" type="button" id="statsSummaryBtn" data-i18n="calculate">Calculate</button></div>
+        <div class="p991-result-box" id="statsSummaryResult" aria-live="polite"><span class="muted" data-i18n="chooseOperation">Choose an operation.</span></div>
+      </div>
+
+      <div id="statsRegressionPane" hidden>
+        <div class="p991-two-col">
+          <label class="p991-field"><span data-i18n="xValues">x values</span><textarea id="statsX">1, 2, 3, 4</textarea></label>
+          <label class="p991-field"><span data-i18n="yValues">y values</span><textarea id="statsY">3, 5, 7, 9</textarea></label>
+        </div>
+        <div class="p991-form-grid">
+          <label class="p991-field"><span data-i18n="predictAt">Predict ŷ at x (optional)</span><input id="statsPredictX" type="number" step="any" placeholder="5"></label>
+        </div>
+        <div class="p991-op-row"><button class="p991-op-btn primary" type="button" id="statsRegressionBtn" data-i18n="calculate">Calculate</button></div>
+        <div class="p991-result-box" id="statsRegressionResult" aria-live="polite"><span class="muted" data-i18n="chooseOperation">Choose an operation.</span></div>
+      </div>
+
+      <div id="statsDistributionsPane" hidden>
+        <div class="p991-form-grid">
+          <label class="p991-field"><span data-i18n="distribution">Distribution</span>
+            <select id="distType">
+              <option value="normal" data-i18n="normal">Normal</option>
+              <option value="binomial" data-i18n="binomial">Binomial</option>
+              <option value="poisson" data-i18n="poisson">Poisson</option>
+              <option value="studentT" data-i18n="studentT">Student t</option>
+              <option value="chiSquare" data-i18n="chiSquare">Chi-square</option>
+            </select>
+          </label>
+        </div>
+        <div data-dist-pane="normal">
+          <div class="p991-form-grid">
+            <label class="p991-field"><span>x</span><input id="distNormalX" type="number" step="any" value="1.96"></label>
+            <label class="p991-field"><span data-i18n="mean">Mean (μ)</span><input id="distNormalMean" type="number" step="any" value="0"></label>
+            <label class="p991-field"><span data-i18n="standardDeviation">Standard deviation (σ)</span><input id="distNormalSd" type="number" step="any" value="1"></label>
+          </div>
+        </div>
+        <div data-dist-pane="binomial" hidden>
+          <div class="p991-form-grid">
+            <label class="p991-field"><span data-i18n="trials">Trials (n)</span><input id="distBinN" type="number" step="1" value="4"></label>
+            <label class="p991-field"><span data-i18n="successes">Successes (k)</span><input id="distBinK" type="number" step="1" value="2"></label>
+            <label class="p991-field"><span data-i18n="probability">Probability (p)</span><input id="distBinP" type="number" step="any" value="0.5"></label>
+          </div>
+        </div>
+        <div data-dist-pane="poisson" hidden>
+          <div class="p991-form-grid">
+            <label class="p991-field"><span data-i18n="lambda">Mean rate (λ)</span><input id="distPoissonLambda" type="number" step="any" value="1"></label>
+            <label class="p991-field"><span data-i18n="successes">Events (k)</span><input id="distPoissonK" type="number" step="1" value="0"></label>
+          </div>
+        </div>
+        <div data-dist-pane="studentT" hidden>
+          <div class="p991-form-grid">
+            <label class="p991-field"><span data-i18n="valueT">t value</span><input id="distTValue" type="number" step="any" value="2.228"></label>
+            <label class="p991-field"><span data-i18n="degreesFreedom">Degrees of freedom</span><input id="distTDf" type="number" step="any" value="10"></label>
+          </div>
+        </div>
+        <div data-dist-pane="chiSquare" hidden>
+          <div class="p991-form-grid">
+            <label class="p991-field"><span data-i18n="valueX">x value</span><input id="distChiX" type="number" step="any" value="3.841"></label>
+            <label class="p991-field"><span data-i18n="degreesFreedom">Degrees of freedom</span><input id="distChiDf" type="number" step="any" value="1"></label>
+          </div>
+        </div>
+        <div class="p991-op-row"><button class="p991-op-btn primary" type="button" id="distBtn" data-i18n="calculate">Calculate</button></div>
+        <div class="p991-result-box" id="distResult" aria-live="polite"><span class="muted" data-i18n="chooseOperation">Choose an operation.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="p991-view" id="p991SolveView" hidden aria-label="Equation solver">
+    <div class="p991-card p991-module">
+      <div class="p991-app-head">
+        <button class="p991-btn p991-home-btn" type="button" data-open-app="library">⌂ <span data-i18n="apps">Apps</span></button>
+        <div>
+          <h2 data-i18n="solve">Solve</h2>
+          <p data-i18n="solveSub">Solve polynomial equations and simultaneous linear equations with brief working.</p>
+        </div>
+      </div>
+      <div class="p991-tabs-2" role="tablist" aria-label="Solver tools">
+        <button type="button" role="tab" aria-selected="true" data-solve-tab="polynomial" data-i18n="polynomial">Polynomial</button>
+        <button type="button" role="tab" aria-selected="false" data-solve-tab="simultaneous" data-i18n="simultaneous">Simultaneous</button>
+      </div>
+
+      <div id="solvePolynomialPane">
+        <div class="p991-form-grid">
+          <label class="p991-field"><span data-i18n="degree">Degree</span>
+            <select id="solveDegree">
+              <option value="2" data-i18n="quadratic">Quadratic (degree 2)</option>
+              <option value="3" data-i18n="cubic">Cubic (degree 3)</option>
+              <option value="4" data-i18n="quartic">Quartic (degree 4)</option>
+            </select>
+          </label>
+        </div>
+        <h3 class="p991-subhead" data-i18n="coefficients">Coefficients</h3>
+        <div class="p991-form-grid" id="solveCoeffs"></div>
+        <div class="p991-op-row"><button class="p991-op-btn primary" type="button" id="solvePolyBtn" data-i18n="solveButton">Solve</button></div>
+        <div class="p991-result-box" id="solvePolyResult" aria-live="polite"><span class="muted" data-i18n="chooseOperation">Choose an operation.</span></div>
+      </div>
+
+      <div id="solveSimultaneousPane" hidden>
+        <div class="p991-form-grid">
+          <label class="p991-field"><span data-i18n="size">System size</span>
+            <select id="solveSystemSize"><option value="2">2 × 2</option><option value="3">3 × 3</option></select>
+          </label>
+        </div>
+        <h3 class="p991-subhead" data-i18n="equations">Equations (coefficients | constant)</h3>
+        <div class="p991-matrix-wrap"><div class="p991-matrix-grid" id="solveSystemGrid"></div></div>
+        <div class="p991-op-row"><button class="p991-op-btn primary" type="button" id="solveSystemBtn" data-i18n="solveButton">Solve</button></div>
+        <div class="p991-result-box" id="solveSystemResult" aria-live="polite"><span class="muted" data-i18n="chooseOperation">Choose an operation.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="p991-footer" data-i18n="footer">Phase 2 · Application Library · Works offline after loading · No expression is sent anywhere</p>
+</div>
+
+<script>
+/* ENGINE START */
+(function(global){
+'use strict';
+var MAX_FACTORIAL=1000;
+var MAX_RATIONAL_DIGITS=10000;
+function CalcError(message){ this.name='CalcError'; this.message=message; }
+CalcError.prototype=Object.create(Error.prototype);
+
+function bgcd(a,b){ a=a<0n?-a:a; b=b<0n?-b:b; while(b){ var t=a%b; a=b; b=t; } return a; }
+function rat(n,d){
+  n=BigInt(n); d=d===undefined?1n:BigInt(d);
+  if(d===0n) throw new CalcError('Division by zero is undefined.');
+  if(d<0n){ n=-n; d=-d; }
+  var g=bgcd(n,d)||1n; n/=g; d/=g;
+  if(n.toString().length>MAX_RATIONAL_DIGITS||d.toString().length>MAX_RATIONAL_DIGITS)
+    throw new CalcError('Result is too large for exact display.');
+  return {kind:'rat',n:n,d:d,exact:true};
+}
+function approx(v){
+  if(typeof v!=='number'||Number.isNaN(v)) throw new CalcError('This calculation has no real-number result.');
+  if(!Number.isFinite(v)) throw new CalcError('Overflow: the result is too large to represent.');
+  return {kind:'num',v:v,exact:false};
+}
+function isRat(x){ return x&&x.kind==='rat'; }
+function toNumber(x){ return isRat(x)?Number(x.n)/Number(x.d):x.v; }
+function isZero(x){ return isRat(x)?x.n===0n:x.v===0; }
+function isIntegerValue(x){ return isRat(x)&&x.d===1n; }
+function requireFiniteResult(x){
+  if(!isRat(x)&&!Number.isFinite(x.v)) throw new CalcError('Overflow: the result is too large to represent.');
+  return x;
+}
+function ratFromDecimal(text){
+  var m=/^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(text);
+  if(!m||(!m[2]&&!m[3])) throw new CalcError('Invalid number: '+text);
+  var digits=(m[2]||'')+(m[3]||'');
+  var n=BigInt(digits||'0');
+  if(m[1]==='-') n=-n;
+  var scale=(m[3]||'').length-(m[4]?parseInt(m[4],10):0);
+  if(scale>=0) return rat(n,10n**BigInt(scale));
+  return rat(n*(10n**BigInt(-scale)),1n);
+}
+function neg(x){ return isRat(x)?rat(-x.n,x.d):approx(-x.v); }
+function absVal(x){ return isRat(x)?rat(x.n<0n?-x.n:x.n,x.d):approx(Math.abs(x.v)); }
+function add(a,b){ return isRat(a)&&isRat(b)?rat(a.n*b.d+b.n*a.d,a.d*b.d):approx(toNumber(a)+toNumber(b)); }
+function sub(a,b){ return isRat(a)&&isRat(b)?rat(a.n*b.d-b.n*a.d,a.d*b.d):approx(toNumber(a)-toNumber(b)); }
+function mul(a,b){ return isRat(a)&&isRat(b)?rat(a.n*b.n,a.d*b.d):approx(toNumber(a)*toNumber(b)); }
+function div(a,b){
+  if(isZero(b)) throw new CalcError('Division by zero is undefined.');
+  return isRat(a)&&isRat(b)?rat(a.n*b.d,a.d*b.n):approx(toNumber(a)/toNumber(b));
+}
+function floorRat(x){
+  var q=x.n/x.d, r=x.n%x.d;
+  if(r!==0n&&x.n<0n) q-=1n;
+  return q;
+}
+function modulo(a,b){
+  if(isZero(b)) throw new CalcError('Modulo by zero is undefined.');
+  if(isRat(a)&&isRat(b)){
+    var q=floorRat(div(a,b));
+    return sub(a,mul(b,rat(q,1n)));
+  }
+  var x=toNumber(a),y=toNumber(b);
+  return approx(((x%y)+y)%y);
+}
+function factorialBigInt(n){
+  if(n<0n) throw new CalcError('Factorial is not defined for negative integers here.');
+  if(n>BigInt(MAX_FACTORIAL)) throw new CalcError('Factorial input is too large (maximum '+MAX_FACTORIAL+').');
+  var out=1n; for(var i=2n;i<=n;i++) out*=i; return out;
+}
+function factorialValue(x){
+  if(!isIntegerValue(x)) throw new CalcError('Factorial needs a non-negative whole number.');
+  return rat(factorialBigInt(x.n),1n);
+}
+function permComb(a,b,choose){
+  if(!isIntegerValue(a)||!isIntegerValue(b)) throw new CalcError((choose?'nCr':'nPr')+' needs whole numbers.');
+  var n=a.n,r=b.n;
+  if(n<0n||r<0n||r>n) throw new CalcError((choose?'nCr':'nPr')+' needs 0 ≤ r ≤ n.');
+  if(n>BigInt(MAX_FACTORIAL)) throw new CalcError((choose?'nCr':'nPr')+' input is too large (maximum '+MAX_FACTORIAL+').');
+  var out=factorialBigInt(n)/factorialBigInt(n-r);
+  if(choose) out/=factorialBigInt(r);
+  return rat(out,1n);
+}
+function gcdValue(a,b){
+  if(!isIntegerValue(a)||!isIntegerValue(b)) throw new CalcError('gcd needs whole numbers, for example gcd(48,36).');
+  return rat(bgcd(a.n,b.n),1n);
+}
+function lcmValue(a,b){
+  if(!isIntegerValue(a)||!isIntegerValue(b)) throw new CalcError('lcm needs whole numbers, for example lcm(4,6).');
+  if(a.n===0n||b.n===0n) return rat(0n,1n);
+  var out=(a.n<0n?-a.n:a.n)/bgcd(a.n,b.n)*(b.n<0n?-b.n:b.n);
+  return rat(out,1n);
+}
+function integerNthRoot(n,degree){
+  if(n<0n) return null;
+  if(n===0n||n===1n) return n;
+  var lo=1n, hi=n;
+  var approxRoot=Math.pow(Number(n),1/degree);
+  if(Number.isFinite(approxRoot)&&approxRoot>1){
+    var c=BigInt(Math.round(approxRoot));
+    lo=c>2n?c-2n:1n; hi=c+2n;
+  }
+  while(lo<=hi){
+    var mid=(lo+hi)/2n;
+    var p=mid**BigInt(degree);
+    if(p===n) return mid;
+    if(p<n) lo=mid+1n; else hi=mid-1n;
+  }
+  return null;
+}
+function rationalRoot(x,degree){
+  if(!isRat(x)||degree<=0) return null;
+  var sign=1n,n=x.n;
+  if(n<0n){ if(degree%2===0) return null; sign=-1n; n=-n; }
+  var rn=integerNthRoot(n,degree), rd=integerNthRoot(x.d,degree);
+  if(rn===null||rd===null) return null;
+  return rat(sign*rn,rd);
+}
+function powerValue(base,exp){
+  if(isRat(base)&&isIntegerValue(exp)){
+    var e=exp.n;
+    if(e>1000n||e<-1000n) throw new CalcError('Exponent is too large for exact calculation.');
+    if(base.n===0n){
+      if(e===0n) throw new CalcError('0^0 is undefined.');
+      if(e<0n) throw new CalcError('Zero cannot be raised to a negative power.');
+      return rat(0n,1n);
+    }
+    var ae=e<0n?-e:e;
+    var estDigits=Number(ae)*Math.max(base.n.toString().length,base.d.toString().length);
+    if(estDigits>MAX_RATIONAL_DIGITS) throw new CalcError('Result is too large for exact display.');
+    var rn=base.n**ae, rd=base.d**ae;
+    return e>=0n?rat(rn,rd):rat(rd,rn);
+  }
+  if(isRat(base)&&isRat(exp)&&exp.d<=12n){
+    var degree=Number(exp.d), numer=exp.n;
+    var root=rationalRoot(base,degree);
+    if(root) return powerValue(root,rat(numer,1n));
+  }
+  var b=toNumber(base),e2=toNumber(exp);
+  if(b===0&&e2<0) throw new CalcError('Zero cannot be raised to a negative power.');
+  if(b===0&&e2===0) throw new CalcError('0^0 is undefined.');
+  if(b<0&&!Number.isInteger(e2)) throw new CalcError('A negative base with a fractional exponent has no real result.');
+  return approx(Math.pow(b,e2));
+}
+function rootValue(index,radicand){
+  if(isZero(index)) throw new CalcError('Root index cannot be zero.');
+  if(isIntegerValue(index)){
+    var degree=Number(index.n);
+    if(degree<0) return div(rat(1n,1n),rootValue(rat(BigInt(-degree),1n),radicand));
+    if(degree>1000) throw new CalcError('Root index is too large.');
+    var exact=rationalRoot(radicand,degree);
+    if(exact) return exact;
+    var rv=toNumber(radicand);
+    if(rv<0&&degree%2===0) throw new CalcError('An even root of a negative number has no real result.');
+    return approx(rv<0?-Math.pow(-rv,1/degree):Math.pow(rv,1/degree));
+  }
+  return powerValue(radicand,div(rat(1n,1n),index));
+}
+function exp10Value(a,b){
+  if(isRat(a)&&isIntegerValue(b)) return mul(a,powerValue(rat(10n,1n),b));
+  return approx(toNumber(a)*Math.pow(10,toNumber(b)));
+}
+
+var CONSTANTS=[
+  {symbol:'π',name:'Pi',value:Math.PI,unit:'',insert:'π',note:'3.141592653589793'},
+  {symbol:'e',name:'Euler number',value:Math.E,unit:'',insert:'e',note:'2.718281828459045'},
+  {symbol:'φ',name:'Golden ratio',value:(1+Math.sqrt(5))/2,unit:'',insert:'φ',note:'1.618033988749895'},
+  {symbol:'c₀',name:'Speed of light',value:299792458,unit:'m/s',insert:'c₀',exactText:'299792458',note:'299792458 m/s (exact)'},
+  {symbol:'G',name:'Gravitational constant',value:6.67430e-11,unit:'m³ kg⁻¹ s⁻²',insert:'G',note:'6.67430×10⁻¹¹ m³ kg⁻¹ s⁻²'},
+  {symbol:'h',name:'Planck constant',value:6.62607015e-34,unit:'J·s',insert:'h',exactText:'6.62607015e-34',note:'6.62607015×10⁻³⁴ J·s (exact)'},
+  {symbol:'k_B',name:'Boltzmann constant',value:1.380649e-23,unit:'J/K',insert:'k_B',exactText:'1.380649e-23',note:'1.380649×10⁻²³ J/K (exact)'},
+  {symbol:'N_A',name:'Avogadro constant',value:6.02214076e23,unit:'mol⁻¹',insert:'N_A',exactText:'6.02214076e23',note:'6.02214076×10²³ mol⁻¹ (exact)'},
+  {symbol:'g₀',name:'Standard gravity',value:9.80665,unit:'m/s²',insert:'g₀',exactText:'9.80665',note:'9.80665 m/s² (conventional exact value)'},
+  {symbol:'R',name:'Molar gas constant',value:8.31446261815324,unit:'J/(mol·K)',insert:'R',exactText:'8.31446261815324',note:'8.314462618… J/(mol·K)'},
+  {symbol:'q_e',name:'Elementary charge',value:1.602176634e-19,unit:'C',insert:'q_e',exactText:'1.602176634e-19',note:'1.602176634×10⁻¹⁹ C (exact)'},
+  {symbol:'m_e',name:'Electron mass',value:9.1093837015e-31,unit:'kg',insert:'m_e',note:'9.1093837015×10⁻³¹ kg'},
+  {symbol:'m_p',name:'Proton mass',value:1.67262192369e-27,unit:'kg',insert:'m_p',note:'1.67262192369×10⁻²⁷ kg'}
+];
+var CONSTANT_MAP={};
+CONSTANTS.forEach(function(c){ CONSTANT_MAP[c.insert]=c; });
+function constantValue(name){
+  var c=CONSTANT_MAP[name];
+  if(!c) throw new CalcError('Unknown constant: '+name);
+  return c.exactText?ratFromDecimal(c.exactText):approx(c.value);
+}
+
+function angleToRad(x,mode){
+  if(mode==='RAD') return x;
+  if(mode==='GRAD') return x*Math.PI/200;
+  return x*Math.PI/180;
+}
+function radToAngle(x,mode){
+  if(mode==='RAD') return x;
+  if(mode==='GRAD') return x*200/Math.PI;
+  return x*180/Math.PI;
+}
+function closeTo(x,y){ return Math.abs(x-y)<1e-12; }
+function trigExact(name,arg,mode){
+  var degrees=null;
+  var v=toNumber(arg);
+  if(mode==='DEG') degrees=v;
+  else if(mode==='GRAD') degrees=v*0.9;
+  else {
+    var ratio=v/Math.PI;
+    var denoms=[1,2,3,4,6];
+    for(var i=0;i<denoms.length;i++){
+      var scaled=ratio*denoms[i];
+      if(closeTo(scaled,Math.round(scaled))){ degrees=Math.round(scaled)*180/denoms[i]; break; }
+    }
+  }
+  if(degrees===null||!Number.isFinite(degrees)) return null;
+  var d=((degrees%360)+360)%360;
+  var rounded=Math.round(d);
+  if(!closeTo(d,rounded)||rounded%15!==0) return null;
+  d=rounded%360;
+  var half=rat(1n,2n), zero=rat(0n,1n), one=rat(1n,1n);
+  var sinTable={0:zero,30:half,90:one,150:half,180:zero,210:neg(half),270:neg(one),330:neg(half)};
+  var cosTable={0:one,60:half,90:zero,120:neg(half),180:neg(one),240:neg(half),270:zero,300:half};
+  var tanTable={0:zero,45:one,135:neg(one),180:zero,225:one,315:neg(one)};
+  if(name==='sin'&&sinTable[d]) return sinTable[d];
+  if(name==='cos'&&cosTable[d]) return cosTable[d];
+  if(name==='tan'){
+    if(d===90||d===270) throw new CalcError('tan is undefined at this angle.');
+    if(tanTable[d]) return tanTable[d];
+  }
+  return null;
+}
+function inverseTrigExact(name,arg,mode){
+  if(!isRat(arg)) return null;
+  var key=arg.n.toString()+'/'+arg.d.toString();
+  var deg=null;
+  if(name==='asin'){ if(key==='0/1')deg=0; else if(key==='1/2')deg=30; else if(key==='1/1')deg=90; else if(key==='-1/2')deg=-30; else if(key==='-1/1')deg=-90; }
+  if(name==='acos'){ if(key==='1/1')deg=0; else if(key==='1/2')deg=60; else if(key==='0/1')deg=90; else if(key==='-1/2')deg=120; else if(key==='-1/1')deg=180; }
+  if(name==='atan'){ if(key==='0/1')deg=0; else if(key==='1/1')deg=45; else if(key==='-1/1')deg=-45; }
+  if(deg===null) return null;
+  if(mode==='DEG') return rat(BigInt(deg),1n);
+  if(mode==='GRAD') return ratFromDecimal(String(deg*10/9));
+  return approx(deg*Math.PI/180);
+}
+function exactLogPower(base,value){
+  if(!isRat(base)||!isRat(value)||base.n<=0n||value.n<=0n) return null;
+  if(value.n===value.d) return rat(0n,1n);
+  for(var k=-30;k<=30;k++){
+    if(k===0) continue;
+    try{
+      var p=powerValue(base,rat(BigInt(k),1n));
+      if(isRat(p)&&p.n===value.n&&p.d===value.d) return rat(BigInt(k),1n);
+    }catch(e){}
+  }
+  return null;
+}
+function applyFunction(name,args,mode){
+  function one(){ if(args.length!==1) throw new CalcError(name+' needs one value in brackets.'); return args[0]; }
+  var a,v;
+  switch(name){
+    case 'sin': case 'cos': case 'tan': {
+      a=one(); var ex=trigExact(name,a,mode); if(ex) return ex;
+      v=angleToRad(toNumber(a),mode);
+      if(name==='tan'&&Math.abs(Math.cos(v))<1e-15) throw new CalcError('tan is undefined at this angle.');
+      return approx(Math[name](v));
+    }
+    case 'asin': case 'acos': case 'atan': {
+      a=one(); v=toNumber(a);
+      if((name==='asin'||name==='acos')&&(v<-1||v>1)) throw new CalcError(name+' input must be between −1 and 1.');
+      var exi=inverseTrigExact(name,a,mode); if(exi) return exi;
+      return approx(radToAngle(Math[name](v),mode));
+    }
+    case 'sinh': a=one(); return isZero(a)?rat(0n,1n):approx(Math.sinh(toNumber(a)));
+    case 'cosh': a=one(); return isZero(a)?rat(1n,1n):approx(Math.cosh(toNumber(a)));
+    case 'tanh': a=one(); return isZero(a)?rat(0n,1n):approx(Math.tanh(toNumber(a)));
+    case 'asinh': a=one(); return isZero(a)?rat(0n,1n):approx(Math.asinh(toNumber(a)));
+    case 'acosh': a=one(); v=toNumber(a); if(v<1) throw new CalcError('cosh⁻¹ input must be at least 1.'); return v===1?rat(0n,1n):approx(Math.acosh(v));
+    case 'atanh': a=one(); v=toNumber(a); if(v<=-1||v>=1) throw new CalcError('tanh⁻¹ input must be between −1 and 1.'); return v===0?rat(0n,1n):approx(Math.atanh(v));
+    case 'ln': {
+      a=one(); v=toNumber(a); if(v<=0) throw new CalcError('ln is defined only for positive numbers.');
+      if(closeTo(v,Math.E)) return rat(1n,1n);
+      if(isZero(sub(a,rat(1n,1n)))) return rat(0n,1n);
+      return approx(Math.log(v));
+    }
+    case 'log': {
+      a=one(); v=toNumber(a); if(v<=0) throw new CalcError('log is defined only for positive numbers.');
+      return exactLogPower(rat(10n,1n),a)||approx(Math.log10(v));
+    }
+    case 'log2': {
+      a=one(); v=toNumber(a); if(v<=0) throw new CalcError('log₂ is defined only for positive numbers.');
+      return exactLogPower(rat(2n,1n),a)||approx(Math.log2(v));
+    }
+    case 'log_': {
+      if(args.length!==2) throw new CalcError('Use log_(base,value), for example log_(2,8).');
+      var base=args[0],val=args[1],bv=toNumber(base),vv=toNumber(val);
+      if(bv<=0||bv===1) throw new CalcError('Log base must be positive and not equal to 1.');
+      if(vv<=0) throw new CalcError('Log value must be positive.');
+      return exactLogPower(base,val)||approx(Math.log(vv)/Math.log(bv));
+    }
+    case 'sqrt': {
+      a=one(); if(toNumber(a)<0) throw new CalcError('Square root of a negative number has no real result.');
+      return rationalRoot(a,2)||approx(Math.sqrt(toNumber(a)));
+    }
+    case 'cbrt': {
+      a=one(); return rationalRoot(a,3)||approx(Math.cbrt(toNumber(a)));
+    }
+    case 'abs': return absVal(one());
+    case 'gcd': if(args.length!==2) throw new CalcError('Use gcd(a,b), for example gcd(48,36).'); return gcdValue(args[0],args[1]);
+    case 'lcm': if(args.length!==2) throw new CalcError('Use lcm(a,b), for example lcm(4,6).'); return lcmValue(args[0],args[1]);
+    default: throw new CalcError('Unknown function: '+name);
+  }
+}
+
+function tokenize(input,context){
+  var toks=[],i=0,expectOperand=true;
+  function push(t,v){
+    toks.push({t:t,v:v,pos:i});
+    expectOperand=!(t==='value'||t===')'||t==='!'||t==='%'||t==='²'||t==='³'||t==='°'||t==='absclose');
+  }
+  while(i<input.length){
+    var c=input[i];
+    if(/\s/.test(c)){ i++; continue; }
+    if(/[0-9.]/.test(c)){
+      var j=i,dot=0;
+      while(j<input.length&&/[0-9.]/.test(input[j])){ if(input[j]==='.')dot++; j++; }
+      var text=input.slice(i,j);
+      if(dot>1||text==='.') throw new CalcError('Invalid number near "'+text+'".');
+      push('value',ratFromDecimal(text)); i=j; continue;
+    }
+    if(c==='π'){ push('value',approx(Math.PI)); i++; continue; }
+    if(c==='φ'){ push('value',approx((1+Math.sqrt(5))/2)); i++; continue; }
+    if(c==='√'){ push('fn','sqrt'); i++; continue; }
+    if(c==='∛'){ push('fn','cbrt'); i++; continue; }
+    if(c==='ʸ'&&input[i+1]==='√'){ push('root'); i+=2; continue; }
+    if(c==='×'||c==='*'){ push('*'); i++; continue; }
+    if(c==='÷'||c==='/'){ push('/'); i++; continue; }
+    if(c==='−'||c==='-'){ push('-'); i++; continue; }
+    if(c==='|'){ push(expectOperand?'absopen':'absclose'); i++; continue; }
+    if(c==='+'||c==='^'||c==='!'||c==='%'||c==='('||c===')'||c===','||c==='²'||c==='³'||c==='°'){
+      push(c); i++; continue;
+    }
+    var namedConstants=['k_B','N_A','q_e','m_e','m_p','c₀','g₀'];
+    var matchedConstant=null;
+    for(var ci=0;ci<namedConstants.length;ci++){
+      if(input.startsWith(namedConstants[ci],i)){ matchedConstant=namedConstants[ci]; break; }
+    }
+    if(matchedConstant){ push('value',constantValue(matchedConstant)); i+=matchedConstant.length; continue; }
+    if(/[A-Za-z_]/.test(c)){
+      var k=i;
+      while(k<input.length&&/[A-Za-z_]/.test(input[k])) k++;
+      var word=input.slice(i,k);
+      if(word==='log'&&input[k]==='2'){ word='log2'; k++; }
+      if((word==='sin'||word==='cos'||word==='tan'||word==='sinh'||word==='cosh'||word==='tanh')&&
+         input[k]==='⁻'&&input[k+1]==='¹'){
+        push('fn','a'+word); i=k+2; continue;
+      }
+      if(word==='Ans'){ push('value',context.ans||rat(0n,1n)); i=k; continue; }
+      if(word==='Mem'){ push('value',context.memory||rat(0n,1n)); i=k; continue; }
+      if(word==='e'){ push('value',approx(Math.E)); i=k; continue; }
+      if(word==='mod'){ push('mod'); i=k; continue; }
+      if(word==='P'||word==='C'||word==='E'){ push(word); i=k; continue; }
+      if(CONSTANT_MAP[word]){ push('value',constantValue(word)); i=k; continue; }
+      if(['sin','cos','tan','asin','acos','atan','sinh','cosh','tanh','asinh','acosh','atanh',
+          'ln','log','log2','log_','sqrt','cbrt','abs','gcd','lcm'].indexOf(word)>=0){
+        push('fn',word); i=k; continue;
+      }
+      throw new CalcError('Unknown name "'+word+'". Check the function or constant spelling.');
+    }
+    if(c==='₀'){ throw new CalcError('Unknown symbol near position '+(i+1)+'.'); }
+    throw new CalcError('Unexpected character "'+c+'" at position '+(i+1)+'.');
+  }
+  var out=[];
+  toks.forEach(function(tk){
+    var prev=out[out.length-1];
+    var prevEnds=prev&&(prev.t==='value'||prev.t===')'||prev.t==='!'||prev.t==='%'||prev.t==='²'||prev.t==='³'||prev.t==='°'||prev.t==='absclose');
+    var nextStarts=tk.t==='value'||tk.t==='fn'||tk.t==='('||tk.t==='absopen';
+    if(prevEnds&&nextStarts) out.push({t:'*'});
+    out.push(tk);
+  });
+  return out;
+}
+
+function evaluateExpression(input,options){
+  options=options||{};
+  var mode=options.angleMode||'DEG';
+  if(['DEG','RAD','GRAD'].indexOf(mode)<0) throw new CalcError('Unknown angle mode: '+mode);
+  if(!input||!String(input).trim()) throw new CalcError('Enter an expression first.');
+  var toks=tokenize(String(input),{ans:options.ans,memory:options.memory});
+  var pos=0;
+  function peek(){ return toks[pos]; }
+  function next(){ return toks[pos++]; }
+  function expect(type,label){
+    var tk=next();
+    if(!tk||tk.t!==type) throw new CalcError('Missing '+label+'. Check the brackets and commas.');
+    return tk;
+  }
+  function parseExpression(){
+    var v=parseTerm();
+    while(peek()&&(peek().t==='+'||peek().t==='-')){
+      var op=next().t, r=parseTerm();
+      v=op==='+'?add(v,r):sub(v,r);
+    }
+    return requireFiniteResult(v);
+  }
+  function parseTerm(){
+    var v=parseUnary();
+    while(peek()&&['*','/','mod','P','C','E'].indexOf(peek().t)>=0){
+      var op=next().t, r=parseUnary();
+      if(op==='*') v=mul(v,r);
+      else if(op==='/') v=div(v,r);
+      else if(op==='mod') v=modulo(v,r);
+      else if(op==='E') v=exp10Value(v,r);
+      else if(op==='P') v=permComb(v,r,false);
+      else if(op==='C') v=permComb(v,r,true);
+      requireFiniteResult(v);
+    }
+    return v;
+  }
+  function parseUnary(){
+    if(peek()&&peek().t==='-'){ next(); return neg(parseUnary()); }
+    if(peek()&&peek().t==='+'){ next(); return parseUnary(); }
+    return parsePower();
+  }
+  function parsePower(){
+    var v=parsePostfix();
+    if(peek()&&peek().t==='^'){ next(); return requireFiniteResult(powerValue(v,parseUnary())); }
+    if(peek()&&peek().t==='root'){ next(); return requireFiniteResult(rootValue(v,parseUnary())); }
+    return v;
+  }
+  function parsePostfix(){
+    var v=parsePrimary();
+    while(peek()&&['!','%','²','³','°'].indexOf(peek().t)>=0){
+      var op=next().t;
+      if(op==='!') v=factorialValue(v);
+      else if(op==='%') v=div(v,rat(100n,1n));
+      else if(op==='²') v=powerValue(v,rat(2n,1n));
+      else if(op==='³') v=powerValue(v,rat(3n,1n));
+      else if(op==='°'){
+        if(mode==='RAD') v=approx(toNumber(v)*Math.PI/180);
+        else if(mode==='GRAD') v=mul(v,rat(10n,9n));
+      }
+      requireFiniteResult(v);
+    }
+    return v;
+  }
+  function parsePrimary(){
+    var tk=next();
+    if(!tk) throw new CalcError('Expression ended unexpectedly. Add a number or close the bracket.');
+    if(tk.t==='value') return tk.v;
+    if(tk.t==='('){
+      var v=parseExpression(); expect(')','closing bracket )'); return v;
+    }
+    if(tk.t==='absopen'){
+      var av=parseExpression(); expect('absclose','closing absolute-value bar |'); return absVal(av);
+    }
+    if(tk.t==='fn'){
+      var args=[];
+      if(peek()&&peek().t==='('){
+        next();
+        if(peek()&&peek().t===')') throw new CalcError(tk.v+' needs a value inside the brackets.');
+        args.push(parseExpression());
+        while(peek()&&peek().t===','){ next(); args.push(parseExpression()); }
+        expect(')','closing bracket )');
+      }else{
+        args.push(parsePrimary());
+      }
+      return requireFiniteResult(applyFunction(tk.v,args,mode));
+    }
+    throw new CalcError('Unexpected "'+tk.t+'". A number, constant, function or bracket was expected.');
+  }
+  var result=parseExpression();
+  if(pos!==toks.length){
+    var extra=toks[pos];
+    throw new CalcError('Unexpected "'+extra.t+'" after the expression. Check for a missing operator or bracket.');
+  }
+  return requireFiniteResult(result);
+}
+
+function continuedFraction(x,maxDenominator){
+  maxDenominator=maxDenominator||1000000;
+  if(!Number.isFinite(x)) return null;
+  var sign=x<0?-1:1; x=Math.abs(x);
+  var a=Math.floor(x), h1=1n,h2=0n,k1=0n,k2=1n,rem=x;
+  for(var i=0;i<60;i++){
+    var ai=BigInt(a);
+    var h=ai*h1+h2, k=ai*k1+k2;
+    if(k>BigInt(maxDenominator)) break;
+    h2=h1; h1=h; k2=k1; k1=k;
+    var frac=rem-a;
+    if(frac<1e-15) break;
+    rem=1/frac; a=Math.floor(rem);
+  }
+  if(k1===0n) return null;
+  return {n:sign<0?-h1:h1,d:k1,error:Math.abs(sign*x-Number(sign<0?-h1:h1)/Number(k1))};
+}
+function toFraction(result){
+  if(isRat(result)) return {numerator:result.n,denominator:result.d,exact:true,text:result.n.toString()+(result.d===1n?'':'/'+result.d.toString())};
+  var v=typeof result==='number'?result:toNumber(result);
+  var cf=continuedFraction(v,1000000);
+  if(!cf) return null;
+  return {numerator:cf.n,denominator:cf.d,exact:false,error:cf.error,
+          text:cf.n.toString()+(cf.d===1n?'':'/'+cf.d.toString())};
+}
+function exactDecimalText(x){
+  if(!isRat(x)) return null;
+  var d=x.d,twos=0,fives=0;
+  while(d%2n===0n){ d/=2n; twos++; }
+  while(d%5n===0n){ d/=5n; fives++; }
+  if(d!==1n) return null;
+  var scale=Math.max(twos,fives);
+  if(scale>30) return null;
+  var scaled=x.n*(2n**BigInt(scale-twos))*(5n**BigInt(scale-fives));
+  var sign=scaled<0n?'-':''; var digits=(scaled<0n?-scaled:scaled).toString().padStart(scale+1,'0');
+  if(scale===0) return sign+digits;
+  var intPart=digits.slice(0,-scale), fracPart=digits.slice(-scale).replace(/0+$/,'');
+  return sign+intPart+(fracPart?'.'+fracPart:'');
+}
+function trimNumberText(s){
+  if(s.indexOf('e')>=0||s.indexOf('E')>=0){
+    var parts=s.split(/[eE]/);
+    return trimNumberText(parts[0])+'×10^'+parseInt(parts[1],10);
+  }
+  if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,'');
+  return s==='-0'?'0':s;
+}
+function scientificText(v,eng){
+  if(v===0) return '0';
+  var exp=Math.floor(Math.log10(Math.abs(v)));
+  if(eng) exp=Math.floor(exp/3)*3;
+  var mantissa=v/Math.pow(10,exp);
+  var m=trimNumberText(mantissa.toPrecision(12));
+  return m+'×10^'+exp;
+}
+function formatResult(result,options){
+  options=options||{};
+  var fix=options.fix===undefined||options.fix===null||options.fix===''?null:Number(options.fix);
+  var eng=!!options.eng, fraction=!!options.fraction;
+  if(fraction){
+    var fr=toFraction(result);
+    if(fr&&(fr.exact||fr.error<=Math.max(1e-12,Math.abs(toNumber(result))*1e-12))){
+      return {text:(fr.exact?'':'≈ ')+fr.text,plain:fr.text,exact:fr.exact,fraction:fr};
+    }
+  }
+  if(isRat(result)){
+    var rv=toNumber(result);
+    if(eng&&(Math.abs(rv)>=1000||(rv!==0&&Math.abs(rv)<0.001))){
+      var engText;
+      if(fix!==null){
+        var eexp=Math.floor(Math.log10(Math.abs(rv))); eexp=Math.floor(eexp/3)*3;
+        engText=(rv/Math.pow(10,eexp)).toFixed(fix)+'×10^'+eexp;
+      }else engText=scientificText(rv,true);
+      var engExact=fix===null&&(result.d===1n||exactDecimalText(result)!==null);
+      return {text:(engExact?'':'≈ ')+engText,plain:engText,exact:engExact};
+    }
+    if(result.d===1n) return {text:result.n.toString(),plain:result.n.toString(),exact:true};
+    var exactDec=exactDecimalText(result);
+    if(exactDec!==null&&fix===null&&!eng) return {text:exactDec,plain:exactDec,exact:true};
+    if(fix===null&&!eng){
+      var approxText=trimNumberText(toNumber(result).toPrecision(12));
+      return {text:'≈ '+approxText,plain:approxText,exact:false};
+    }
+  }
+  var v=toNumber(result);
+  if(!Number.isFinite(v)) throw new CalcError('Overflow: the result is too large to represent.');
+  if(Math.abs(v)<1e-15) v=0;
+  var text;
+  if(eng&&(Math.abs(v)>=1000||(v!==0&&Math.abs(v)<0.001))){
+    text=scientificText(v,true);
+    if(fix!==null){
+      var exp=Math.floor(Math.log10(Math.abs(v))); exp=Math.floor(exp/3)*3;
+      text=(v/Math.pow(10,exp)).toFixed(fix)+'×10^'+exp;
+    }
+  }else if(fix!==null){
+    text=Math.abs(v)>=1e21?scientificText(v,false):v.toFixed(fix);
+  }else if(Math.abs(v)>=1e12||(v!==0&&Math.abs(v)<1e-9)){
+    text=scientificText(v,false);
+  }else{
+    text=trimNumberText(v.toPrecision(12));
+  }
+  var exact=isRat(result)&&fix===null;
+  return {text:(exact?'':'≈ ')+text,plain:text,exact:exact};
+}
+function primeFactorization(input){
+  var n;
+  if(typeof input==='bigint') n=input;
+  else if(isRat(input)){
+    if(input.d!==1n) throw new CalcError('Prime factorization needs a whole number.');
+    n=input.n;
+  }else if(typeof input==='number'){
+    if(!Number.isInteger(input)) throw new CalcError('Prime factorization needs a whole number.');
+    n=BigInt(input);
+  }else{
+    n=BigInt(String(input).trim());
+  }
+  if(n===0n) throw new CalcError('Zero has no prime factorization.');
+  var limit=1000000000000n;
+  if((n<0n?-n:n)>limit) throw new CalcError('Prime factorization is supported up to 1,000,000,000,000 in Phase 1.');
+  var original=n, factors=[];
+  if(n<0n){ factors.push({prime:-1n,exponent:1}); n=-n; }
+  if(n===1n){
+    return {value:original.toString(),factors:factors,text:original.toString()+' = '+(original<0n?'-1':'1')};
+  }
+  for(var p=2n;p*p<=n;p=(p===2n?3n:p+2n)){
+    if(n%p!==0n) continue;
+    var count=0;
+    while(n%p===0n){ n/=p; count++; }
+    factors.push({prime:p,exponent:count});
+  }
+  if(n>1n) factors.push({prime:n,exponent:1});
+  var sup={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  var text=original.toString()+' = '+factors.map(function(f){
+    if(f.prime===-1n) return '-1';
+    return f.prime.toString()+(f.exponent>1?String(f.exponent).split('').map(function(ch){return sup[ch];}).join(''):'');
+  }).join('×');
+  return {value:original.toString(),factors:factors,text:text};
+}
+function serializeResult(result){
+  if(isRat(result)) return {kind:'rat',n:result.n.toString(),d:result.d.toString()};
+  return {kind:'num',v:result.v};
+}
+function deserializeResult(data){
+  if(!data) return rat(0n,1n);
+  if(data.kind==='rat') return rat(BigInt(data.n),BigInt(data.d));
+  return approx(Number(data.v)||0);
+}
+
+global.Calc991Engine={
+  CalcError:CalcError,
+  constants:CONSTANTS,
+  evaluateExpression:evaluateExpression,
+  formatResult:formatResult,
+  toFraction:toFraction,
+  primeFactorization:primeFactorization,
+  serializeResult:serializeResult,
+  deserializeResult:deserializeResult,
+  rat:rat,
+  approx:approx,
+  add:add,
+  subtract:sub,
+  toNumber:toNumber
+};
+})(typeof window!=='undefined'?window:globalThis);
+/* ENGINE END */
+</script>
+<script>
+(function(){
+'use strict';
+var E=window.Calc991Engine;
+var root=document.getElementById('p991App');
+var exprEl=document.getElementById('p991Expr');
+var exprWrap=document.getElementById('p991ExprWrap');
+var resultEl=document.getElementById('p991Result');
+var statusEl=document.getElementById('p991Status');
+var messageEl=document.getElementById('p991Message');
+var storageKey='sukoonbayaan-991-pro-max-v1';
+var state={
+  expr:'',cursor:0,ans:E.rat(0n,1n),memory:E.rat(0n,1n),angleMode:'DEG',theme:'light',
+  eng:false,fix:'',fraction:false,history:[],justEvaluated:false,lastResult:null,lastExpression:'',lang:'en',
+  factorText:''
+};
+function loadState(){
+  try{
+    var raw=localStorage.getItem(storageKey);
+    if(!raw) return;
+    var data=JSON.parse(raw);
+    state.angleMode=['DEG','RAD','GRAD'].indexOf(data.angleMode)>=0?data.angleMode:'DEG';
+    state.theme=data.theme==='light'?'light':'dark';
+    state.lang=data.lang==='ur'?'ur':'en';
+    state.eng=!!data.eng;
+    state.fix=data.fix===undefined?'':String(data.fix);
+    state.memory=E.deserializeResult(data.memory);
+    state.ans=E.deserializeResult(data.ans);
+    state.history=Array.isArray(data.history)?data.history.slice(0,500):[];
+  }catch(e){}
+}
+function saveState(){
+  try{
+    localStorage.setItem(storageKey,JSON.stringify({
+      angleMode:state.angleMode,theme:state.theme,eng:state.eng,fix:state.fix,lang:state.lang,
+      memory:E.serializeResult(state.memory),ans:E.serializeResult(state.ans),history:state.history.slice(0,500)
+    }));
+  }catch(e){}
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function formatOpts(){ return {fix:state.fix,eng:state.eng,fraction:state.fraction}; }
+function currentPreview(){
+  if(!state.expr.trim()) return null;
+  return E.evaluateExpression(state.expr,{angleMode:state.angleMode,ans:state.ans,memory:state.memory});
+}
+function setMessage(text){ messageEl.textContent=text||''; }
+function renderStatus(result){
+  var bits=[state.angleMode];
+  if(E.toNumber(state.memory)!==0) bits.push('M');
+  if(state.eng) bits.push('ENG');
+  if(state.fix!=='') bits.push('FIX '+state.fix);
+  if(state.fraction) bits.push('S⇔D');
+  if(result) bits.push(result.exact?'EXACT':'APPROX');
+  statusEl.innerHTML=bits.map(function(b){return '<span>'+escapeHtml(b)+'</span>';}).join('');
+  document.getElementById('p991AngleBtn').textContent=state.angleMode;
+  var engBtn=document.getElementById('p991EngBtn');
+  engBtn.setAttribute('aria-pressed',state.eng?'true':'false');
+  document.getElementById('p991Fix').value=state.fix;
+  root.setAttribute('data-theme',state.theme);
+  document.getElementById('p991ThemeBtn').textContent=state.lang==='ur'?(state.theme==='dark'?'روشن':'تاریک'):(state.theme==='dark'?'Light':'Dark');
+}
+function renderExpression(){
+  if(!state.expr){
+    exprEl.innerHTML='<span class="placeholder">'+(state.lang==='ur'?'اظہار لکھیں':'Enter expression')+'</span><span class="p991-caret"></span>';
+  }else{
+    var before=state.expr.slice(0,state.cursor), after=state.expr.slice(state.cursor);
+    exprEl.innerHTML=escapeHtml(before)+'<span class="p991-caret"></span>'+escapeHtml(after);
+  }
+  var caret=exprEl.querySelector('.p991-caret');
+  if(caret){
+    var left=caret.offsetLeft-exprWrap.clientWidth+70;
+    exprWrap.scrollLeft=Math.max(0,left);
+  }
+}
+function renderResult(){
+  var result=null,formatted=null;
+  if(state.factorText){
+    resultEl.textContent=state.factorText;
+    resultEl.className='p991-result small';
+    renderStatus({exact:true});
+    return;
+  }
+  try{
+    result=state.justEvaluated&&state.lastResult?state.lastResult:currentPreview();
+    if(result){
+      formatted=E.formatResult(result,formatOpts());
+      resultEl.textContent=formatted.text;
+      resultEl.className='p991-result'+(formatted.text.length>18?' small':'');
+      renderStatus(formatted);
+      return;
+    }
+  }catch(e){
+    resultEl.textContent='…';
+    resultEl.className='p991-result';
+    renderStatus(null);
+    return;
+  }
+  resultEl.textContent='0';
+  resultEl.className='p991-result';
+  renderStatus(null);
+}
+function renderAll(){ renderExpression(); renderResult(); }
+function addHistory(expression,resultText,exact){
+  state.history.unshift({
+    id:Date.now()+'-'+Math.random().toString(36).slice(2,8),
+    expression:expression,result:resultText,exact:!!exact,time:new Date().toISOString()
+  });
+  state.history=state.history.slice(0,500);
+  saveState(); renderHistory();
+}
+function insertText(text){
+  setMessage('');
+  state.factorText='';
+  if(state.justEvaluated){
+    if(/^[0-9.πφe(]/.test(text)||/^(sin|cos|tan|sinh|cosh|tanh|ln|log|√|∛|abs|gcd|lcm)/.test(text)){
+      state.expr=''; state.cursor=0; state.fraction=false;
+    }else if(/^[+\-×÷^%!²³°PCE]|^mod|^ʸ√/.test(text)){
+      state.expr='Ans'; state.cursor=3;
+    }
+    state.justEvaluated=false;
+  }
+  state.expr=state.expr.slice(0,state.cursor)+text+state.expr.slice(state.cursor);
+  state.cursor+=text.length;
+  renderAll();
+}
+var TOKEN_INSERTS=[
+  'sinh⁻¹(','cosh⁻¹(','tanh⁻¹(','sin⁻¹(','cos⁻¹(','tan⁻¹(',
+  'sinh(','cosh(','tanh(','sin(','cos(','tan(','log_(','log2(','gcd(','lcm(','abs(',
+  'ln(','log(','√(','∛(','Ans','Mem','k_B','N_A','q_e','m_e','m_p','c₀','g₀','mod','ʸ√'
+];
+function tokenLengthLeft(){
+  var before=state.expr.slice(0,state.cursor);
+  for(var i=0;i<TOKEN_INSERTS.length;i++){
+    if(before.endsWith(TOKEN_INSERTS[i])) return TOKEN_INSERTS[i].length;
+  }
+  var chars=Array.from(before);
+  return chars.length?chars[chars.length-1].length:0;
+}
+function tokenLengthRight(){
+  var after=state.expr.slice(state.cursor);
+  for(var i=0;i<TOKEN_INSERTS.length;i++){
+    if(after.startsWith(TOKEN_INSERTS[i])) return TOKEN_INSERTS[i].length;
+  }
+  var chars=Array.from(after);
+  return chars.length?chars[0].length:0;
+}
+function backspace(){
+  if(state.cursor<=0) return;
+  var len=tokenLengthLeft();
+  state.expr=state.expr.slice(0,state.cursor-len)+state.expr.slice(state.cursor);
+  state.cursor-=len; state.justEvaluated=false; state.factorText=''; setMessage(''); renderAll();
+}
+function clearAll(){
+  state.expr=''; state.cursor=0; state.justEvaluated=false; state.lastResult=null;
+  state.factorText=''; state.fraction=false; setMessage(''); renderAll();
+}
+function evaluateNow(){
+  if(!state.expr.trim()){ setMessage('Enter an expression first.'); return; }
+  try{
+    var result=currentPreview();
+    var formatted=E.formatResult(result,formatOpts());
+    state.ans=result; state.lastResult=result; state.lastExpression=state.expr;
+    state.justEvaluated=true; state.factorText=''; setMessage('');
+    addHistory(state.expr,formatted.text,formatted.exact);
+    saveState(); renderAll();
+  }catch(e){
+    setMessage(e.message||'Could not calculate that expression.');
+    resultEl.textContent='Error';
+    renderStatus(null);
+  }
+}
+function factorNow(){
+  try{
+    var value=state.justEvaluated&&state.lastResult?state.lastResult:currentPreview();
+    if(!value) throw new Error('Enter a whole number first, then tap FACT.');
+    var factored=E.primeFactorization(value);
+    state.factorText=factored.text;
+    state.lastResult=value; state.ans=value; state.justEvaluated=true;
+    addHistory('factor('+(state.expr||factored.value)+')',factored.text,true);
+    setMessage(''); saveState(); renderAll();
+  }catch(e){ setMessage(e.message||'Prime factorization failed.'); }
+}
+function toggleFraction(){
+  try{
+    var value=state.justEvaluated&&state.lastResult?state.lastResult:currentPreview();
+    if(!value){ setMessage('Enter a calculation first, then tap S⇔D.'); return; }
+    state.fraction=!state.fraction;
+    state.lastResult=value; state.justEvaluated=true; state.factorText='';
+    setMessage(''); renderAll();
+  }catch(e){ setMessage(e.message||'Could not convert that result.'); }
+}
+function memoryAction(action){
+  try{
+    if(action==='MC'){ state.memory=E.rat(0n,1n); }
+    else if(action==='MR'){
+      insertText('Mem');
+      saveState(); return;
+    }else{
+      var value=state.justEvaluated&&state.lastResult?state.lastResult:currentPreview();
+      if(!value) throw new Error('Enter a calculation before using memory.');
+      if(action==='MS') state.memory=value;
+      else if(action==='M+') state.memory=E.add(state.memory,value);
+      else if(action==='M−') state.memory=E.subtract(state.memory,value);
+    }
+    setMessage(''); saveState(); renderAll();
+  }catch(e){ setMessage(e.message||'Memory action failed.'); }
+}
+var memoryKeys=['MC','MR','M+','M−','MS'];
+var memoryEl=document.getElementById('p991Memory');
+memoryKeys.forEach(function(label){
+  var b=document.createElement('button');
+  b.type='button'; b.textContent=label; b.setAttribute('aria-label','Memory '+label);
+  b.addEventListener('click',function(){ memoryAction(label); });
+  memoryEl.appendChild(b);
+});
+var keys=[
+  ['sin','sin(','fn'],['cos','cos(','fn'],['tan','tan(','fn'],['sin⁻¹','sin⁻¹(','fn'],['cos⁻¹','cos⁻¹(','fn'],['tan⁻¹','tan⁻¹(','fn'],
+  ['sinh','sinh(','fn'],['cosh','cosh(','fn'],['tanh','tanh(','fn'],['sinh⁻¹','sinh⁻¹(','fn'],['cosh⁻¹','cosh⁻¹(','fn'],['tanh⁻¹','tanh⁻¹(','fn'],
+  ['ln','ln(','fn'],['log','log(','fn'],['log₂','log2(','fn'],['log_b','log_(','fn'],['eˣ','e^(','fn'],['10ˣ','10^(','fn'],
+  ['2ˣ','2^(','fn'],['√','√(','fn'],['∛','∛(','fn'],['x²','²','fn'],['x³','³','fn'],['xʸ','^','fn'],
+  ['ʸ√x','ʸ√','fn'],['1/x','^(-1)','fn'],['|x|','abs(','fn'],['n!','!','fn'],['nPr','P','fn'],['nCr','C','fn'],
+  ['gcd','gcd(','fn'],['lcm','lcm(','fn'],['mod','mod','fn'],['FACT','FACT','fn'],['Ran#','RAN','fn'],['EXP','E','fn'],
+  ['π','π','fn'],['e','e','fn'],['φ','φ','fn'],['Ans','Ans','fn'],['(','(','op'],[')',')','op'],
+  [',',',','op'],['%','%','op'],['±','±','op'],['←','LEFT','op'],['→','RIGHT','op'],['⌫','BACK','op'],
+  ['7','7',''],['8','8',''],['9','9',''],['÷','÷','op'],['×','×','op'],['AC','AC','op danger'],
+  ['4','4',''],['5','5',''],['6','6',''],['−','−','op'],['+','+','op'],['S⇔D','SD','op'],
+  ['1','1',''],['2','2',''],['3','3',''],['0','0',''],['.','.',''],['=','EQ','eq']
+];
+var keypad=document.getElementById('p991Keypad');
+keys.forEach(function(def){
+  var b=document.createElement('button');
+  b.type='button'; b.textContent=def[0]; b.className='p991-key '+def[2];
+  b.setAttribute('aria-label',def[0]==='⌫'?'Backspace':def[0]==='AC'?'All clear':def[0]);
+  b.addEventListener('click',function(){
+    var action=def[1];
+    if(action==='AC') clearAll();
+    else if(action==='BACK') backspace();
+    else if(action==='LEFT'){ state.cursor=Math.max(0,state.cursor-tokenLengthLeft()); renderExpression(); }
+    else if(action==='RIGHT'){ state.cursor=Math.min(state.expr.length,state.cursor+tokenLengthRight()); renderExpression(); }
+    else if(action==='EQ') evaluateNow();
+    else if(action==='FACT') factorNow();
+    else if(action==='SD') toggleFraction();
+    else if(action==='RAN') insertText(String(Math.random().toFixed(9)));
+    else if(action==='±'){
+      if(state.justEvaluated){ state.expr='−Ans'; state.cursor=4; }
+      else if(state.expr.startsWith('−')){ state.expr=state.expr.slice(1); state.cursor=Math.max(0,state.cursor-1); }
+      else{ state.expr='−'+state.expr; state.cursor+=1; }
+      state.justEvaluated=false; state.factorText=''; renderAll();
+    }
+    else insertText(action);
+    exprEl.focus({preventScroll:true});
+  });
+  keypad.appendChild(b);
+});
+function switchPanel(which){
+  var history=which==='history';
+  document.getElementById('p991HistoryView').hidden=!history;
+  document.getElementById('p991ConstantsView').hidden=history;
+  document.getElementById('p991TabHistory').setAttribute('aria-selected',history?'true':'false');
+  document.getElementById('p991TabConstants').setAttribute('aria-selected',history?'false':'true');
+}
+document.getElementById('p991TabHistory').addEventListener('click',function(){switchPanel('history');});
+document.getElementById('p991TabConstants').addEventListener('click',function(){switchPanel('constants');});
+/* Mobile: history/constants panel is a bottom sheet (see CSS shell). */
+function setPanelOpen(open){
+  document.getElementById('p991App').classList.toggle('p991-panel-open',!!open);
+}
+function openPanel(which){
+  if(window.Calc991ShowView) window.Calc991ShowView('scientific');
+  switchPanel(which);
+  if(window.innerWidth<=700) setPanelOpen(true);
+  else document.getElementById('p991Panel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('p991HistoryBtn').addEventListener('click',function(){ openPanel('history'); });
+document.getElementById('p991ConstBtn').addEventListener('click',function(){ openPanel('constants'); });
+document.getElementById('p991PanelClose').addEventListener('click',function(){ setPanelOpen(false); });
+document.getElementById('p991Backdrop').addEventListener('click',function(){ setPanelOpen(false); });
+document.getElementById('p991ThemeBtn').addEventListener('click',function(){
+  state.theme=state.theme==='dark'?'light':'dark'; saveState(); renderResult();
+});
+document.getElementById('p991AngleBtn').addEventListener('click',function(){
+  state.angleMode=state.angleMode==='DEG'?'RAD':state.angleMode==='RAD'?'GRAD':'DEG';
+  saveState(); renderAll();
+});
+document.getElementById('p991EngBtn').addEventListener('click',function(){
+  state.eng=!state.eng; saveState(); renderResult();
+});
+document.getElementById('p991Fix').addEventListener('change',function(ev){
+  state.fix=ev.target.value; saveState(); renderResult();
+});
+document.getElementById('p991CopyBtn').addEventListener('click',function(){
+  var text=resultEl.textContent.replace(/^≈\s*/,'');
+  function done(){ setMessage('Result copied.'); }
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ setMessage('Copy failed. Result: '+text); }
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  }else fallback();
+});
+function renderHistory(){
+  var query=(document.getElementById('p991HistorySearch').value||'').toLowerCase();
+  var list=document.getElementById('p991HistoryList');
+  var empty=document.getElementById('p991HistoryEmpty');
+  var filtered=state.history.filter(function(item){
+    return !query||(item.expression+' '+item.result).toLowerCase().indexOf(query)>=0;
+  });
+  list.innerHTML='';
+  empty.style.display=filtered.length?'none':'block';
+  empty.textContent=state.history.length?(state.lang==='ur'?'تلاش سے کوئی اندراج نہیں ملا۔':'No history matches your search.'):(state.lang==='ur'?'ابھی کوئی حساب نہیں۔ آپ کی تاریخ یہاں نظر آئے گی۔':'No calculations yet. Your history will appear here.');
+  filtered.forEach(function(item){
+    var li=document.createElement('li');
+    li.tabIndex=0; li.title='Tap to load this expression';
+    var when='';
+    try{ when=new Date(item.time).toLocaleString(); }catch(e){}
+    li.innerHTML='<div class="h-expr">'+escapeHtml(item.expression)+'</div>'+
+      '<div class="h-result">'+escapeHtml(item.result)+'</div>'+
+      '<div class="h-time">'+escapeHtml(when)+(item.exact?' · exact':' · approximate')+'</div>';
+    function load(){
+      state.expr=item.expression.replace(/^factor\((.*)\)$/,'$1');
+      state.cursor=state.expr.length; state.justEvaluated=false; state.factorText=''; state.fraction=false;
+      setMessage('History expression loaded. Edit it or press =.'); renderAll();
+      exprEl.focus({preventScroll:true});
+      if(window.innerWidth<=700) setPanelOpen(false);
+      else window.scrollTo({top:0,behavior:'smooth'});
+    }
+    li.addEventListener('click',load);
+    li.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); load(); } });
+    list.appendChild(li);
+  });
+}
+document.getElementById('p991HistorySearch').addEventListener('input',renderHistory);
+document.getElementById('p991ClearHistory').addEventListener('click',function(){
+  state.history=[]; saveState(); renderHistory(); setMessage('History cleared.');
+});
+function download(name,content,type){
+  var blob=new Blob([content],{type:type});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},500);
+}
+document.getElementById('p991ExportJson').addEventListener('click',function(){
+  download('991-pro-max-history.json',JSON.stringify(state.history,null,2),'application/json');
+});
+document.getElementById('p991ExportCsv').addEventListener('click',function(){
+  function cell(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }
+  var rows=[['time','expression','result','exact']].concat(state.history.map(function(item){
+    return [item.time,item.expression,item.result,item.exact?'exact':'approximate'];
+  }));
+  download('991-pro-max-history.csv',rows.map(function(r){return r.map(cell).join(',');}).join('\n'),'text/csv');
+});
+var constantsEl=document.getElementById('p991Constants');
+E.constants.forEach(function(c){
+  var b=document.createElement('button');
+  b.type='button'; b.className='p991-const';
+  b.innerHTML='<b>'+escapeHtml(c.symbol)+'</b><span>'+escapeHtml(c.name)+'</span><small>'+escapeHtml(c.note)+'</small>';
+  b.addEventListener('click',function(){
+    insertText(c.insert);
+    if(window.innerWidth<=700) setPanelOpen(false);
+    else window.scrollTo({top:0,behavior:'smooth'});
+    exprEl.focus({preventScroll:true});
+  });
+  constantsEl.appendChild(b);
+});
+exprEl.addEventListener('keydown',function(ev){
+  var key=ev.key;
+  if(key==='Enter'||key==='='){ ev.preventDefault(); evaluateNow(); }
+  else if(key==='Backspace'){ ev.preventDefault(); backspace(); }
+  else if(key==='Delete'){
+    ev.preventDefault();
+    var len=tokenLengthRight();
+    state.expr=state.expr.slice(0,state.cursor)+state.expr.slice(state.cursor+len);
+    state.justEvaluated=false; renderAll();
+  }
+  else if(key==='ArrowLeft'){ ev.preventDefault(); state.cursor=Math.max(0,state.cursor-tokenLengthLeft()); renderExpression(); }
+  else if(key==='ArrowRight'){ ev.preventDefault(); state.cursor=Math.min(state.expr.length,state.cursor+tokenLengthRight()); renderExpression(); }
+  else if(key==='Escape'){ ev.preventDefault(); clearAll(); }
+  else if(/^[0-9.+\-*/^%(),!|]$/.test(key)){
+    ev.preventDefault();
+    insertText(key==='*'?'×':key==='/'?'÷':key==='-'?'−':key);
+  }
+});
+window.Calc991App={
+  getLanguage:function(){ return state.lang; },
+  setLanguage:function(lang){
+    state.lang=lang==='ur'?'ur':'en';
+    saveState(); renderHistory(); renderAll();
+  },
+  getAngleMode:function(){ return state.angleMode; },
+  setAngleMode:function(mode){
+    if(['DEG','RAD','GRAD'].indexOf(mode)>=0){
+      state.angleMode=mode; saveState(); renderAll();
+    }
+  }
+};
+loadState();
+renderHistory();
+renderAll();
+})();
+</script>
+<script>
+/* PHASE2 MODULES START */
+(function(global){
+'use strict';
+function ModuleError(message){ this.name='ModuleError'; this.message=message; }
+ModuleError.prototype=Object.create(Error.prototype);
+function fail(message){ throw new ModuleError(message); }
+function finiteNumber(value,label){
+  var n=Number(value);
+  if(!Number.isFinite(n)) fail((label||'Value')+' must be a finite number.');
+  return n;
+}
+function cleanZero(n){ return Math.abs(n)<1e-14?0:n; }
+function trimText(s){
+  if(/[eE]/.test(s)){
+    var p=s.split(/[eE]/);
+    return trimText(p[0])+'×10^'+parseInt(p[1],10);
+  }
+  if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,'');
+  return s==='-0'?'0':s;
+}
+function fmtNum(n){
+  n=finiteNumber(n,'Result');
+  if(Math.abs(n)<1e-14) return '0';
+  if(Number.isInteger(n)&&Math.abs(n)<=9007199254740991) return String(n);
+  if(Math.abs(n)>=1e12||Math.abs(n)<1e-9) return trimText(n.toExponential(10));
+  return trimText(n.toPrecision(12));
+}
+
+/* ---------- Complex numbers ---------- */
+function cx(re,im){
+  return {re:finiteNumber(re,'Real part'),im:im===undefined?0:finiteNumber(im,'Imaginary part')};
+}
+function cxAdd(a,b){ return cx(a.re+b.re,a.im+b.im); }
+function cxSub(a,b){ return cx(a.re-b.re,a.im-b.im); }
+function cxMul(a,b){ return cx(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re); }
+function cxDiv(a,b){
+  var d=b.re*b.re+b.im*b.im;
+  if(d===0) fail('Division by 0 + 0i is undefined.');
+  return cx((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d);
+}
+function cxModulus(a){ return Math.hypot(a.re,a.im); }
+function angleFromRad(rad,mode){
+  if(mode==='RAD') return rad;
+  if(mode==='GRAD') return rad*200/Math.PI;
+  return rad*180/Math.PI;
+}
+function angleToRad(angle,mode){
+  if(mode==='RAD') return angle;
+  if(mode==='GRAD') return angle*Math.PI/200;
+  return angle*Math.PI/180;
+}
+function cxArgument(a,mode){
+  if(a.re===0&&a.im===0) fail('The argument of 0 + 0i is undefined.');
+  return angleFromRad(Math.atan2(a.im,a.re),mode||'DEG');
+}
+function cxConjugate(a){ return cx(a.re,-a.im); }
+function cxPolar(a,mode){
+  return {r:cxModulus(a),theta:cxArgument(a,mode||'DEG'),mode:mode||'DEG'};
+}
+function cxFromPolar(r,theta,mode){
+  r=finiteNumber(r,'Radius'); theta=finiteNumber(theta,'Angle');
+  if(r<0) fail('Radius r must not be negative.');
+  var rad=angleToRad(theta,mode||'DEG');
+  return cx(r*Math.cos(rad),r*Math.sin(rad));
+}
+function cxPowInt(a,n){
+  if(!Number.isInteger(n)||n<-100||n>100) fail('Power n must be a whole number from -100 to 100.');
+  if(a.re===0&&a.im===0){
+    if(n<=0) fail('0 raised to zero or a negative power is undefined here.');
+    return cx(0,0);
+  }
+  var exp=Math.abs(n), result=cx(1,0), base=cx(a.re,a.im);
+  while(exp>0){
+    if(exp%2===1) result=cxMul(result,base);
+    exp=Math.floor(exp/2);
+    if(exp>0) base=cxMul(base,base);
+  }
+  return n<0?cxDiv(cx(1,0),result):result;
+}
+function cxRoots(a,n){
+  if(!Number.isInteger(n)||n<1||n>100) fail('Root degree n must be a whole number from 1 to 100.');
+  if(a.re===0&&a.im===0) return [cx(0,0)];
+  var r=Math.pow(cxModulus(a),1/n);
+  var theta=Math.atan2(a.im,a.re);
+  var roots=[];
+  for(var k=0;k<n;k++){
+    var ang=(theta+2*Math.PI*k)/n;
+    roots.push(cx(r*Math.cos(ang),r*Math.sin(ang)));
+  }
+  return roots;
+}
+function formatComplex(a){
+  var re=cleanZero(a.re), im=cleanZero(a.im);
+  if(im===0) return fmtNum(re);
+  var imAbs=Math.abs(im);
+  var imText=(imAbs===1?'':fmtNum(imAbs))+'i';
+  if(re===0) return (im<0?'−':'')+imText;
+  return fmtNum(re)+(im<0?' − ':' + ')+imText;
+}
+
+/* ---------- Matrices ---------- */
+function validateMatrix(A,label){
+  label=label||'Matrix';
+  if(!Array.isArray(A)||A.length<1||A.length>10) fail(label+' must have from 1 to 10 rows.');
+  if(!Array.isArray(A[0])||A[0].length<1||A[0].length>10) fail(label+' must have from 1 to 10 columns.');
+  var cols=A[0].length;
+  return A.map(function(row,i){
+    if(!Array.isArray(row)||row.length!==cols) fail(label+' row '+(i+1)+' has the wrong number of entries.');
+    return row.map(function(v,j){ return finiteNumber(v,label+' entry ('+(i+1)+','+(j+1)+')'); });
+  });
+}
+function dims(A){ return {rows:A.length,cols:A[0].length}; }
+function requireSameDims(A,B,op){
+  var a=dims(A),b=dims(B);
+  if(a.rows!==b.rows||a.cols!==b.cols)
+    fail('Dimension mismatch for '+op+': A is '+a.rows+'×'+a.cols+' but B is '+b.rows+'×'+b.cols+'.');
+}
+function requireSquare(A,op){
+  var a=dims(A);
+  if(a.rows!==a.cols) fail(op+' needs a square matrix; A is '+a.rows+'×'+a.cols+'.');
+}
+function matAdd(A,B){
+  A=validateMatrix(A,'Matrix A'); B=validateMatrix(B,'Matrix B'); requireSameDims(A,B,'addition');
+  return A.map(function(row,i){ return row.map(function(v,j){ return cleanZero(v+B[i][j]); }); });
+}
+function matSub(A,B){
+  A=validateMatrix(A,'Matrix A'); B=validateMatrix(B,'Matrix B'); requireSameDims(A,B,'subtraction');
+  return A.map(function(row,i){ return row.map(function(v,j){ return cleanZero(v-B[i][j]); }); });
+}
+function matMul(A,B){
+  A=validateMatrix(A,'Matrix A'); B=validateMatrix(B,'Matrix B');
+  var a=dims(A),b=dims(B);
+  if(a.cols!==b.rows)
+    fail('Dimension mismatch for multiplication: A is '+a.rows+'×'+a.cols+' but B is '+b.rows+'×'+b.cols+'.');
+  var out=[];
+  for(var i=0;i<a.rows;i++){
+    out.push([]);
+    for(var j=0;j<b.cols;j++){
+      var sum=0;
+      for(var k=0;k<a.cols;k++) sum+=A[i][k]*B[k][j];
+      out[i].push(cleanZero(sum));
+    }
+  }
+  return out;
+}
+function matScalar(A,k){
+  A=validateMatrix(A,'Matrix A'); k=finiteNumber(k,'Scalar');
+  return A.map(function(row){ return row.map(function(v){ return cleanZero(k*v); }); });
+}
+function matTranspose(A){
+  A=validateMatrix(A,'Matrix A');
+  return A[0].map(function(_,j){ return A.map(function(row){ return row[j]; }); });
+}
+function cloneMatrix(A){ return A.map(function(row){ return row.slice(); }); }
+function isIntegerMatrix(A){
+  return A.every(function(row){ return row.every(function(v){ return Number.isInteger(v)&&Math.abs(v)<=1e9; }); });
+}
+function matDet(A){
+  A=validateMatrix(A,'Matrix A'); requireSquare(A,'Determinant');
+  var n=A.length;
+  if(n===1) return A[0][0];
+  if(isIntegerMatrix(A)){
+    var M=A.map(function(row){ return row.map(function(v){ return BigInt(v); }); });
+    var sign=1n, prev=1n;
+    for(var k=0;k<n-1;k++){
+      if(M[k][k]===0n){
+        var swap=-1;
+        for(var i=k+1;i<n;i++) if(M[i][k]!==0n){ swap=i; break; }
+        if(swap<0) return 0;
+        var tmp=M[k]; M[k]=M[swap]; M[swap]=tmp; sign=-sign;
+      }
+      for(var i2=k+1;i2<n;i2++){
+        for(var j=k+1;j<n;j++){
+          M[i2][j]=(M[i2][j]*M[k][k]-M[i2][k]*M[k][j])/prev;
+        }
+      }
+      prev=M[k][k];
+      for(var r=k+1;r<n;r++) M[r][k]=0n;
+    }
+    return Number(sign*M[n-1][n-1]);
+  }
+  var U=cloneMatrix(A), det=1;
+  for(var c=0;c<n;c++){
+    var pivot=c;
+    for(var r2=c+1;r2<n;r2++) if(Math.abs(U[r2][c])>Math.abs(U[pivot][c])) pivot=r2;
+    if(Math.abs(U[pivot][c])<1e-14) return 0;
+    if(pivot!==c){ var t=U[c]; U[c]=U[pivot]; U[pivot]=t; det*=-1; }
+    det*=U[c][c];
+    for(var r3=c+1;r3<n;r3++){
+      var factor=U[r3][c]/U[c][c];
+      for(var c2=c;c2<n;c2++) U[r3][c2]-=factor*U[c][c2];
+    }
+  }
+  return cleanZero(det);
+}
+function matInverse(A){
+  A=validateMatrix(A,'Matrix A'); requireSquare(A,'Inverse');
+  var n=A.length;
+  var M=A.map(function(row,i){
+    return row.slice().concat(row.map(function(_,j){ return i===j?1:0; }));
+  });
+  for(var c=0;c<n;c++){
+    var pivot=c;
+    for(var r=c+1;r<n;r++) if(Math.abs(M[r][c])>Math.abs(M[pivot][c])) pivot=r;
+    if(Math.abs(M[pivot][c])<1e-12) fail('Matrix A is singular, so it has no inverse.');
+    if(pivot!==c){ var t=M[c]; M[c]=M[pivot]; M[pivot]=t; }
+    var div=M[c][c];
+    for(var j=0;j<2*n;j++) M[c][j]/=div;
+    for(var r2=0;r2<n;r2++){
+      if(r2===c) continue;
+      var factor=M[r2][c];
+      if(factor!==0) for(var j2=0;j2<2*n;j2++) M[r2][j2]-=factor*M[c][j2];
+    }
+  }
+  return M.map(function(row){ return row.slice(n).map(cleanZero); });
+}
+function matRank(A){
+  A=validateMatrix(A,'Matrix A');
+  var M=cloneMatrix(A), rows=M.length, cols=M[0].length;
+  var scale=0;
+  M.forEach(function(row){ row.forEach(function(v){ scale=Math.max(scale,Math.abs(v)); }); });
+  var tol=Math.max(rows,cols)*Math.max(scale,1)*1e-12;
+  var rank=0;
+  for(var c=0;c<cols&&rank<rows;c++){
+    var pivot=rank;
+    for(var r=rank+1;r<rows;r++) if(Math.abs(M[r][c])>Math.abs(M[pivot][c])) pivot=r;
+    if(Math.abs(M[pivot][c])<=tol) continue;
+    if(pivot!==rank){ var t=M[rank]; M[rank]=M[pivot]; M[pivot]=t; }
+    var div=M[rank][c];
+    for(var j=c;j<cols;j++) M[rank][j]/=div;
+    for(var r2=0;r2<rows;r2++){
+      if(r2===rank) continue;
+      var factor=M[r2][c];
+      if(factor!==0) for(var j2=c;j2<cols;j2++) M[r2][j2]-=factor*M[rank][j2];
+    }
+    rank++;
+  }
+  return rank;
+}
+function matLU(A){
+  A=validateMatrix(A,'Matrix A'); requireSquare(A,'LU decomposition');
+  var n=A.length, U=cloneMatrix(A);
+  var L=[], P=[];
+  for(var i=0;i<n;i++){
+    L.push([]); P.push([]);
+    for(var j=0;j<n;j++){ L[i].push(i===j?1:0); P[i].push(i===j?1:0); }
+  }
+  for(var k=0;k<n;k++){
+    var pivot=k;
+    for(var r=k+1;r<n;r++) if(Math.abs(U[r][k])>Math.abs(U[pivot][k])) pivot=r;
+    if(Math.abs(U[pivot][k])<1e-14) continue;
+    if(pivot!==k){
+      var tu=U[k]; U[k]=U[pivot]; U[pivot]=tu;
+      var tp=P[k]; P[k]=P[pivot]; P[pivot]=tp;
+      for(var c=0;c<k;c++){ var tl=L[k][c]; L[k][c]=L[pivot][c]; L[pivot][c]=tl; }
+    }
+    for(var r2=k+1;r2<n;r2++){
+      var factor=U[r2][k]/U[k][k];
+      L[r2][k]=factor;
+      for(var c2=k;c2<n;c2++) U[r2][c2]-=factor*U[k][c2];
+      U[r2][k]=0;
+    }
+  }
+  function clean(M){ return M.map(function(row){ return row.map(cleanZero); }); }
+  return {P:clean(P),L:clean(L),U:clean(U)};
+}
+function isSymmetric(A){
+  for(var i=0;i<A.length;i++) for(var j=i+1;j<A.length;j++)
+    if(Math.abs(A[i][j]-A[j][i])>1e-10*Math.max(1,Math.abs(A[i][j]),Math.abs(A[j][i]))) return false;
+  return true;
+}
+function jacobiEigen(A){
+  var n=A.length, M=cloneMatrix(A), V=[];
+  for(var i=0;i<n;i++){ V.push([]); for(var j=0;j<n;j++) V[i].push(i===j?1:0); }
+  for(var sweep=0;sweep<100;sweep++){
+    var off=0;
+    for(var p=0;p<n;p++) for(var q=p+1;q<n;q++) off+=M[p][q]*M[p][q];
+    if(Math.sqrt(off)<1e-13) break;
+    for(var p2=0;p2<n;p2++){
+      for(var q2=p2+1;q2<n;q2++){
+        if(Math.abs(M[p2][q2])<1e-15) continue;
+        var theta=0.5*Math.atan2(2*M[p2][q2],M[q2][q2]-M[p2][p2]);
+        var c=Math.cos(theta), s=Math.sin(theta);
+        for(var k=0;k<n;k++){
+          var mkp=M[k][p2], mkq=M[k][q2];
+          M[k][p2]=c*mkp-s*mkq;
+          M[k][q2]=s*mkp+c*mkq;
+        }
+        for(var k2=0;k2<n;k2++){
+          var mpk=M[p2][k2], mqk=M[q2][k2];
+          M[p2][k2]=c*mpk-s*mqk;
+          M[q2][k2]=s*mpk+c*mqk;
+        }
+        for(var k3=0;k3<n;k3++){
+          var vkp=V[k3][p2], vkq=V[k3][q2];
+          V[k3][p2]=c*vkp-s*vkq;
+          V[k3][q2]=s*vkp+c*vkq;
+        }
+      }
+    }
+  }
+  var pairs=[];
+  for(var d=0;d<n;d++){
+    var vec=[];
+    for(var r=0;r<n;r++) vec.push(cx(V[r][d],0));
+    pairs.push({value:cx(M[d][d],0),vector:vec});
+  }
+  pairs.sort(function(a,b){ return b.value.re-a.value.re; });
+  return {
+    values:pairs.map(function(p){ return p.value; }),
+    vectors:pairs.map(function(p){ return p.vector; }),
+    method:'Jacobi iteration (symmetric matrix)'
+  };
+}
+function cxCross(a,b){
+  return [
+    cxSub(cxMul(a[1],b[2]),cxMul(a[2],b[1])),
+    cxSub(cxMul(a[2],b[0]),cxMul(a[0],b[2])),
+    cxSub(cxMul(a[0],b[1]),cxMul(a[1],b[0]))
+  ];
+}
+function normalizeCxVector(v){
+  var norm=Math.sqrt(v.reduce(function(s,z){ return s+z.re*z.re+z.im*z.im; },0));
+  if(norm<1e-13) return null;
+  return v.map(function(z){ return cx(z.re/norm,z.im/norm); });
+}
+function eigenVector3(A,lambda){
+  var rows=A.map(function(row,i){
+    return row.map(function(v,j){ return cx(v-(i===j?lambda.re:0),i===j?-lambda.im:0); });
+  });
+  var candidates=[cxCross(rows[0],rows[1]),cxCross(rows[0],rows[2]),cxCross(rows[1],rows[2])];
+  var best=null,bestNorm=-1;
+  candidates.forEach(function(v){
+    var norm=v.reduce(function(s,z){ return s+z.re*z.re+z.im*z.im; },0);
+    if(norm>bestNorm){ bestNorm=norm; best=v; }
+  });
+  return normalizeCxVector(best);
+}
+function matEigen(A){
+  A=validateMatrix(A,'Matrix A'); requireSquare(A,'Eigenvalues');
+  var n=A.length;
+  if(n===1) return {values:[cx(A[0][0],0)],vectors:[[cx(1,0)]],method:'Exact (1×1)'};
+  if(isSymmetric(A)) return jacobiEigen(A);
+  if(n===2){
+    var trace=A[0][0]+A[1][1], det=A[0][0]*A[1][1]-A[0][1]*A[1][0];
+    var disc=trace*trace-4*det, values=[];
+    if(disc>=0){
+      var sq=Math.sqrt(disc);
+      values=[cx((trace+sq)/2,0),cx((trace-sq)/2,0)];
+    }else{
+      var sq2=Math.sqrt(-disc)/2;
+      values=[cx(trace/2,sq2),cx(trace/2,-sq2)];
+    }
+    var vectors=values.map(function(lambda){
+      var candidates=[
+        [cx(A[0][1],0),cx(lambda.re-A[0][0],lambda.im)],
+        [cx(lambda.re-A[1][1],lambda.im),cx(A[1][0],0)]
+      ];
+      var best=null,bestNorm=-1;
+      candidates.forEach(function(v){
+        var norm=v.reduce(function(s,z){ return s+z.re*z.re+z.im*z.im; },0);
+        if(norm>bestNorm){ bestNorm=norm; best=v; }
+      });
+      var normalized=normalizeCxVector(best);
+      return normalized||[cx(1,0),cx(0,0)];
+    });
+    return {values:values,vectors:vectors,method:'Exact characteristic equation (2×2)'};
+  }
+  if(n===3){
+    var tr=A[0][0]+A[1][1]+A[2][2];
+    var minor=A[0][0]*A[1][1]-A[0][1]*A[1][0]
+             +A[0][0]*A[2][2]-A[0][2]*A[2][0]
+             +A[1][1]*A[2][2]-A[1][2]*A[2][1];
+    var det3=matDet(A);
+    var solved=solveCubic(1,-tr,minor,-det3);
+    var vals=solved.roots;
+    var vecs=vals.map(function(lambda){
+      return eigenVector3(A,lambda)||[cx(1,0),cx(0,0),cx(0,0)];
+    });
+    return {
+      values:vals,vectors:vecs,
+      method:'Characteristic polynomial (3×3 numeric)',
+      note:'For a repeated eigenvalue, the listed vector is one eigenvector; a defective matrix may not have a full set of independent eigenvectors.'
+    };
+  }
+  fail('Eigenvalues for non-symmetric matrices larger than 3×3 are not supported yet. Symmetric matrices up to 10×10 are supported.');
+}
+
+/* ---------- Statistics and distributions ---------- */
+function parseData(text,label){
+  var parts=String(text===undefined?'':text).split(/[\s,;]+/).filter(function(s){ return s.length>0; });
+  if(!parts.length) fail((label||'Data')+' is empty. Enter at least one number.');
+  return parts.map(function(s,i){
+    var n=Number(s);
+    if(!Number.isFinite(n)) fail('Value '+(i+1)+' ("'+s+'") is not a valid number.');
+    return n;
+  });
+}
+function percentile(sorted,p){
+  if(sorted.length===1) return sorted[0];
+  var pos=(sorted.length-1)*p;
+  var base=Math.floor(pos), rest=pos-base;
+  if(base+1>=sorted.length) return sorted[base];
+  return sorted[base]+rest*(sorted[base+1]-sorted[base]);
+}
+function statsSummary(data){
+  if(!Array.isArray(data)||!data.length) fail('Enter at least one data value.');
+  data=data.map(function(v,i){ return finiteNumber(v,'Data value '+(i+1)); });
+  var sorted=data.slice().sort(function(a,b){ return a-b; });
+  var n=data.length;
+  var mean=data.reduce(function(s,v){ return s+v; },0)/n;
+  var ss=data.reduce(function(s,v){ return s+(v-mean)*(v-mean); },0);
+  var counts={}, maxFreq=0;
+  data.forEach(function(v){
+    var key=String(v);
+    counts[key]=(counts[key]||0)+1;
+    if(counts[key]>maxFreq) maxFreq=counts[key];
+  });
+  var modes=Object.keys(counts).filter(function(k){ return counts[k]===maxFreq; })
+    .map(Number).sort(function(a,b){ return a-b; });
+  var q1=percentile(sorted,0.25), median=percentile(sorted,0.5), q3=percentile(sorted,0.75);
+  return {
+    count:n,mean:mean,median:median,modes:modes,modeFrequency:maxFreq,
+    variancePopulation:ss/n,
+    varianceSample:n>1?ss/(n-1):null,
+    stdPopulation:Math.sqrt(ss/n),
+    stdSample:n>1?Math.sqrt(ss/(n-1)):null,
+    min:sorted[0],max:sorted[n-1],range:sorted[n-1]-sorted[0],
+    q1:q1,q3:q3,iqr:q3-q1
+  };
+}
+function linearRegression(xs,ys){
+  if(!Array.isArray(xs)||!Array.isArray(ys)||xs.length!==ys.length)
+    fail('x and y lists must contain the same number of values.');
+  if(xs.length<2) fail('Regression needs at least two paired values.');
+  xs=xs.map(function(v,i){ return finiteNumber(v,'x value '+(i+1)); });
+  ys=ys.map(function(v,i){ return finiteNumber(v,'y value '+(i+1)); });
+  var n=xs.length;
+  var mx=xs.reduce(function(s,v){ return s+v; },0)/n;
+  var my=ys.reduce(function(s,v){ return s+v; },0)/n;
+  var sxx=0,syy=0,sxy=0;
+  for(var i=0;i<n;i++){
+    sxx+=(xs[i]-mx)*(xs[i]-mx);
+    syy+=(ys[i]-my)*(ys[i]-my);
+    sxy+=(xs[i]-mx)*(ys[i]-my);
+  }
+  if(sxx===0) fail('All x values are the same, so a regression slope is undefined.');
+  var slope=sxy/sxx;
+  var intercept=my-slope*mx;
+  var r=syy===0?null:sxy/Math.sqrt(sxx*syy);
+  return {
+    count:n,slope:slope,intercept:intercept,r:r,
+    rSquared:r===null?null:r*r,
+    predict:function(x){ return slope*finiteNumber(x,'Prediction x')+intercept; }
+  };
+}
+function logGamma(x){
+  var coeff=[0.9999999999998099,676.5203681218851,-1259.1392167224028,
+    771.3234287776531,-176.6150291621406,12.507343278686905,
+    -0.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];
+  if(x<0.5) return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*x))-logGamma(1-x);
+  x-=1;
+  var a=coeff[0], t=x+7.5;
+  for(var i=1;i<coeff.length;i++) a+=coeff[i]/(x+i);
+  return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a);
+}
+function gammaP(a,x){
+  if(a<=0) fail('Gamma shape must be positive.');
+  if(x<0) fail('Gamma input must not be negative.');
+  if(x===0) return 0;
+  if(x<a+1){
+    var ap=a,sum=1/a,del=sum;
+    for(var n=1;n<=1000;n++){
+      ap+=1; del*=x/ap; sum+=del;
+      if(Math.abs(del)<Math.abs(sum)*1e-15) break;
+    }
+    return sum*Math.exp(-x+a*Math.log(x)-logGamma(a));
+  }
+  return 1-gammaQ(a,x);
+}
+function gammaQ(a,x){
+  if(a<=0) fail('Gamma shape must be positive.');
+  if(x<0) fail('Gamma input must not be negative.');
+  if(x===0) return 1;
+  if(x<a+1) return 1-gammaP(a,x);
+  var tiny=1e-300;
+  var b=x+1-a,c=1/tiny,d=1/b,h=d;
+  for(var i=1;i<=1000;i++){
+    var an=-i*(i-a);
+    b+=2;
+    d=an*d+b; if(Math.abs(d)<tiny) d=tiny;
+    c=b+an/c; if(Math.abs(c)<tiny) c=tiny;
+    d=1/d;
+    var del=d*c; h*=del;
+    if(Math.abs(del-1)<1e-15) break;
+  }
+  return Math.exp(-x+a*Math.log(x)-logGamma(a))*h;
+}
+function betaContinuedFraction(a,b,x){
+  var tiny=1e-300,maxIter=1000,eps=3e-16;
+  var qab=a+b,qap=a+1,qam=a-1;
+  var c=1,d=1-qab*x/qap;
+  if(Math.abs(d)<tiny) d=tiny;
+  d=1/d;
+  var h=d;
+  for(var m=1;m<=maxIter;m++){
+    var m2=2*m;
+    var aa=m*(b-m)*x/((qam+m2)*(a+m2));
+    d=1+aa*d; if(Math.abs(d)<tiny) d=tiny;
+    c=1+aa/c; if(Math.abs(c)<tiny) c=tiny;
+    d=1/d; h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));
+    d=1+aa*d; if(Math.abs(d)<tiny) d=tiny;
+    c=1+aa/c; if(Math.abs(c)<tiny) c=tiny;
+    d=1/d;
+    var del=d*c; h*=del;
+    if(Math.abs(del-1)<eps) break;
+  }
+  return h;
+}
+function betaIncomplete(x,a,b){
+  if(a<=0||b<=0) fail('Beta parameters must be positive.');
+  if(x<0||x>1) fail('Beta input x must be from 0 to 1.');
+  if(x===0||x===1) return x;
+  var bt=Math.exp(logGamma(a+b)-logGamma(a)-logGamma(b)+a*Math.log(x)+b*Math.log(1-x));
+  if(x<(a+1)/(a+b+2)) return bt*betaContinuedFraction(a,b,x)/a;
+  return 1-bt*betaContinuedFraction(b,a,1-x)/b;
+}
+function clampProbability(p){ return Math.min(1,Math.max(0,p)); }
+function normalPdf(x,mean,sd){
+  x=finiteNumber(x,'x'); mean=finiteNumber(mean,'Mean'); sd=finiteNumber(sd,'Standard deviation');
+  if(sd<=0) fail('Standard deviation must be greater than zero.');
+  var z=(x-mean)/sd;
+  return Math.exp(-0.5*z*z)/(sd*Math.sqrt(2*Math.PI));
+}
+function normalCdf(x,mean,sd){
+  x=finiteNumber(x,'x'); mean=finiteNumber(mean,'Mean'); sd=finiteNumber(sd,'Standard deviation');
+  if(sd<=0) fail('Standard deviation must be greater than zero.');
+  var z=(x-mean)/(sd*Math.SQRT2);
+  var erf=(z<0?-1:1)*gammaP(0.5,z*z);
+  return clampProbability(0.5*(1+erf));
+}
+function validateCount(value,label,max){
+  if(!Number.isInteger(value)||value<0||value>max)
+    fail(label+' must be a whole number from 0 to '+max+'.');
+  return value;
+}
+function binomialPmf(n,k,p){
+  n=validateCount(finiteNumber(n,'Trials'),'Trials',10000);
+  k=validateCount(finiteNumber(k,'Successes'),'Successes',10000);
+  p=finiteNumber(p,'Probability');
+  if(p<0||p>1) fail('Probability p must be from 0 to 1.');
+  if(k>n) return 0;
+  if(p===0) return k===0?1:0;
+  if(p===1) return k===n?1:0;
+  return Math.exp(logGamma(n+1)-logGamma(k+1)-logGamma(n-k+1)+k*Math.log(p)+(n-k)*Math.log(1-p));
+}
+function binomialCdf(n,k,p){
+  n=validateCount(finiteNumber(n,'Trials'),'Trials',10000);
+  k=validateCount(finiteNumber(k,'Successes'),'Successes',10000);
+  p=finiteNumber(p,'Probability');
+  if(p<0||p>1) fail('Probability p must be from 0 to 1.');
+  if(k>=n) return 1;
+  if(p===0) return 1;
+  if(p===1) return 0;
+  return clampProbability(betaIncomplete(1-p,n-k,k+1));
+}
+function poissonPmf(lambda,k){
+  lambda=finiteNumber(lambda,'Mean rate');
+  k=validateCount(finiteNumber(k,'Events'),'Events',100000);
+  if(lambda<0) fail('Mean rate λ must not be negative.');
+  if(lambda===0) return k===0?1:0;
+  return Math.exp(-lambda+k*Math.log(lambda)-logGamma(k+1));
+}
+function poissonCdf(lambda,k){
+  lambda=finiteNumber(lambda,'Mean rate');
+  k=validateCount(finiteNumber(k,'Events'),'Events',100000);
+  if(lambda<0) fail('Mean rate λ must not be negative.');
+  if(lambda===0) return 1;
+  return clampProbability(gammaQ(k+1,lambda));
+}
+function studentTCdf(t,df){
+  t=finiteNumber(t,'t value'); df=finiteNumber(df,'Degrees of freedom');
+  if(df<=0) fail('Degrees of freedom must be greater than zero.');
+  var x=df/(df+t*t);
+  var ib=betaIncomplete(x,df/2,0.5);
+  return clampProbability(t>=0?1-0.5*ib:0.5*ib);
+}
+function chiSquareCdf(x,df){
+  x=finiteNumber(x,'x value'); df=finiteNumber(df,'Degrees of freedom');
+  if(df<=0) fail('Degrees of freedom must be greater than zero.');
+  if(x<0) fail('Chi-square x must not be negative.');
+  return clampProbability(gammaP(df/2,x/2));
+}
+
+/* ---------- Equation solving ---------- */
+function solveQuadratic(a,b,c){
+  a=finiteNumber(a,'Coefficient a'); b=finiteNumber(b,'Coefficient b'); c=finiteNumber(c,'Coefficient c');
+  if(a===0){
+    if(b===0){
+      return {degree:0,discriminant:null,roots:[],steps:[
+        c===0?'Every x satisfies 0 = 0 (infinitely many solutions).':'No solution: the equation reduces to '+fmtNum(c)+' = 0.'
+      ]};
+    }
+    return {degree:1,discriminant:null,roots:[cx(-c/b,0)],steps:[
+      'a = 0, so this is linear: '+fmtNum(b)+'x + '+fmtNum(c)+' = 0',
+      'x = −c/b = '+fmtNum(-c/b)
+    ]};
+  }
+  var disc=b*b-4*a*c;
+  var roots;
+  if(disc>=0){
+    var sq=Math.sqrt(disc);
+    // Numerically stable form.
+    var q=-0.5*(b+(b>=0?sq:-sq));
+    roots=[cx(q/a,0),cx(c/q,0)];
+    if(q===0) roots=[cx(0,0),cx(-b/a,0)];
+  }else{
+    var real=-b/(2*a), imag=Math.sqrt(-disc)/(2*Math.abs(a));
+    roots=[cx(real,imag),cx(real,-imag)];
+  }
+  roots.sort(function(x,y){ return x.re-y.re||x.im-y.im; });
+  return {
+    degree:2,discriminant:disc,roots:roots,
+    steps:[
+      'Discriminant D = b² − 4ac = '+fmtNum(disc),
+      disc>0?'D > 0, so there are two distinct real roots.':
+      disc===0?'D = 0, so there is one repeated real root.':
+      'D < 0, so the roots are a complex conjugate pair.',
+      'x = [−b ± √D] / (2a)'
+    ]
+  };
+}
+function solveCubic(a,b,c,d){
+  a=finiteNumber(a,'Coefficient a'); b=finiteNumber(b,'Coefficient b');
+  c=finiteNumber(c,'Coefficient c'); d=finiteNumber(d,'Coefficient d');
+  if(a===0){
+    var q=solveQuadratic(b,c,d);
+    q.steps=['a = 0, so the cubic reduces to a quadratic.'].concat(q.steps);
+    return q;
+  }
+  var A=b/a,B=c/a,C=d/a;
+  var p=B-A*A/3;
+  var q=2*A*A*A/27-A*B/3+C;
+  var disc=(q/2)*(q/2)+(p/3)*(p/3)*(p/3);
+  var shift=-A/3, roots=[];
+  if(Math.abs(p)<1e-15){
+    var y=Math.cbrt(-q);
+    roots=[cx(y+shift,0),cx(y+shift,0),cx(y+shift,0)];
+  }else if(disc>0){
+    var sq=Math.sqrt(disc);
+    var u=Math.cbrt(-q/2+sq), v=Math.cbrt(-q/2-sq);
+    roots=[
+      cx(u+v+shift,0),
+      cx(-(u+v)/2+shift,Math.sqrt(3)*(u-v)/2),
+      cx(-(u+v)/2+shift,-Math.sqrt(3)*(u-v)/2)
+    ];
+  }else{
+    var m=2*Math.sqrt(-p/3);
+    var arg=(3*q/(2*p))*Math.sqrt(-3/p);
+    arg=Math.max(-1,Math.min(1,arg));
+    var theta=Math.acos(arg);
+    for(var k=0;k<3;k++){
+      roots.push(cx(m*Math.cos(theta/3-2*Math.PI*k/3)+shift,0));
+    }
+  }
+  roots.sort(function(x,y){ return x.re-y.re||x.im-y.im; });
+  return {
+    degree:3,discriminant:disc,roots:roots,
+    steps:[
+      'Divide by a and substitute x = y − b/(3a) to get y³ + py + q = 0.',
+      'p = '+fmtNum(p)+', q = '+fmtNum(q),
+      disc>0?'Cardano form gives one real root and two complex roots.':
+             'The trigonometric form gives three real roots (counting multiplicity).'
+    ]
+  };
+}
+function polyEvalCx(coeffs,z){
+  var result=cx(0,0);
+  for(var i=0;i<coeffs.length;i++) result=cxAdd(cxMul(result,z),cx(coeffs[i],0));
+  return result;
+}
+function solveQuartic(a,b,c,d,e){
+  var coeffs=[a,b,c,d,e].map(function(v,i){ return finiteNumber(v,'Coefficient '+'abcde'[i]); });
+  if(coeffs[0]===0){
+    var cubic=solveCubic(coeffs[1],coeffs[2],coeffs[3],coeffs[4]);
+    cubic.steps=['a = 0, so the quartic reduces to a cubic.'].concat(cubic.steps);
+    return cubic;
+  }
+  var monic=coeffs.map(function(v){ return v/coeffs[0]; });
+  var radius=1+Math.max.apply(null,monic.slice(1).map(Math.abs));
+  var roots=[],seed=cx(0.4,0.9);
+  for(var i=0;i<4;i++){
+    var root=cx(radius,0);
+    for(var j=0;j<i;j++) root=cxMul(root,seed);
+    roots.push(root);
+  }
+  for(var iter=0;iter<1000;iter++){
+    var maxDelta=0;
+    for(var r=0;r<4;r++){
+      var denom=cx(1,0);
+      for(var s=0;s<4;s++) if(s!==r) denom=cxMul(denom,cxSub(roots[r],roots[s]));
+      if(cxModulus(denom)<1e-18) denom=cx(1e-18,1e-18);
+      var delta=cxDiv(polyEvalCx(monic,roots[r]),denom);
+      roots[r]=cxSub(roots[r],delta);
+      maxDelta=Math.max(maxDelta,cxModulus(delta));
+    }
+    if(maxDelta<1e-13) break;
+  }
+  // Newton polishing.
+  var derivative=[4*monic[0],3*monic[1],2*monic[2],monic[3]];
+  roots=roots.map(function(root){
+    var z=root;
+    for(var it=0;it<20;it++){
+      var f=polyEvalCx(monic,z), df=polyEvalCx(derivative,z);
+      if(cxModulus(df)<1e-15) break;
+      var step=cxDiv(f,df);
+      z=cxSub(z,step);
+      if(cxModulus(step)<1e-14) break;
+    }
+    return cx(cleanZero(z.re),cleanZero(z.im));
+  });
+  var maxResidual=Math.max.apply(null,roots.map(function(z){ return cxModulus(polyEvalCx(coeffs,z)); }));
+  roots.sort(function(x,y){ return x.re-y.re||x.im-y.im; });
+  return {
+    degree:4,discriminant:null,roots:roots,maxResidual:maxResidual,
+    steps:[
+      'The quartic was solved by Durand–Kerner iteration with Newton polishing.',
+      'Largest residual |f(root)| = '+fmtNum(maxResidual)+'.'
+    ]
+  };
+}
+function solvePolynomial(coeffs){
+  if(!Array.isArray(coeffs)||coeffs.length<3||coeffs.length>5)
+    fail('Polynomial solver needs coefficients for degree 2, 3 or 4.');
+  if(coeffs.length===3) return solveQuadratic(coeffs[0],coeffs[1],coeffs[2]);
+  if(coeffs.length===4) return solveCubic(coeffs[0],coeffs[1],coeffs[2],coeffs[3]);
+  return solveQuartic(coeffs[0],coeffs[1],coeffs[2],coeffs[3],coeffs[4]);
+}
+function solveLinearSystem(A,b){
+  A=validateMatrix(A,'Coefficient matrix');
+  var n=A.length;
+  if(A[0].length!==n) fail('Simultaneous solver needs a square coefficient matrix.');
+  if(!Array.isArray(b)||b.length!==n) fail('Constant list must contain '+n+' values.');
+  b=b.map(function(v,i){ return finiteNumber(v,'Constant '+(i+1)); });
+  var M=A.map(function(row,i){ return row.slice().concat([b[i]]); });
+  var scale=0;
+  M.forEach(function(row){ row.forEach(function(v){ scale=Math.max(scale,Math.abs(v)); }); });
+  var tol=Math.max(n,1)*Math.max(scale,1)*1e-12;
+  var pivotCols=[],row=0;
+  for(var c=0;c<n&&row<n;c++){
+    var pivot=row;
+    for(var r=row+1;r<n;r++) if(Math.abs(M[r][c])>Math.abs(M[pivot][c])) pivot=r;
+    if(Math.abs(M[pivot][c])<=tol) continue;
+    if(pivot!==row){ var t=M[row]; M[row]=M[pivot]; M[pivot]=t; }
+    var div=M[row][c];
+    for(var j=c;j<=n;j++) M[row][j]/=div;
+    for(var r2=0;r2<n;r2++){
+      if(r2===row) continue;
+      var factor=M[r2][c];
+      if(factor!==0) for(var j2=c;j2<=n;j2++) M[r2][j2]-=factor*M[row][j2];
+    }
+    pivotCols.push(c);
+    row++;
+  }
+  var rankA=pivotCols.length;
+  var inconsistent=false;
+  for(var i=0;i<n;i++){
+    var allZero=true;
+    for(var j3=0;j3<n;j3++) if(Math.abs(M[i][j3])>tol) allZero=false;
+    if(allZero&&Math.abs(M[i][n])>tol) inconsistent=true;
+  }
+  var steps=[
+    'Gaussian elimination (reduced row echelon form) was applied.',
+    'Rank of coefficient matrix = '+rankA+' of '+n+'.'
+  ];
+  if(inconsistent){
+    steps.push('A row reduces to 0 = nonzero, so the system is inconsistent.');
+    return {status:'none',solution:null,rank:rankA,steps:steps,rref:M};
+  }
+  var freeCols=[];
+  for(var c2=0;c2<n;c2++) if(pivotCols.indexOf(c2)<0) freeCols.push(c2);
+  var particular=new Array(n).fill(0);
+  pivotCols.forEach(function(col,i2){ particular[col]=cleanZero(M[i2][n]); });
+  if(freeCols.length){
+    var basis=freeCols.map(function(free){
+      var vec=new Array(n).fill(0);
+      vec[free]=1;
+      pivotCols.forEach(function(col,i3){ vec[col]=cleanZero(-M[i3][free]); });
+      return vec;
+    });
+    steps.push('There are free variables, so there are infinitely many solutions.');
+    return {
+      status:'infinite',solution:particular,particular:particular,
+      freeVariables:freeCols,basis:basis,rank:rankA,steps:steps,rref:M
+    };
+  }
+  steps.push('Every variable has a pivot, so the solution is unique.');
+  return {status:'unique',solution:particular,rank:rankA,steps:steps,rref:M};
+}
+
+global.Calc991Modules={
+  ModuleError:ModuleError,fmtNum:fmtNum,formatComplex:formatComplex,
+  complex:{
+    create:cx,add:cxAdd,sub:cxSub,mul:cxMul,div:cxDiv,modulus:cxModulus,
+    argument:cxArgument,conjugate:cxConjugate,polar:cxPolar,fromPolar:cxFromPolar,
+    powInt:cxPowInt,roots:cxRoots
+  },
+  matrix:{
+    validate:validateMatrix,add:matAdd,sub:matSub,mul:matMul,scalar:matScalar,
+    transpose:matTranspose,det:matDet,inverse:matInverse,rank:matRank,lu:matLU,eigen:matEigen
+  },
+  statistics:{
+    parseData:parseData,summary:statsSummary,regression:linearRegression,
+    logGamma:logGamma,gammaP:gammaP,gammaQ:gammaQ,betaIncomplete:betaIncomplete,
+    normalPdf:normalPdf,normalCdf:normalCdf,
+    binomialPmf:binomialPmf,binomialCdf:binomialCdf,
+    poissonPmf:poissonPmf,poissonCdf:poissonCdf,
+    studentTCdf:studentTCdf,chiSquareCdf:chiSquareCdf
+  },
+  solve:{
+    quadratic:solveQuadratic,cubic:solveCubic,quartic:solveQuartic,
+    polynomial:solvePolynomial,linearSystem:solveLinearSystem
+  }
+};
+})(typeof window!=='undefined'?window:globalThis);
+/* PHASE2 MODULES END */
+</script>
+<script>
+(function(){
+'use strict';
+var M=window.Calc991Modules;
+var app=window.Calc991App;
+var root=document.getElementById('p991App');
+var I18N={
+en:{
+  subtitle:'Advanced Scientific Calculator',apps:'Apps',close:'Close',history:'History',constants:'Constants',
+  scientific:'Scientific',copyResult:'Copy result',calculationHistory:'Calculation history',
+  historySub:'Saved on this device. Tap any entry to load its expression back into the calculator.',
+  searchHistory:'Search history…',exportJson:'Export JSON',exportCsv:'Export CSV',clearHistory:'Clear history',
+  constantsSub:'Tap a constant to insert it at the cursor. Physical values are CODATA values; defined SI constants are exact by definition.',
+  footer:'Phase 2 · Application Library · Works offline after loading · No expression is sent anywhere',
+  syntaxNote:'Syntax: <code>log_(2,8)</code> means log base 2 of 8 · <code>gcd(48,36)</code> · <code>lcm(4,6)</code> · <code>10 mod 3</code> · tap <b>FACT</b> to prime-factorize the current integer. Results marked <b>≈</b> are approximate; unmarked integer/fraction results are exact where shown.',
+  appLibrary:'Application Library',appLibrarySub:'Choose a working app. Every app below is fully functional and works offline.',
+  scientificDesc:'Full scientific keypad, constants, memory and history.',
+  complex:'Complex Numbers',complexDesc:'Rectangular and polar forms, powers and roots.',
+  matrix:'Matrix',matrixDesc:'Determinant, inverse, rank, eigenvalues and LU.',
+  statistics:'Statistics',statisticsDesc:'Data summary, regression and probability distributions.',
+  solve:'Solve',solveDesc:'Polynomial and simultaneous linear equations.',
+  complexSub:'Work with z = a + bi. Results are shown in rectangular and polar form.',
+  realPart:'Real part (a)',imaginaryPart:'Imaginary part (b)',angleMode:'Angle mode',
+  exponentDegree:'Exponent / root degree (n)',principalRoot:'Principal nth root',allRoots:'All nth roots',
+  polarConversion:'Polar conversion',radius:'Radius (r)',angle:'Angle (θ)',
+  toRectangular:'Polar → rectangular',toPolar:'z₁ → polar',chooseOperation:'Choose an operation.',
+  matrixSub:'Matrices up to 10×10. Eigenvalues are exact for 2×2, numeric for 3×3, and Jacobi iteration is used for larger symmetric matrices.',
+  rows:'Rows',columns:'Columns',scalar:'Scalar (k)',rank:'Rank(A)',eigenvalues:'Eigenvalues',
+  eigenNote:'Eigenvalue scope: exact 2×2, numeric 3×3, and larger symmetric matrices up to 10×10. Larger non-symmetric matrices return a clear limit message.',
+  statisticsSub:'Summarize data, fit a straight line, and calculate probability distributions.',
+  summary:'Summary',regression:'Regression',distributions:'Distributions',dataList:'Data list',
+  dataHelp:'Separate values with commas, spaces, semicolons or new lines.',
+  xValues:'x values',yValues:'y values',predictAt:'Predict ŷ at x (optional)',
+  distribution:'Distribution',normal:'Normal',binomial:'Binomial',poisson:'Poisson',
+  studentT:'Student t',chiSquare:'Chi-square',mean:'Mean (μ)',standardDeviation:'Standard deviation (σ)',
+  trials:'Trials (n)',successes:'Count (k)',probability:'Probability (p)',lambda:'Mean rate (λ)',
+  degreesFreedom:'Degrees of freedom',valueT:'t value',valueX:'x value',calculate:'Calculate',
+  solveSub:'Solve polynomial equations and simultaneous linear equations with brief working.',
+  polynomial:'Polynomial',simultaneous:'Simultaneous',degree:'Degree',
+  quadratic:'Quadratic (degree 2)',cubic:'Cubic (degree 3)',quartic:'Quartic (degree 4)',
+  coefficients:'Coefficients',solveButton:'Solve',equations:'Equations (coefficients | constant)',size:'System size',
+  rectangular:'Rectangular',polar:'Polar',modulus:'Modulus',argument:'Argument',conjugate:'Conjugate',
+  determinant:'Determinant',inverse:'Inverse',transpose:'Transpose',rankLabel:'Rank',
+  eigenVectors:'Eigenvectors',method:'Method',note:'Note',
+  count:'Count',meanLabel:'Mean',median:'Median',mode:'Mode',noMode:'No mode (every value occurs once)',
+  variancePop:'Variance (population)',varianceSample:'Variance (sample)',
+  stdPop:'Standard deviation (population)',stdSample:'Standard deviation (sample)',
+  min:'Minimum',max:'Maximum',range:'Range',quartiles:'Quartiles Q1, Q3',
+  slope:'Slope',intercept:'Intercept',correlation:'Correlation r',predicted:'Predicted ŷ',equation:'Equation',
+  density:'Density pdf',probabilityMass:'Probability mass',cumulative:'Cumulative probability',
+  discriminant:'Discriminant',rootsLabel:'Roots',solution:'Solution',noSolution:'No solution',
+  infiniteSolutions:'Infinitely many solutions',particularSolution:'One particular solution',
+  freeVariables:'Free variables',steps:'Working'
+},
+ur:{
+  subtitle:'جدید سائنسی کیلکولیٹر',apps:'ایپس',close:'بند کریں',history:'سابقہ حسابات',constants:'ثوابت',
+  scientific:'سائنسی کیلکولیٹر',copyResult:'نتیجہ نقل کریں',calculationHistory:'حسابات کی تاریخ',
+  historySub:'یہ اسی آلے پر محفوظ رہتی ہے۔ کسی اندراج کو چھو کر اس کا اظہار واپس کیلکولیٹر میں لائیں۔',
+  searchHistory:'تاریخ تلاش کریں…',exportJson:'JSON برآمد کریں',exportCsv:'CSV برآمد کریں',clearHistory:'تاریخ صاف کریں',
+  constantsSub:'کسی مستقل قدر کو چھو کر اسے کرسر کی جگہ شامل کریں۔ طبعی قدریں CODATA کے مطابق ہیں؛ SI کی متعین قدریں تعریف کے لحاظ سے قطعی ہیں۔',
+  footer:'مرحلہ 2 · ایپلی کیشن لائبریری · لوڈ ہونے کے بعد آف لائن کام کرتا ہے · کوئی اظہار کہیں نہیں بھیجا جاتا',
+  syntaxNote:'ترکیب: <code>log_(2,8)</code> کا مطلب ہے اساس 2 کا لوگارِتھم · <code>gcd(48,36)</code> · <code>lcm(4,6)</code> · <code>10 mod 3</code> · موجودہ صحیح عدد کے مفرد عوامل معلوم کرنے کے لیے <b>FACT</b> دبائیں۔ <b>≈</b> والے نتائج تقریبی ہیں؛ بغیر نشان کے صحیح عدد یا کسر والے نتائج جہاں دکھائے گئے ہیں وہاں قطعی ہیں۔',
+  appLibrary:'ایپلی کیشن لائبریری',appLibrarySub:'کوئی فعال ایپ منتخب کریں۔ نیچے دی گئی ہر ایپ مکمل طور پر کام کرتی ہے اور آف لائن بھی چلتی ہے۔',
+  scientificDesc:'مکمل سائنسی کی پیڈ، ثوابت، میموری اور سابقہ حسابات۔',
+  complex:'مخلوط اعداد',complexDesc:'مستطیلی اور قطبی صورتیں، طاقتیں اور جذر۔',
+  matrix:'میٹرکس',matrixDesc:'ڈیٹرمیننٹ، معکوس، رینک، آئگن قدریں اور LU تجزیہ۔',
+  statistics:'شماریات',statisticsDesc:'اعداد و شمار کا خلاصہ، ریگریشن اور احتمالی تقسیمات۔',
+  solve:'مساوات کا حل',solveDesc:'کثیر رقمی اور ہم وقت لکیری مساواتیں۔',
+  complexSub:'z = a + bi کے ساتھ حساب کریں۔ نتائج مستطیلی اور قطبی دونوں صورتوں میں دکھائے جاتے ہیں۔',
+  realPart:'حقیقی حصہ (a)',imaginaryPart:'خیالی حصہ (b)',angleMode:'زاویے کی صورت',
+  exponentDegree:'طاقت / جذر کا درجہ (n)',principalRoot:'بنیادی n واں جذر',allRoots:'تمام n جذر',
+  polarConversion:'قطبی صورت میں تبدیلی',radius:'رداس (r)',angle:'زاویہ (θ)',
+  toRectangular:'قطبی سے مستطیلی',toPolar:'z₁ سے قطبی',chooseOperation:'کوئی عمل منتخب کریں۔',
+  matrixSub:'10×10 تک کے میٹرکس۔ آئگن قدریں 2×2 کے لیے قطعی، 3×3 کے لیے عددی، اور بڑے متناظر میٹرکس کے لیے جیکوبی تکرار سے معلوم کی جاتی ہیں۔',
+  rows:'قطاریں',columns:'کالم',scalar:'اسکیلر (k)',rank:'رینک',eigenvalues:'آئگن قدریں',
+  eigenNote:'آئگن قدروں کی حد: قطعی 2×2، عددی 3×3، اور 10×10 تک کے بڑے متناظر میٹرکس۔ اس سے بڑے غیر متناظر میٹرکس پر واضح حد کا پیغام آئے گا۔',
+  statisticsSub:'اعداد کا خلاصہ، ریگریشن لکیر اور احتمالی تقسیمات کا حساب لگائیں۔',
+  summary:'خلاصہ',regression:'ریگریشن',distributions:'تقسیمات',dataList:'اعداد کی فہرست',
+  dataHelp:'قدروں کو کاما، خالی جگہ، سیمی کولن یا نئی سطر سے الگ کریں۔',
+  xValues:'x کی قدریں',yValues:'y کی قدریں',predictAt:'x پر ŷ کی پیش گوئی (اختیاری)',
+  distribution:'تقسیم',normal:'نارمل',binomial:'دو رقمی',poisson:'پواسون',
+  studentT:'اسٹوڈنٹ t',chiSquare:'کائی مربع',mean:'اوسط (μ)',standardDeviation:'معیاری انحراف (σ)',
+  trials:'آزمائشیں (n)',successes:'تعداد (k)',probability:'احتمال (p)',lambda:'اوسط شرح (λ)',
+  degreesFreedom:'آزادی کے درجات',valueT:'t کی قدر',valueX:'x کی قدر',calculate:'حساب کریں',
+  solveSub:'کثیر رقمی مساواتیں اور ہم وقت لکیری مساواتیں مختصر حل کے مراحل کے ساتھ حل کریں۔',
+  polynomial:'کثیر رقمی',simultaneous:'ہم وقت مساواتیں',degree:'درجہ',
+  quadratic:'دو درجہ (درجہ 2)',cubic:'سہ درجہ (درجہ 3)',quartic:'چار درجہ (درجہ 4)',
+  coefficients:'ضرائب',solveButton:'حل کریں',equations:'مساواتیں (ضرائب | مستقل قدر)',size:'نظام کا حجم',
+  rectangular:'مستطیلی صورت',polar:'قطبی صورت',modulus:'مطلق قدر',argument:'زاویہ',conjugate:'مزدوج',
+  determinant:'ڈیٹرمیننٹ',inverse:'معکوس',transpose:'ٹرانسپوز',rankLabel:'رینک',
+  eigenVectors:'آئگن ویکٹر',method:'طریقہ',note:'نوٹ',
+  count:'تعداد',meanLabel:'اوسط',median:'وسطانیہ',mode:'عادہ',noMode:'کوئی عادہ نہیں (ہر قدر ایک بار آئی ہے)',
+  variancePop:'آبادی کا تغیر',varianceSample:'نمونے کا تغیر',
+  stdPop:'آبادی کا معیاری انحراف',stdSample:'نمونے کا معیاری انحراف',
+  min:'کم سے کم قدر',max:'زیادہ سے زیادہ قدر',range:'وسعت',quartiles:'چوتھائی قدریں Q1، Q3',
+  slope:'ڈھلان',intercept:'y-قطعہ',correlation:'ارتباطی عدد r',predicted:'پیش گوئی شدہ ŷ',equation:'مساوات',
+  density:'کثافت (pdf)',probabilityMass:'احتمالی مقدار',cumulative:'مجموعی احتمال',
+  discriminant:'امتیازی قدر',rootsLabel:'جڑیں',solution:'حل',noSolution:'کوئی حل نہیں',
+  infiniteSolutions:'لامحدود حل',particularSolution:'ایک خاص حل',
+  freeVariables:'آزاد متغیرات',steps:'حل کے مراحل'
+}};
+var lang=app?app.getLanguage():'en';
+function t(key){ return (I18N[lang]&&I18N[lang][key])||I18N.en[key]||key; }
+function el(id){ return document.getElementById(id); }
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function fmt(n){ return M.fmtNum(n); }
+function fmtCx(z){ return M.formatComplex(z); }
+function numValue(id,label){
+  var raw=el(id).value;
+  if(raw===''||raw===null) throw new Error(label+' is required.');
+  var n=Number(raw);
+  if(!Number.isFinite(n)) throw new Error(label+' must be a finite number.');
+  return n;
+}
+function setResult(id,html,isError){
+  var box=el(id);
+  box.innerHTML=html;
+  box.className='p991-result-box'+(isError?' error':'');
+}
+function showError(id,e){ setResult(id,escapeHtml(e.message||String(e)),true); }
+
+function applyLanguage(next){
+  lang=next==='ur'?'ur':'en';
+  root.setAttribute('data-lang',lang);
+  document.documentElement.lang=lang==='ur'?'ur':'en';
+  document.querySelectorAll('[data-i18n]').forEach(function(node){
+    node.textContent=t(node.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(function(node){
+    node.setAttribute('placeholder',t(node.getAttribute('data-i18n-placeholder')));
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(function(node){
+    node.innerHTML=t(node.getAttribute('data-i18n-html'));
+  });
+  el('p991LangBtn').textContent=lang==='ur'?'English':'اردو';
+  if(app) app.setLanguage(lang);
+}
+el('p991LangBtn').addEventListener('click',function(){
+  applyLanguage(lang==='ur'?'en':'ur');
+});
+
+var views={
+  library:'p991LibraryView',scientific:'p991ScientificView',complex:'p991ComplexView',
+  matrix:'p991MatrixView',statistics:'p991StatisticsView',solve:'p991SolveView'
+};
+function showView(name){
+  Object.keys(views).forEach(function(key){
+    el(views[key]).hidden=key!==name;
+  });
+  if(root) root.classList.remove('p991-panel-open');
+  if(name==='complex'&&app) el('cxAngle').value=app.getAngleMode();
+  if(window.innerWidth>700) window.scrollTo({top:0,behavior:'smooth'});
+}
+window.Calc991ShowView=showView;
+document.querySelectorAll('[data-open-app]').forEach(function(btn){
+  btn.addEventListener('click',function(){ showView(btn.getAttribute('data-open-app')); });
+});
+el('p991AppsBtn').addEventListener('click',function(){ showView('library'); });
+
+/* ----- Complex UI ----- */
+function polarText(z,mode){
+  var p=M.complex.polar(z,mode);
+  var unit=mode==='DEG'?'°':mode==='GRAD'?' gon':' rad';
+  return fmt(p.r)+' ∠ '+fmt(p.theta)+unit;
+}
+function complexResult(title,z,mode){
+  var html='<div class="muted">'+escapeHtml(title)+'</div>'+
+    '<div class="big">'+escapeHtml(fmtCx(z))+'</div>'+
+    '<div>'+escapeHtml(t('rectangular'))+': '+escapeHtml(fmtCx(z))+'</div>';
+  if(z.re!==0||z.im!==0){
+    html+='<div>'+escapeHtml(t('polar'))+': '+escapeHtml(polarText(z,mode))+'</div>';
+  }
+  setResult('cxResult',html,false);
+}
+document.querySelectorAll('[data-cx-op]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    try{
+      var op=btn.getAttribute('data-cx-op');
+      var mode=el('cxAngle').value;
+      var z1=M.complex.create(numValue('cxA','z₁ real part'),numValue('cxB','z₁ imaginary part'));
+      var z2=M.complex.create(numValue('cxC','z₂ real part'),numValue('cxD','z₂ imaginary part'));
+      if(op==='add') complexResult('z₁ + z₂',M.complex.add(z1,z2),mode);
+      else if(op==='sub') complexResult('z₁ − z₂',M.complex.sub(z1,z2),mode);
+      else if(op==='mul') complexResult('z₁ × z₂',M.complex.mul(z1,z2),mode);
+      else if(op==='div') complexResult('z₁ ÷ z₂',M.complex.div(z1,z2),mode);
+      else if(op==='conjugate') complexResult(t('conjugate')+' conj(z₁)',M.complex.conjugate(z1),mode);
+      else if(op==='power'){
+        var n=numValue('cxN','Exponent n');
+        complexResult('z₁^'+fmt(n),M.complex.powInt(z1,n),mode);
+      }else if(op==='root'||op==='allRoots'){
+        var degree=numValue('cxN','Root degree n');
+        var roots=M.complex.roots(z1,degree);
+        if(op==='root') complexResult(t('principalRoot'),roots[0],mode);
+        else{
+          setResult('cxResult','<div class="muted">'+escapeHtml(t('allRoots'))+'</div>'+
+            roots.map(function(z,i){
+              return '<div>'+(i+1)+'. '+escapeHtml(fmtCx(z))+
+                ' <span class="muted">('+escapeHtml(polarText(z,mode))+')</span></div>';
+            }).join(''),false);
+        }
+      }else if(op==='modulus'){
+        setResult('cxResult','<div class="muted">'+escapeHtml(t('modulus'))+' |z₁|</div>'+
+          '<div class="big">'+escapeHtml(fmt(M.complex.modulus(z1)))+'</div>',false);
+      }else if(op==='argument'){
+        var unit=mode==='DEG'?'°':mode==='GRAD'?' gon':' rad';
+        setResult('cxResult','<div class="muted">'+escapeHtml(t('argument'))+' arg(z₁)</div>'+
+          '<div class="big">'+escapeHtml(fmt(M.complex.argument(z1,mode))+unit)+'</div>',false);
+      }else if(op==='toRect'){
+        var z=M.complex.fromPolar(numValue('cxR','Radius r'),numValue('cxTheta','Angle θ'),mode);
+        complexResult(t('toRectangular'),z,mode);
+      }else if(op==='toPolar'){
+        complexResult(t('toPolar'),z1,mode);
+      }
+    }catch(e){ showError('cxResult',e); }
+  });
+});
+el('cxAngle').addEventListener('change',function(){
+  if(app) app.setAngleMode(el('cxAngle').value);
+});
+
+/* ----- Matrix UI ----- */
+document.querySelectorAll('.p991-size-select').forEach(function(select){
+  for(var i=1;i<=10;i++){
+    var option=document.createElement('option');
+    option.value=String(i); option.textContent=String(i);
+    select.appendChild(option);
+  }
+  select.value='2';
+});
+var matrixDefaults={
+  A:[[1,2],[3,4]],
+  B:[[5,6],[7,8]]
+};
+function buildMatrixGrid(which){
+  var rows=Number(el('mx'+which+'Rows').value);
+  var cols=Number(el('mx'+which+'Cols').value);
+  var grid=el('mxGrid'+which);
+  var old=[];
+  grid.querySelectorAll('input').forEach(function(input){
+    old[Number(input.getAttribute('data-r'))]=old[Number(input.getAttribute('data-r'))]||[];
+    old[Number(input.getAttribute('data-r'))][Number(input.getAttribute('data-c'))]=input.value;
+  });
+  grid.innerHTML='';
+  grid.style.gridTemplateColumns='repeat('+cols+',minmax(0,76px))';
+  for(var r=0;r<rows;r++){
+    for(var c=0;c<cols;c++){
+      var input=document.createElement('input');
+      input.type='number'; input.step='any';
+      input.setAttribute('data-r',String(r));
+      input.setAttribute('data-c',String(c));
+      input.setAttribute('aria-label','Matrix '+which+' row '+(r+1)+' column '+(c+1));
+      if(old[r]&&old[r][c]!==undefined) input.value=old[r][c];
+      else if(matrixDefaults[which][r]&&matrixDefaults[which][r][c]!==undefined) input.value=matrixDefaults[which][r][c];
+      else input.value=r===c?'1':'0';
+      grid.appendChild(input);
+    }
+  }
+}
+function readMatrix(which){
+  var rows=Number(el('mx'+which+'Rows').value);
+  var cols=Number(el('mx'+which+'Cols').value);
+  var out=[];
+  for(var r=0;r<rows;r++){
+    out.push([]);
+    for(var c=0;c<cols;c++){
+      var input=el('mxGrid'+which).querySelector('input[data-r="'+r+'"][data-c="'+c+'"]');
+      var n=Number(input.value);
+      if(input.value===''||!Number.isFinite(n))
+        throw new Error('Matrix '+which+' entry ('+(r+1)+','+(c+1)+') must be a finite number.');
+      out[r].push(n);
+    }
+  }
+  return out;
+}
+['A','B'].forEach(function(which){
+  el('mx'+which+'Rows').addEventListener('change',function(){ buildMatrixGrid(which); });
+  el('mx'+which+'Cols').addEventListener('change',function(){ buildMatrixGrid(which); });
+  buildMatrixGrid(which);
+});
+function matrixTable(A){
+  return '<table class="p991-table"><tbody>'+A.map(function(row){
+    return '<tr>'+row.map(function(v){ return '<td>'+escapeHtml(fmt(v))+'</td>'; }).join('')+'</tr>';
+  }).join('')+'</tbody></table>';
+}
+function vectorText(v){
+  return '('+v.map(function(z){ return fmtCx(z); }).join(', ')+')';
+}
+document.querySelectorAll('[data-mx-op]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    try{
+      var op=btn.getAttribute('data-mx-op');
+      var A=readMatrix('A'), B=readMatrix('B');
+      if(op==='add') setResult('mxResult','<div class="muted">A + B</div>'+matrixTable(M.matrix.add(A,B)),false);
+      else if(op==='sub') setResult('mxResult','<div class="muted">A − B</div>'+matrixTable(M.matrix.sub(A,B)),false);
+      else if(op==='mul') setResult('mxResult','<div class="muted">A × B</div>'+matrixTable(M.matrix.mul(A,B)),false);
+      else if(op==='scalar'){
+        var k=numValue('mxScalar','Scalar k');
+        setResult('mxResult','<div class="muted">'+escapeHtml(fmt(k))+' × A</div>'+matrixTable(M.matrix.scalar(A,k)),false);
+      }else if(op==='det'){
+        setResult('mxResult','<div class="muted">'+escapeHtml(t('determinant'))+' det(A)</div>'+
+          '<div class="big">'+escapeHtml(fmt(M.matrix.det(A)))+'</div>',false);
+      }else if(op==='inverse'){
+        setResult('mxResult','<div class="muted">'+escapeHtml(t('inverse'))+' A⁻¹</div>'+matrixTable(M.matrix.inverse(A)),false);
+      }else if(op==='transpose'){
+        setResult('mxResult','<div class="muted">'+escapeHtml(t('transpose'))+' Aᵀ</div>'+matrixTable(M.matrix.transpose(A)),false);
+      }else if(op==='rank'){
+        setResult('mxResult','<div class="muted">'+escapeHtml(t('rankLabel'))+'(A)</div>'+
+          '<div class="big">'+escapeHtml(String(M.matrix.rank(A)))+'</div>',false);
+      }else if(op==='lu'){
+        var lu=M.matrix.lu(A);
+        setResult('mxResult','<div class="muted">PA = LU</div>'+
+          '<div>P</div>'+matrixTable(lu.P)+'<div>L</div>'+matrixTable(lu.L)+'<div>U</div>'+matrixTable(lu.U),false);
+      }else if(op==='eigen'){
+        var eig=M.matrix.eigen(A);
+        var html='<div class="muted">'+escapeHtml(t('eigenvalues'))+'</div>'+
+          eig.values.map(function(value,i){
+            return '<div>λ'+(i+1)+' = <b>'+escapeHtml(fmtCx(value))+'</b></div>'+
+              '<div class="muted">'+escapeHtml(t('eigenVectors'))+' v'+(i+1)+' = '+escapeHtml(vectorText(eig.vectors[i]))+'</div>';
+          }).join('')+
+          '<div class="muted">'+escapeHtml(t('method'))+': '+escapeHtml(eig.method)+'</div>';
+        if(eig.note) html+='<div class="muted">'+escapeHtml(t('note'))+': '+escapeHtml(eig.note)+'</div>';
+        setResult('mxResult',html,false);
+      }
+    }catch(e){ showError('mxResult',e); }
+  });
+});
+
+/* ----- Statistics UI ----- */
+document.querySelectorAll('[data-stats-tab]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var tab=btn.getAttribute('data-stats-tab');
+    document.querySelectorAll('[data-stats-tab]').forEach(function(b){
+      b.setAttribute('aria-selected',b===btn?'true':'false');
+    });
+    el('statsSummaryPane').hidden=tab!=='summary';
+    el('statsRegressionPane').hidden=tab!=='regression';
+    el('statsDistributionsPane').hidden=tab!=='distributions';
+  });
+});
+function statLine(label,value){
+  return '<div>'+escapeHtml(label)+': <b>'+escapeHtml(value)+'</b></div>';
+}
+el('statsSummaryBtn').addEventListener('click',function(){
+  try{
+    var s=M.statistics.summary(M.statistics.parseData(el('statsData').value,'Data list'));
+    var modeText=s.modeFrequency===1&&s.count>1?t('noMode'):s.modes.map(fmt).join(', ');
+    setResult('statsSummaryResult',
+      statLine(t('count'),String(s.count))+
+      statLine(t('meanLabel'),fmt(s.mean))+
+      statLine(t('median'),fmt(s.median))+
+      statLine(t('mode'),modeText)+
+      statLine(t('variancePop'),fmt(s.variancePopulation))+
+      statLine(t('varianceSample'),s.varianceSample===null?'—':fmt(s.varianceSample))+
+      statLine(t('stdPop'),fmt(s.stdPopulation))+
+      statLine(t('stdSample'),s.stdSample===null?'—':fmt(s.stdSample))+
+      statLine(t('min'),fmt(s.min))+
+      statLine(t('max'),fmt(s.max))+
+      statLine(t('range'),fmt(s.range))+
+      statLine(t('quartiles'),fmt(s.q1)+', '+fmt(s.q3))+
+      statLine('IQR',fmt(s.iqr)),false);
+  }catch(e){ showError('statsSummaryResult',e); }
+});
+el('statsRegressionBtn').addEventListener('click',function(){
+  try{
+    var xs=M.statistics.parseData(el('statsX').value,'x values');
+    var ys=M.statistics.parseData(el('statsY').value,'y values');
+    var reg=M.statistics.regression(xs,ys);
+    var html=statLine(t('count'),String(reg.count))+
+      statLine(t('equation'),'ŷ = '+fmt(reg.slope)+'x '+(reg.intercept<0?'− '+fmt(-reg.intercept):'+ '+fmt(reg.intercept)))+
+      statLine(t('slope'),fmt(reg.slope))+
+      statLine(t('intercept'),fmt(reg.intercept))+
+      statLine(t('correlation'),reg.r===null?'—':fmt(reg.r))+
+      statLine('R²',reg.rSquared===null?'—':fmt(reg.rSquared));
+    if(el('statsPredictX').value!==''){
+      var px=numValue('statsPredictX','Prediction x');
+      html+=statLine(t('predicted')+' (x = '+fmt(px)+')',fmt(reg.predict(px)));
+    }
+    setResult('statsRegressionResult',html,false);
+  }catch(e){ showError('statsRegressionResult',e); }
+});
+el('distType').addEventListener('change',function(){
+  var type=el('distType').value;
+  document.querySelectorAll('[data-dist-pane]').forEach(function(pane){
+    pane.hidden=pane.getAttribute('data-dist-pane')!==type;
+  });
+});
+el('distBtn').addEventListener('click',function(){
+  try{
+    var type=el('distType').value, html='';
+    if(type==='normal'){
+      var x=numValue('distNormalX','x'),mean=numValue('distNormalMean','Mean'),sd=numValue('distNormalSd','Standard deviation');
+      html=statLine(t('density')+' f(x)',fmt(M.statistics.normalPdf(x,mean,sd)))+
+           statLine(t('cumulative')+' P(X ≤ x)',fmt(M.statistics.normalCdf(x,mean,sd)));
+    }else if(type==='binomial'){
+      var n=numValue('distBinN','Trials n'),k=numValue('distBinK','Successes k'),p=numValue('distBinP','Probability p');
+      html=statLine(t('probabilityMass')+' P(X = k)',fmt(M.statistics.binomialPmf(n,k,p)))+
+           statLine(t('cumulative')+' P(X ≤ k)',fmt(M.statistics.binomialCdf(n,k,p)));
+    }else if(type==='poisson'){
+      var lambda=numValue('distPoissonLambda','Mean rate λ'),pk=numValue('distPoissonK','Events k');
+      html=statLine(t('probabilityMass')+' P(X = k)',fmt(M.statistics.poissonPmf(lambda,pk)))+
+           statLine(t('cumulative')+' P(X ≤ k)',fmt(M.statistics.poissonCdf(lambda,pk)));
+    }else if(type==='studentT'){
+      var tv=numValue('distTValue','t value'),tdf=numValue('distTDf','Degrees of freedom');
+      html=statLine(t('cumulative')+' P(T ≤ t)',fmt(M.statistics.studentTCdf(tv,tdf)));
+    }else if(type==='chiSquare'){
+      var cxv=numValue('distChiX','x value'),cdf=numValue('distChiDf','Degrees of freedom');
+      html=statLine(t('cumulative')+' P(X ≤ x)',fmt(M.statistics.chiSquareCdf(cxv,cdf)));
+    }
+    setResult('distResult',html,false);
+  }catch(e){ showError('distResult',e); }
+});
+
+/* ----- Solve UI ----- */
+document.querySelectorAll('[data-solve-tab]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var tab=btn.getAttribute('data-solve-tab');
+    document.querySelectorAll('[data-solve-tab]').forEach(function(b){
+      b.setAttribute('aria-selected',b===btn?'true':'false');
+    });
+    el('solvePolynomialPane').hidden=tab!=='polynomial';
+    el('solveSimultaneousPane').hidden=tab!=='simultaneous';
+  });
+});
+var coeffState={
+  2:[1,-5,6],
+  3:[1,-6,11,-6],
+  4:[1,0,-5,0,4]
+};
+function coeffLabels(degree){
+  if(degree===2) return ['a (x²)','b (x)','c'];
+  if(degree===3) return ['a (x³)','b (x²)','c (x)','d'];
+  return ['a (x⁴)','b (x³)','c (x²)','d (x)','e'];
+}
+function buildCoefficients(){
+  var degree=Number(el('solveDegree').value);
+  var labels=coeffLabels(degree);
+  var wrap=el('solveCoeffs');
+  wrap.innerHTML='';
+  labels.forEach(function(label,i){
+    var field=document.createElement('label');
+    field.className='p991-field';
+    var span=document.createElement('span');
+    span.textContent=label;
+    var input=document.createElement('input');
+    input.type='number'; input.step='any'; input.value=coeffState[degree][i];
+    input.id='solveCoeff'+i;
+    input.addEventListener('input',function(){
+      var n=Number(input.value);
+      if(Number.isFinite(n)) coeffState[degree][i]=n;
+    });
+    field.appendChild(span); field.appendChild(input);
+    wrap.appendChild(field);
+  });
+}
+el('solveDegree').addEventListener('change',buildCoefficients);
+buildCoefficients();
+function polynomialText(coeffs){
+  var degree=coeffs.length-1, parts=[];
+  coeffs.forEach(function(coeff,i){
+    var power=degree-i;
+    if(coeff===0) return;
+    var term=(Math.abs(coeff)===1&&power>0?'':fmt(Math.abs(coeff)))+
+      (power===0?'':power===1?'x':'x^'+power);
+    if(!parts.length) parts.push((coeff<0?'−':'')+term);
+    else parts.push((coeff<0?' − ':' + ')+term);
+  });
+  return (parts.length?parts.join(''):'0')+' = 0';
+}
+el('solvePolyBtn').addEventListener('click',function(){
+  try{
+    var degree=Number(el('solveDegree').value);
+    var coeffs=[];
+    for(var i=0;i<=degree;i++) coeffs.push(numValue('solveCoeff'+i,'Coefficient '+'abcde'[i]));
+    coeffState[degree]=coeffs.slice();
+    var solved=M.solve.polynomial(coeffs);
+    var html='<div class="muted">'+escapeHtml(polynomialText(coeffs))+'</div>';
+    if(solved.discriminant!==null&&solved.discriminant!==undefined)
+      html+=statLine(t('discriminant'),fmt(solved.discriminant));
+    if(solved.roots.length){
+      html+='<div class="muted">'+escapeHtml(t('rootsLabel'))+'</div>'+
+        solved.roots.map(function(root,i){
+          return '<div>x'+(i+1)+' = <b>'+escapeHtml(fmtCx(root))+'</b></div>';
+        }).join('');
+    }
+    html+='<div class="muted">'+escapeHtml(t('steps'))+'</div>'+
+      solved.steps.map(function(step){ return '<div>'+escapeHtml(step)+'</div>'; }).join('');
+    setResult('solvePolyResult',html,false);
+  }catch(e){ showError('solvePolyResult',e); }
+});
+var systemDefaults={
+  2:[[2,1,5],[1,-1,1]],
+  3:[[2,1,-1,8],[-3,-1,2,-11],[-2,1,2,-3]]
+};
+var systemState={2:null,3:null};
+function buildSystemGrid(){
+  var n=Number(el('solveSystemSize').value);
+  var grid=el('solveSystemGrid');
+  var old=systemState[n]||systemDefaults[n];
+  grid.innerHTML='';
+  grid.style.gridTemplateColumns='repeat('+(n+1)+',minmax(0,76px))';
+  for(var r=0;r<n;r++){
+    for(var c=0;c<=n;c++){
+      var input=document.createElement('input');
+      input.type='number'; input.step='any';
+      input.id='solveSys'+r+'_'+c;
+      input.value=old[r]&&old[r][c]!==undefined?old[r][c]:(c===n?'0':r===c?'1':'0');
+      input.setAttribute('aria-label','Equation '+(r+1)+(c===n?' constant':' coefficient '+(c+1)));
+      grid.appendChild(input);
+    }
+  }
+}
+function readSystem(){
+  var n=Number(el('solveSystemSize').value);
+  var A=[],b=[],stored=[];
+  for(var r=0;r<n;r++){
+    A.push([]); stored.push([]);
+    for(var c=0;c<n;c++){
+      var v=numValue('solveSys'+r+'_'+c,'Coefficient ('+(r+1)+','+(c+1)+')');
+      A[r].push(v); stored[r].push(v);
+    }
+    var constant=numValue('solveSys'+r+'_'+n,'Constant '+(r+1));
+    b.push(constant); stored[r].push(constant);
+  }
+  systemState[n]=stored;
+  return {A:A,b:b,n:n};
+}
+el('solveSystemSize').addEventListener('change',buildSystemGrid);
+buildSystemGrid();
+el('solveSystemBtn').addEventListener('click',function(){
+  try{
+    var input=readSystem();
+    var solved=M.solve.linearSystem(input.A,input.b);
+    var names=['x','y','z'];
+    var html='';
+    if(solved.status==='unique'){
+      html+='<div class="muted">'+escapeHtml(t('solution'))+'</div>'+
+        solved.solution.map(function(v,i){
+          return '<div>'+names[i]+' = <b>'+escapeHtml(fmt(v))+'</b></div>';
+        }).join('');
+    }else if(solved.status==='none'){
+      html+='<div class="big">'+escapeHtml(t('noSolution'))+'</div>';
+    }else{
+      html+='<div class="big">'+escapeHtml(t('infiniteSolutions'))+'</div>'+
+        '<div class="muted">'+escapeHtml(t('particularSolution'))+'</div>'+
+        solved.particular.map(function(v,i){
+          return '<div>'+names[i]+' = '+escapeHtml(fmt(v))+'</div>';
+        }).join('')+
+        '<div class="muted">'+escapeHtml(t('freeVariables'))+': '+
+          escapeHtml(solved.freeVariables.map(function(i){ return names[i]; }).join(', '))+'</div>'+
+        solved.basis.map(function(vec,i){
+          return '<div>direction '+(i+1)+': ('+vec.map(fmt).join(', ')+')</div>';
+        }).join('');
+    }
+    html+='<div class="muted">'+escapeHtml(t('steps'))+'</div>'+
+      solved.steps.map(function(step){ return '<div>'+escapeHtml(step)+'</div>'; }).join('');
+    setResult('solveSystemResult',html,false);
+  }catch(e){ showError('solveSystemResult',e); }
+});
+
+applyLanguage(lang);
+showView('scientific');
+})();
+</script>
+</body>
+</html>
