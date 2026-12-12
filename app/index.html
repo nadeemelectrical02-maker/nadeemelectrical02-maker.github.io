@@ -56,6 +56,8 @@
 
   main{flex:1; padding:16px 16px 110px}
   body.reading main{padding-top:0}
+  #view-calc .calc-frame{width:100%;height:calc(100dvh - 230px);min-height:460px;border:1px solid var(--line);border-radius:16px;background:#fff;display:block}
+  @media (max-width:700px){#view-calc .calc-frame{height:calc(100dvh - 215px);min-height:420px}}
 
   .intro{
     background:linear-gradient(160deg,#FFFFFF, #FDF6E3);
@@ -278,7 +280,7 @@
     <section id="view-home">
       <div class="intro">
         <h1>السلام علیکم، خوش آمدید</h1>
-        <p>کہانیاں، آیات اور دل کا سکون — اب آپ کے فون میں محفوظ۔ انٹرنیٹ نہ بھی ہو تو پڑھ سکتے ہیں، اور جب نیٹ ملے گا تو نئی کہانیاں خود آ جائیں گی۔</p>
+        <p>کہانیاں، آیات اور دل کا سکون — اب آپ کے فون میں محفوظ۔ انٹرنیٹ نہ بھی ہو تو پڑھ سکتے ہیں، اور جب نیٹ ملے گا تو نئی کہانیاں خود آ جائیں گی۔ 991 پرو میکس کیلکولیٹر بھی اسی ایپ کے اندر موجود ہے۔</p>
         <div class="status-line">
           <span class="grow" id="syncStatus">کہانیاں دیکھی جا رہی ہیں…</span>
           <button class="btn ghost" id="refreshBtn" type="button">تازہ کاری کریں</button>
@@ -315,7 +317,7 @@
 
       <div class="more-card" id="installCard">
         <h2>ایپ انسٹال کریں</h2>
-        <p id="installText">اس ایپ کو فون میں انسٹال کر لیں، پھر ساری کہانیاں انٹرنیٹ کے بغیر بھی پڑھ سکیں گے۔ نئی کہانیاں نیٹ ملنے پر خود آ جائیں گی۔</p>
+        <p id="installText">اس ایپ کو فون میں انسٹال کر لیں، پھر ساری کہانیاں اور کیلکولیٹر انٹرنیٹ کے بغیر بھی چلیں گے۔ نئی کہانیاں نیٹ ملنے پر خود آ جائیں گی۔</p>
         <button class="btn" id="installBtn" type="button" hidden>انسٹال کریں</button>
         <p id="installHow">کروم میں اوپر ⋮ مینو کھولیں اور «Install app» یا «Add to Home Screen» دبائیں۔</p>
       </div>
@@ -326,7 +328,7 @@
         <div class="link-list">
           <a class="link-row" href="https://sukoonbayaan.blogspot.com/" target="_blank" rel="noopener"><span class="grow">بلاگ کھولیں</span><span class="arrow">‹</span></a>
           <a class="link-row" href="https://t.me/SukoonBayaanUrdu" target="_blank" rel="noopener"><span class="grow">ٹیلی گرام چینل</span><span class="arrow">‹</span></a>
-          <a class="link-row" href="https://nadeemelectrical02-maker.github.io/calculator/" target="_blank" rel="noopener"><span class="grow">991 پرو میکس کیلکولیٹر</span><span class="arrow">‹</span></a>
+          <a class="link-row" href="https://nadeemelectrical02-maker.github.io/calculator/" target="_blank" rel="noopener"><span class="grow">کیلکولیٹر الگ سے انسٹال کریں</span><span class="arrow">‹</span></a>
         </div>
       </div>
 
@@ -337,6 +339,13 @@
       </div>
 
       <p class="foot-note">سکون بیان<br><span dir="ltr">Read • Reflect • Be Happy</span></p>
+    </section>
+
+    <!-- ===== Calculator ===== -->
+    <section id="view-calc" hidden>
+      <h2 class="section-title">991 پرو میکس کیلکولیٹر</h2>
+      <iframe class="calc-frame" id="calcFrame" title="991 Pro Max Calculator" loading="lazy"></iframe>
+      <p class="foot-note">کیلکولیٹر ایپ کے اندر ہی ہے — انٹرنیٹ کے بغیر بھی چلتا ہے۔</p>
     </section>
 
     <!-- ===== Reading ===== -->
@@ -369,6 +378,10 @@
       <button type="button" data-view="search">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8L19 20.5 20.5 19zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
         تلاش
+      </button>
+      <button type="button" data-view="calc">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2 3v4h10V5H7zm0 7v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2zM7 16v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2z"/></svg>
+        کیلکولیٹر
       </button>
       <button type="button" data-view="more">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
@@ -1082,13 +1095,17 @@ var SBCore = (function () {
   function showView(name) {
     state.scrollMemory[state.view] = window.scrollY;
     state.view = name;
-    ['home', 'cats', 'search', 'more', 'read'].forEach(function (v) {
+    ['home', 'cats', 'search', 'calc', 'more', 'read'].forEach(function (v) {
       $('view-' + v).hidden = v !== name;
     });
     document.body.classList.toggle('reading', name === 'read');
     document.querySelectorAll('nav.bottom button').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-view') === name);
     });
+    if (name === 'calc') {
+      var cf = $('calcFrame');
+      if (cf && !cf.getAttribute('src')) cf.setAttribute('src', 'calculator.html');
+    }
     if (name === 'search') {
       renderSearch();
       setTimeout(function () { els.searchInput.focus(); }, 60);

@@ -2,10 +2,10 @@
    App shell: cache-first with background refresh.
    Story images: runtime cache-first (opaque responses OK), capped.
    Blogger feed: network only (the app stores story data itself). */
-var CACHE = 'sukoon-bayaan-app-v1';
+var CACHE = 'sukoon-bayaan-app-v2';
 var IMG_CACHE = 'sukoon-bayaan-images-v1';
 var IMG_CACHE_MAX = 300;
-var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg'];
+var SHELL = ['./', 'index.html', 'calculator.html', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
